@@ -1,12 +1,12 @@
-# Rainbow Theme
+# Rainbow
 
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
 
 ## Screenshots
 
-![Rainbow Theme — dark mode](screenshot.png)
+![Rainbow — dark mode](screenshot.png)
 
-![Rainbow Theme — light mode](screenshot-light.png)
+![Rainbow — light mode](screenshot-light.png)
 
 ## Features
 
@@ -26,7 +26,7 @@ The `examples/` folder contains an Obsidian demo vault covering Markdown basics,
 ### Community themes (once published)
 
 1. Open **Settings → Appearance → Themes → Manage**
-2. Search for **Rainbow Theme**
+2. Search for **Rainbow**
 3. Click **Install**, then **Use**
 
 ### Manual installation
