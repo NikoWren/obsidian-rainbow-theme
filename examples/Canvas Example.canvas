@@ -1,0 +1,18 @@
+{
+	"nodes":[
+		{"id":"group-example","type":"group","x":-60,"y":-80,"width":1380,"height":1160,"color":"5","label":"Rainbow Example"},
+		{"id":"text-title","type":"text","text":"# Canvas Example\n\nThis is a text card.\n\n- Supports Markdown\n- Supports **bold** and `code`\n- Supports inline math $a^2+b^2=c^2$","x":0,"y":0,"width":380,"height":220,"color":"4"},
+		{"id":"text-note","type":"text","text":"## Notes\n\nCards can be freely dragged, resized, and recolored.\n\nEdges represent relationships.","x":0,"y":280,"width":380,"height":151,"color":"5"},
+		{"id":"file-md","type":"file","file":"Markdown Basics.md","x":460,"y":0,"width":420,"height":300,"color":"2"},
+		{"id":"link-obsidian","type":"link","url":"https://obsidian.md","x":1000,"y":0,"width":240,"height":120},
+		{"id":"text-image","type":"text","text":"![[example-image.svg|280]]","x":1000,"y":360,"width":240,"height":200,"color":"2"},
+		{"id":"0b7c09d33b586efc","type":"file","file":"Bases Example.base","x":0,"y":560,"width":400,"height":400},
+		{"id":"file-math","type":"file","file":"Math Formulas.md","x":460,"y":410,"width":420,"height":300,"color":"3"}
+	],
+	"edges":[
+		{"id":"edge-1","fromNode":"text-title","fromSide":"right","toNode":"file-md","toSide":"left","label":"View"},
+		{"id":"edge-2","fromNode":"text-title","fromSide":"bottom","toNode":"text-note","toSide":"top"},
+		{"id":"edge-3","fromNode":"file-md","fromSide":"bottom","toNode":"file-math","toSide":"top","label":"Formulas"},
+		{"id":"edge-4","fromNode":"file-md","fromSide":"right","toNode":"link-obsidian","toSide":"left","label":"Website"}
+	]
+}

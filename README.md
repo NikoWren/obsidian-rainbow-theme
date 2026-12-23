@@ -17,6 +17,10 @@ A colorful, high-contrast Obsidian theme built around a consistent 8-color rainb
 - Optional Style Settings integration for quick customization
 - Print-friendly (light output always prints on white)
 
+## Example Vault
+
+The `examples/` folder contains an Obsidian demo vault covering Markdown basics, lists, callouts, tables, math, code blocks, Mermaid diagrams, HTML elements, embeds, graph view, Canvas, Bases, and Excalidraw. Open it as a vault in Obsidian to preview how the theme styles each element.
+
 ## Installation
 
 ### Community themes (once published)
