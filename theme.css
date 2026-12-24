@@ -304,7 +304,7 @@ settings:
   --checkbox-color: var(--task-item-color);
   --checkbox-border-color: var(--task-item-color);
   accent-color: var(--task-item-color) !important;
-  border-color: var(--task-item-color) !important;
+  border-color: var(--task-item-color);
 }
 
 .markdown-source-view.mod-cm6 .cm-content > .HyperMD-task-line:nth-child(8n + 1 of .HyperMD-task-line) {
@@ -631,8 +631,8 @@ settings:
   span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code):not(
     .obsidian-search-match-highlight
   ) {
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
 }
 
 .cm-s-obsidian span.cm-inline-code.cm-formatting-code {
@@ -691,11 +691,7 @@ settings:
 }
 
 /* Copy-button flair (code block without a language): keep the icon visible */
-.cm-s-obsidian span.code-block-flair:not(:empty):has(svg) {
-  color: #0fb6d6;
-}
-
-.cm-s-obsidian span.code-block-flair:not(:empty):has(svg) svg {
+.cm-s-obsidian span.code-block-flair:not(:empty) svg {
   color: #0fb6d6 !important;
 }
 
@@ -710,8 +706,8 @@ settings:
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: none;
 }
 
 .cm-s-obsidian pre.HyperMD-codeblock {
@@ -886,18 +882,18 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-codeblock
   :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
-  font-size: inherit !important;
-  font-family: inherit !important;
-  line-height: inherit !important;
-  letter-spacing: inherit !important;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-codeblock:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
-  font-size: inherit !important;
-  font-family: inherit !important;
-  line-height: inherit !important;
-  padding: 0 !important;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  padding: 0;
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
@@ -1087,31 +1083,31 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
 /* Raw HTML written in the note body. Block HTML is shown as source in Live
    Preview, so give it a dedicated syntax palette. */
 .markdown-source-view.mod-cm6
-  .cm-line:not(.HyperMD-codeblock):has(.cm-tag)
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
   .cm-tag {
   color: #7ce0c3 !important;
 }
 
 .markdown-source-view.mod-cm6
-  .cm-line:not(.HyperMD-codeblock):has(.cm-tag)
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
   .cm-bracket {
   color: #8b949e !important;
 }
 
 .markdown-source-view.mod-cm6
-  .cm-line:not(.HyperMD-codeblock):has(.cm-tag)
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
   .cm-attribute {
   color: #c2afe1 !important;
 }
 
 .markdown-source-view.mod-cm6
-  .cm-line:not(.HyperMD-codeblock):has(.cm-tag)
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
   .cm-string {
   color: #e8c19a !important;
 }
 
 /* Consistent hover feedback on the labels themselves */
-.cm-s-obsidian span.code-block-flair:not(:empty):not(:has(svg)):hover,
+.cm-s-obsidian span.code-block-flair:not(:empty):hover,
 .claudian-code-wrapper .claudian-code-lang-label:hover {
   opacity: 0.8;
 }
@@ -1119,7 +1115,7 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
 /* Code block labels are clickable */
 .cm-s-obsidian span.code-block-flair:not(:empty),
 .claudian-code-wrapper .claudian-code-lang-label {
-  cursor: pointer !important;
+  cursor: pointer;
 }
 
 /* Reading view: language label on code blocks */
@@ -1132,12 +1128,12 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
   top: 6px;
   right: 8px;
   padding: 0.15em 0.8em;
-  border: none !important;
+  border: none;
   -webkit-appearance: none;
   appearance: none;
-  box-shadow: none !important;
+  box-shadow: none;
   border-radius: 8px;
-  cursor: pointer !important;
+  cursor: pointer;
   color: transparent !important;
   background-color: transparent !important;
   background-image: var(--code-lang-gradient) !important;
@@ -1162,14 +1158,14 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
 /* Reading view: the language label is the copy affordance, so hide the
    built-in copy icon that overlaps it. */
 .code-lang-host .copy-code-button {
-  display: none !important;
+  display: none;
 }
 
 /* Reserve a top row for the language label (reading view + Claudian). */
 .code-lang-host > pre,
 pre.code-lang-host,
 .claudian-code-wrapper.has-language pre {
-  padding-top: 1.5rem !important;
+  padding-top: 1.5rem;
 }
 
 /* ============================================================
@@ -1221,8 +1217,8 @@ pre.code-lang-host,
 .markdown-preview-view .footnotes hr,
 .claudian-container .claudian-message-content .footnotes hr {
   margin-block: 3em 1.25em;
-  border: 0 !important;
-  border-bottom: 2px solid transparent !important;
+  border: 0;
+  border-bottom: 2px solid transparent;
   border-image: linear-gradient(
     90deg,
     transparent,
@@ -1249,49 +1245,226 @@ body.theme-dark .claudian-container .claudian-message-content .footnotes hr {
 .markdown-rendered .footnotes hr::after,
 .markdown-preview-view .footnotes hr::after,
 .claudian-container .claudian-message-content .footnotes hr::after {
-  content: none !important;
-  display: none !important;
+  content: none;
+  display: none;
 }
 
 /* Reading mode: footnote links keep the native back-reference arrows;
-   each arrow uses its footnote's cycle colour. */
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-1'], [href^='#fn-1-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-1'], [href^='#fn-1-']) {
+   each arrow uses its footnote's cycle colour. Include 8-step repeats so
+   footnotes past the first eight keep cycling. */
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-1'],
+    [href^='#fn-1-'],
+    [href='#fn-9'],
+    [href^='#fn-9-'],
+    [href='#fn-17'],
+    [href^='#fn-17-'],
+    [href='#fn-25'],
+    [href^='#fn-25-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-1'],
+    [href^='#fn-1-'],
+    [href='#fn-9'],
+    [href^='#fn-9-'],
+    [href='#fn-17'],
+    [href^='#fn-17-'],
+    [href='#fn-25'],
+    [href^='#fn-25-']
+  ) {
   color: var(--rainbow-1) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-2'], [href^='#fn-2-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-2'], [href^='#fn-2-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-2'],
+    [href^='#fn-2-'],
+    [href='#fn-10'],
+    [href^='#fn-10-'],
+    [href='#fn-18'],
+    [href^='#fn-18-'],
+    [href='#fn-26'],
+    [href^='#fn-26-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-2'],
+    [href^='#fn-2-'],
+    [href='#fn-10'],
+    [href^='#fn-10-'],
+    [href='#fn-18'],
+    [href^='#fn-18-'],
+    [href='#fn-26'],
+    [href^='#fn-26-']
+  ) {
   color: var(--rainbow-2) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-3'], [href^='#fn-3-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-3'], [href^='#fn-3-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-3'],
+    [href^='#fn-3-'],
+    [href='#fn-11'],
+    [href^='#fn-11-'],
+    [href='#fn-19'],
+    [href^='#fn-19-'],
+    [href='#fn-27'],
+    [href^='#fn-27-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-3'],
+    [href^='#fn-3-'],
+    [href='#fn-11'],
+    [href^='#fn-11-'],
+    [href='#fn-19'],
+    [href^='#fn-19-'],
+    [href='#fn-27'],
+    [href^='#fn-27-']
+  ) {
   color: var(--rainbow-3) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-4'], [href^='#fn-4-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-4'], [href^='#fn-4-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-4'],
+    [href^='#fn-4-'],
+    [href='#fn-12'],
+    [href^='#fn-12-'],
+    [href='#fn-20'],
+    [href^='#fn-20-'],
+    [href='#fn-28'],
+    [href^='#fn-28-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-4'],
+    [href^='#fn-4-'],
+    [href='#fn-12'],
+    [href^='#fn-12-'],
+    [href='#fn-20'],
+    [href^='#fn-20-'],
+    [href='#fn-28'],
+    [href^='#fn-28-']
+  ) {
   color: var(--rainbow-4) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-5'], [href^='#fn-5-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-5'], [href^='#fn-5-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-5'],
+    [href^='#fn-5-'],
+    [href='#fn-13'],
+    [href^='#fn-13-'],
+    [href='#fn-21'],
+    [href^='#fn-21-'],
+    [href='#fn-29'],
+    [href^='#fn-29-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-5'],
+    [href^='#fn-5-'],
+    [href='#fn-13'],
+    [href^='#fn-13-'],
+    [href='#fn-21'],
+    [href^='#fn-21-'],
+    [href='#fn-29'],
+    [href^='#fn-29-']
+  ) {
   color: var(--rainbow-5) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-6'], [href^='#fn-6-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-6'], [href^='#fn-6-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-6'],
+    [href^='#fn-6-'],
+    [href='#fn-14'],
+    [href^='#fn-14-'],
+    [href='#fn-22'],
+    [href^='#fn-22-'],
+    [href='#fn-30'],
+    [href^='#fn-30-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-6'],
+    [href^='#fn-6-'],
+    [href='#fn-14'],
+    [href^='#fn-14-'],
+    [href='#fn-22'],
+    [href^='#fn-22-'],
+    [href='#fn-30'],
+    [href^='#fn-30-']
+  ) {
   color: var(--rainbow-6) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-7'], [href^='#fn-7-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-7'], [href^='#fn-7-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-7'],
+    [href^='#fn-7-'],
+    [href='#fn-15'],
+    [href^='#fn-15-'],
+    [href='#fn-23'],
+    [href^='#fn-23-'],
+    [href='#fn-31'],
+    [href^='#fn-31-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-7'],
+    [href^='#fn-7-'],
+    [href='#fn-15'],
+    [href^='#fn-15-'],
+    [href='#fn-23'],
+    [href^='#fn-23-'],
+    [href='#fn-31'],
+    [href^='#fn-31-']
+  ) {
   color: var(--rainbow-7) !important;
   -webkit-text-fill-color: currentColor !important;
 }
-.markdown-rendered sup.footnote-ref > a.footnote-link:is([href='#fn-8'], [href^='#fn-8-']),
-.claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-8'], [href^='#fn-8-']) {
+.markdown-rendered
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-8'],
+    [href^='#fn-8-'],
+    [href='#fn-16'],
+    [href^='#fn-16-'],
+    [href='#fn-24'],
+    [href^='#fn-24-'],
+    [href='#fn-32'],
+    [href^='#fn-32-']
+  ),
+.claudian-message-content
+  sup.footnote-ref
+  > a.footnote-link:is(
+    [href='#fn-8'],
+    [href^='#fn-8-'],
+    [href='#fn-16'],
+    [href^='#fn-16-'],
+    [href='#fn-24'],
+    [href^='#fn-24-'],
+    [href='#fn-32'],
+    [href^='#fn-32-']
+  ) {
   color: var(--rainbow-8) !important;
   -webkit-text-fill-color: currentColor !important;
 }
@@ -1348,51 +1521,52 @@ body.theme-dark .claudian-container .claudian-message-content .footnotes hr {
   -webkit-text-fill-color: var(--search-match-color) !important;
 }
 
-/* The back-reference arrows use the same cycle as their footnote. */
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-1'], [href^='#fnref-1-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-1'], [href^='#fnref-1-']) {
+/* The back-reference arrows use the same cycle as their footnote.
+   Keyed by the definition list item so any footnote number keeps cycling. */
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 1) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 1) a.footnote-backref {
   color: var(--rainbow-1) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-2'], [href^='#fnref-2-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-2'], [href^='#fnref-2-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 2) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 2) a.footnote-backref {
   color: var(--rainbow-2) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-3'], [href^='#fnref-3-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-3'], [href^='#fnref-3-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 3) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 3) a.footnote-backref {
   color: var(--rainbow-3) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-4'], [href^='#fnref-4-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-4'], [href^='#fnref-4-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 4) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 4) a.footnote-backref {
   color: var(--rainbow-4) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-5'], [href^='#fnref-5-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-5'], [href^='#fnref-5-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 5) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 5) a.footnote-backref {
   color: var(--rainbow-5) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-6'], [href^='#fnref-6-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-6'], [href^='#fnref-6-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 6) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 6) a.footnote-backref {
   color: var(--rainbow-6) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-7'], [href^='#fnref-7-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-7'], [href^='#fnref-7-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 7) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 7) a.footnote-backref {
   color: var(--rainbow-7) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
 }
-.markdown-rendered .footnotes a.footnote-backref:is([href='#fnref-8'], [href^='#fnref-8-']),
-.claudian-message-content .footnotes a.footnote-backref:is([href='#fnref-8'], [href^='#fnref-8-']) {
+.markdown-rendered .footnotes > ol > li:nth-child(8n) a.footnote-backref,
+.claudian-message-content .footnotes > ol > li:nth-child(8n) a.footnote-backref {
   color: var(--rainbow-8) !important;
   -webkit-text-fill-color: currentColor !important;
   text-decoration: none !important;
@@ -1453,41 +1627,41 @@ body.theme-dark .claudian-container .claudian-message-content .footnotes hr {
 .markdown-source-view.mod-cm6
   .cm-line.HyperMD-footnote
   .cm-hmd-footnote > .cm-underline::after {
-  content: none !important;
-  display: none !important;
+  content: none;
+  display: none;
 }
 
 /* Definition labels follow the reading list's rainbow cycle. */
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 1 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 1 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-1);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 2 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 2 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-2);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 3 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 3 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-3);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 4 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 4 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-4);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 5 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 5 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-5);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 6 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 6 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-6);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n + 7 of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n + 7 of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-7);
 }
 .cm-content
-  > .cm-line.HyperMD-footnote:nth-child(8n of .HyperMD-footnote:has(.cm-hmd-footnote)) {
+  > .cm-line.HyperMD-footnote:nth-child(8n of .HyperMD-footnote:not(.HyperMD-empty-line)) {
   --footnote-label-color: var(--rainbow-8);
 }
 
@@ -1996,9 +2170,9 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
 .markdown-source-view.mod-cm6 .cm-formatting-strong {
   display: inline !important;
   width: auto !important;
-  font-size: inherit !important;
-  font-family: inherit !important;
-  font-style: normal !important;
+  font-size: inherit;
+  font-family: inherit;
+  font-style: normal;
   background: none !important;
   background-image: none !important;
   color: var(--text-muted) !important;
@@ -2090,7 +2264,7 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
 }
 
 .external-link {
-  padding-right: 0 !important;
+  padding-right: 0;
 }
 
 /* Raw HTML anchors inside notes follow the Markdown link styles: external
@@ -2260,24 +2434,19 @@ a:hover,
 .internal-link.is-unresolved,
 .markdown-source-view.mod-cm6 .is-unresolved,
 .markdown-source-view.mod-cm6 .is-unresolved .cm-underline,
-.markdown-source-view.mod-cm6 .cm-underline.is-unresolved,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link:has(.is-unresolved),
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link:has(.is-unresolved) .cm-underline,
-.markdown-source-view.mod-cm6 .cm-underline:has(.is-unresolved) {
+.markdown-source-view.mod-cm6 .cm-underline.is-unresolved {
   /* Muted gray derived from body text, so it stays clearly dimmer than
      normal text in both light and dark themes. */
   --unresolved-link-color: color-mix(in srgb, var(--text-normal) 65%, transparent);
   color: var(--unresolved-link-color) !important;
   -webkit-text-fill-color: var(--unresolved-link-color) !important;
   background-image: none !important;
-  opacity: 1 !important;
+  opacity: 1;
 }
 
 .internal-link.is-unresolved,
 .markdown-source-view.mod-cm6 .is-unresolved .cm-underline,
-.markdown-source-view.mod-cm6 .cm-underline.is-unresolved,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link:has(.is-unresolved) .cm-underline,
-.markdown-source-view.mod-cm6 .cm-underline:has(.is-unresolved) {
+.markdown-source-view.mod-cm6 .cm-underline.is-unresolved {
   text-decoration-line: underline !important;
   text-decoration-style: solid !important;
   text-decoration-thickness: 1px;
@@ -2288,14 +2457,11 @@ a:hover,
 .internal-link.is-unresolved:hover,
 .markdown-source-view.mod-cm6 .is-unresolved:hover,
 .markdown-source-view.mod-cm6 .is-unresolved:hover .cm-underline,
-.markdown-source-view.mod-cm6 .cm-underline.is-unresolved:hover,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link:has(.is-unresolved):hover,
-.markdown-source-view.mod-cm6 .cm-hmd-internal-link:has(.is-unresolved):hover .cm-underline,
-.markdown-source-view.mod-cm6 .cm-underline:has(.is-unresolved):hover {
+.markdown-source-view.mod-cm6 .cm-underline.is-unresolved:hover {
   color: var(--unresolved-link-color) !important;
   -webkit-text-fill-color: var(--unresolved-link-color) !important;
   background-image: none !important;
-  opacity: 1 !important;
+  opacity: 1;
   text-decoration-color: var(--unresolved-link-color, var(--text-muted, #999)) !important;
 }
 
@@ -2338,7 +2504,7 @@ a:hover,
 .nav-file-title.is-being-renamed .nav-file-title-content::before,
 .nav-folder-title.is-being-renamed .nav-folder-title-content::before,
 .tree-item-self.is-being-renamed .tree-item-inner::before {
-  display: none !important;
+  display: none;
 }
 
 /* ============================================================
@@ -2348,7 +2514,7 @@ a:hover,
 /* Note embeds: drop the native accent bar on the left edge, and give
    the embed title the same rainbow gradient as links. */
 .markdown-embed {
-  border-inline-start: none !important;
+  border-inline-start: none;
 }
 
 /* Remove the native 24px embed indent so the title and the embedded
@@ -2384,7 +2550,7 @@ a:hover,
   background-position: 0 0, 0 50%;
   background-repeat: no-repeat, no-repeat;
   background-size: 100% 100%, 100% calc(100% - 4px);
-  background-color: transparent !important;
+  background-color: transparent;
   -webkit-background-clip: text, border-box;
   background-clip: text, border-box;
   -webkit-text-fill-color: transparent;
@@ -2469,7 +2635,7 @@ h3 a.tag,
 h4 a.tag,
 h5 a.tag,
 h6 a.tag {
-  font-size: inherit !important;
+  font-size: inherit;
 }
 
 a.tag[href*='#todo'],
@@ -2774,7 +2940,7 @@ body.theme-dark .date-input-segment[data-segment-type='second'] {
 }
 
 .metadata-container :is(.metadata-property-key, .metadata-property-value) {
-  border-bottom: none !important;
+  border-bottom: none;
 }
 
 .metadata-container
@@ -2801,8 +2967,8 @@ body.theme-dark .date-input-segment[data-segment-type='second'] {
   --checkbox-color: var(--color-accent);
   --checkbox-border-color: var(--color-accent);
   --checkbox-border-color-hover: var(--color-accent);
-  --checkbox-marker-color: #ffffff !important;
-  border-color: var(--color-accent) !important;
+  --checkbox-marker-color: #ffffff;
+  border-color: var(--color-accent);
   background-color: transparent !important;
   cursor: pointer;
   opacity: 1;
@@ -2822,7 +2988,7 @@ body.theme-dark .date-input-segment[data-segment-type='second'] {
   .metadata-property-value
   input.metadata-input-checkbox:checked {
   background-color: var(--color-accent) !important;
-  border-color: var(--color-accent) !important;
+  border-color: var(--color-accent);
 }
 
 /* Tag pills in the properties panel keep their pill background but use
@@ -2832,8 +2998,7 @@ body.theme-dark .date-input-segment[data-segment-type='second'] {
 .metadata-container
   :is(
     .metadata-property[data-property-type='tags'],
-    .metadata-property[data-property-key='tags'],
-    .metadata-property:has([data-property-type='tags'])
+    .metadata-property[data-property-key='tags']
   )
   .multi-select-pill-content {
   color: transparent !important;
@@ -3277,8 +3442,8 @@ s {
 .markdown-rendered ul > li > .list-bullet::after,
 .claudian-message-content ul > li > .list-bullet::after,
 .markdown-source-view.mod-cm6 .cm-formatting-list-ul > .list-bullet::after {
-  width: 8px !important;
-  height: 8px !important;
+  width: 8px;
+  height: 8px;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 1) > .list-bullet::after,
@@ -3397,8 +3562,8 @@ s {
    theme accent colour for unordered, ordered and task lists. */
 .markdown-rendered.show-indentation-guide li > ul::before,
 .markdown-rendered.show-indentation-guide li > ol::before {
-  border-inline-end-width: 2px !important;
-  border-inline-end-color: var(--color-accent) !important;
+  border-inline-end-width: 2px;
+  border-inline-end-color: var(--color-accent);
   opacity: 0.35;
 }
 
@@ -3414,43 +3579,43 @@ s {
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-2
   .cm-hmd-list-indent {
-  width: var(--list-indent) !important;
+  width: var(--list-indent);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-3
   .cm-hmd-list-indent {
-  width: calc(var(--list-indent) * 2) !important;
+  width: calc(var(--list-indent) * 2);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-4
   .cm-hmd-list-indent {
-  width: calc(var(--list-indent) * 3) !important;
+  width: calc(var(--list-indent) * 3);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-5
   .cm-hmd-list-indent {
-  width: calc(var(--list-indent) * 4) !important;
+  width: calc(var(--list-indent) * 4);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-6
   .cm-hmd-list-indent {
-  width: calc(var(--list-indent) * 5) !important;
+  width: calc(var(--list-indent) * 5);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-7
   .cm-hmd-list-indent {
-  width: calc(var(--list-indent) * 6) !important;
+  width: calc(var(--list-indent) * 6);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line-8
   .cm-hmd-list-indent {
-  width: calc(var(--list-indent) * 7) !important;
+  width: calc(var(--list-indent) * 7);
 }
 
 /* Live Preview indentation guides: Obsidian only draws its .cm-indent guide
@@ -3557,7 +3722,7 @@ blockquote {
 .markdown-source-view.mod-cm6 .cm-html-embed blockquote,
 .claudian-container .claudian-message-content blockquote {
   position: relative;
-  margin-right: 0 !important;
+  margin-right: 0;
   margin-bottom: 2em;
   padding: 1rem 2rem;
   color: #bdbdbd;
@@ -4318,7 +4483,7 @@ input[type="search"]::placeholder {
   --cm-75: color-mix(in srgb, var(--color-accent) 8%, transparent);
   box-shadow: 0 0 0 2px var(--cm-74),
     inset 0 0 8px var(--cm-75) !important;
-  outline: none !important;
+  outline: none;
 }
 
 /* Slider fill stays a solid accent color (Obsidian's own
@@ -4700,10 +4865,10 @@ input[type="search"]::placeholder {
   background-image: linear-gradient(var(--rainbow-veil), var(--rainbow-veil)),
     var(--rainbow-gradient) !important;
   background-size: 100% 100% !important;
-  border: none !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
-  outline: none !important;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  outline: none;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
@@ -4711,9 +4876,9 @@ input[type="search"]::placeholder {
 .workspace-leaf-content[data-type="file-explorer"] .nav-file.is-active,
 .workspace-leaf-content[data-type="file-explorer"] .nav-folder.is-active {
   background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
+  border: none;
+  box-shadow: none;
+  outline: none;
 }
 
 .workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active:hover,
@@ -4743,8 +4908,8 @@ input[type="search"]::placeholder {
 .workspace-leaf-content[data-type="file-explorer"] .nav-folder.is-active::before,
 .workspace-leaf-content[data-type="file-explorer"] .nav-folder.is-active::after {
   background: none !important;
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: none;
 }
 
 .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
@@ -4752,10 +4917,10 @@ input[type="search"]::placeholder {
   background-image: linear-gradient(var(--rainbow-veil), var(--rainbow-veil)),
     var(--rainbow-gradient) !important;
   background-size: 100% 100% !important;
-  border: none !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
-  outline: none !important;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  outline: none;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
@@ -4775,8 +4940,8 @@ input[type="search"]::placeholder {
 .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active::before,
 .workspace-leaf-content[data-type="outline"] .tree-item-self.is-active::after {
   background: none !important;
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: none;
 }
 
 /* Use the configured accent for active hotkey filters */
@@ -5516,9 +5681,9 @@ body.theme-light {
   background-color: var(--tooltip-background) !important;
   background-image: none !important;
   color: var(--text-normal) !important;
-  border: none !important;
+  border: none;
   border-radius: var(--tooltip-radius) !important;
-  box-shadow: var(--tooltip-shadow) !important;
+  box-shadow: var(--tooltip-shadow);
 }
 
 /* ---------------------------------------------------------------
@@ -5536,7 +5701,7 @@ body.theme-light {
    --------------------------------------------------------------- */
 
 .popover.hover-popover {
-  border: none !important;
+  border: none;
   border-radius: var(--radius-l, 12px);
   /* The surface follows --background-primary (and, with the wallpaper on,
      the panel slider via Background Changer). The rainbow ring is drawn
@@ -5906,12 +6071,12 @@ body.theme-light {
    ============================================================ */
 
 .canvas-control-group {
-  border: none !important;
-  box-shadow: none !important;
+  border: none;
+  box-shadow: none;
 }
 
 .canvas-control-item {
-  border-bottom: none !important;
+  border-bottom: none;
 }
 
 /* Nodes use the same card recipe as note blocks: rounded corners and the
@@ -7367,8 +7532,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   background-image: var(--search-match-gradient) !important;
   color: var(--search-match-color) !important;
   -webkit-text-fill-color: var(--search-match-color) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+  border-radius: 0;
+  box-shadow: none;
   padding: 0 2px;
   mix-blend-mode: normal;
   -webkit-box-decoration-break: clone;
@@ -7377,6 +7542,15 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
      of painting the whole paragraph width. */
   width: fit-content;
   max-width: 100%;
+}
+
+/* Code-block flashes wrap the block in `.el-pre`, so keep its normal
+   width and clip the orange fill to the code block's rounded frame
+   instead of shrinking the block to fit its text. */
+.el-pre.is-flashing {
+  width: auto;
+  padding: 0;
+  border-radius: 10px;
 }
 
 /* Settings search highlights — including plugin settings pages hosted
@@ -7389,7 +7563,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   color: var(--search-match-color) !important;
   -webkit-text-fill-color: var(--search-match-color) !important;
   border-radius: 0 !important;
-  box-shadow: none !important;
+  box-shadow: none;
   padding: 0 2px;
   mix-blend-mode: normal;
 }
@@ -7406,7 +7580,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   -webkit-background-clip: padding-box !important;
   background-clip: padding-box !important;
   border-radius: 0 !important;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 /* ============================================================
@@ -7532,8 +7706,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 
 /* Search suggestions: keep group labels and history items on one left edge */
 .mod-search-suggestion .suggestion-item {
-  padding-left: var(--size-4-2, 8px) !important;
-  margin-inline-start: 0 !important;
+  padding-left: var(--size-4-2, 8px);
+  margin-inline-start: 0;
 }
 
 /* Search suggestion group labels (搜索选项 / 搜索历史): accent color from Settings */
@@ -7557,7 +7731,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .outgoing-link-pane > .tree-item-self.is-clickable.is-collapsed:hover {
   color: var(--color-accent) !important;
   -webkit-text-fill-color: var(--color-accent) !important;
-  font-weight: var(--font-semibold, 600) !important;
+  font-weight: var(--font-semibold, 600);
 }
 
 .backlink-pane > .tree-item-self .tree-item-inner,
@@ -7566,7 +7740,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .outgoing-link-pane > .tree-item-self .tree-item-flair {
   color: var(--color-accent) !important;
   -webkit-text-fill-color: var(--color-accent) !important;
-  font-weight: var(--font-semibold, 600) !important;
+  font-weight: var(--font-semibold, 600);
 }
 
 
@@ -7968,7 +8142,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   )::after,
 .cm-html-embed input[type='checkbox']::after,
 .cm-html-embed input[type='radio']::after {
-  content: none !important;
+  content: none;
 }
 
 .markdown-rendered
@@ -8430,7 +8604,7 @@ body.theme-dark .cm-html-embed img.svg-figure-img {
    it inherits into SVG pattern content and makes the tiles invisible. */
 .workspace-leaf-content[data-mode='preview']
   > .view-content
-  > .markdown-source-view:has(svg [id]) {
+  > .markdown-source-view {
   display: flex !important;
   position: absolute !important;
   width: 0 !important;
@@ -11896,6 +12070,35 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-color: var(--fmt-link-ink) !important;
   }
 
+  /* Unresolved links stay muted gray with a straight underline in both
+     Live Preview and reading view, overriding the high-specificity
+     formatting-precedence rainbow link rules above. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-hmd-internal-link
+    .is-unresolved .cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-hmd-internal-link
+    .cm-underline.is-unresolved,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    a.internal-link.is-unresolved {
+    --unresolved-link-color: color-mix(in srgb, var(--text-normal) 65%, transparent);
+    color: var(--unresolved-link-color) !important;
+    -webkit-text-fill-color: var(--unresolved-link-color) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    text-decoration-line: underline !important;
+    text-decoration-style: solid !important;
+    text-decoration-thickness: 1px !important;
+    text-decoration-color: var(--unresolved-link-color) !important;
+    text-underline-offset: 3px;
+    opacity: 1;
+  }
+
   /* A lower format's band does not survive when a higher-tier format is inside. */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
@@ -12098,7 +12301,7 @@ body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
   text-decoration: none !important;
-  padding-bottom: 0 !important;
+  padding-bottom: 0;
 }
 
 /* ============================================================
@@ -12129,7 +12332,7 @@ body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme
 .markdown-rendered a.external-link::after,
 .cm-html-embed a.external-link::after,
 .markdown-source-view.mod-cm6 span.cm-link .cm-underline::after {
-  display: none !important;
+  display: none;
 }
 
 
