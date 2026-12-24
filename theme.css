@@ -1967,6 +1967,31 @@ mark {
   background-clip: padding-box;
 }
 
+/* Headings have a tighter line-height than the inline font box, so a
+   multi-line highlight band would overlap between wrapped lines. Give
+   highlighted runs inside headings a little extra line box height. */
+h1 mark,
+h2 mark,
+h3 mark,
+h4 mark,
+h5 mark,
+h6 mark,
+.cm-s-obsidian .cm-line.HyperMD-header .cm-highlight {
+  line-height: 1.35;
+}
+
+/* Live Preview renders raw HTML blocks inside `.cm-html-embed`, where the
+   heading font box is taller than in reading view; give those heading
+   highlights a bit more line box height so wrapped bands stay separate. */
+.cm-html-embed h1 mark,
+.cm-html-embed h2 mark,
+.cm-html-embed h3 mark,
+.cm-html-embed h4 mark,
+.cm-html-embed h5 mark,
+.cm-html-embed h6 mark {
+  line-height: 1.55;
+}
+
 /* Formatted fragments inside a Live Preview highlight are excluded from
    the band above so their own token style shows through. Obsidian's core
    `.cm-highlight` background must be cleared too, otherwise links, tags

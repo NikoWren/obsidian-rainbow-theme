@@ -1,6 +1,10 @@
 # Rainbow
 
+[![Star this repo](https://img.shields.io/badge/Star%20this%20repo-%E2%98%85-yellow?style=for-the-badge&logo=github)](https://github.com/NikoWren/obsidian-rainbow-theme)
+
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
+
+> If Rainbow makes your notes a little nicer, consider giving it a ⭐ Star — it helps support future updates.
 
 ## Screenshots
 
