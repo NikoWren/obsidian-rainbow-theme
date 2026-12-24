@@ -142,7 +142,7 @@ settings:
   --ink-user: #0f1218;
   --ink-mermaid: #0d1117;
   --ink-mermaid-surface: #161b22;
-  --ink-mermaid-surface-alt: #0f1218;
+  --ink-mermaid-surface-alt: #1c232d;
 }
 
 
@@ -172,23 +172,53 @@ settings:
   vertical-align: middle;
 }
 
-.markdown-preview-view ul > li.task-list-item,
 .claudian-container .claudian-message-content ul > li.task-list-item {
   text-indent: -3em;
 }
 
+/* Reading view: keep Obsidian's native task-list spacing (indent, wrapped
+   line alignment, nested list step) instead of the padded layout used for
+   chat messages. */
+.markdown-preview-view ul > li.task-list-item,
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered ul > li.task-list-item {
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.markdown-preview-view .contains-task-list .task-list-item .contains-task-list,
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list .task-list-item .contains-task-list {
+  padding-inline-start: 0;
+}
+
+.markdown-preview-view .contains-task-list .task-list-item ul.contains-task-list::before,
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list .task-list-item ul.contains-task-list::before {
+  left: var(--indentation-guide-reading-indent) !important;
+}
+
 .contains-task-list .task-list-item input[type='checkbox'] {
   position: relative;
-  top: 2px;
-  left: -8px;
+  top: 4px;
+  left: -5px;
   z-index: 10;
-  width: 20px;
-  height: 20px;
-  margin: 0;
+  width: var(--checkbox-size, 16px);
+  height: var(--checkbox-size, 16px);
+  margin: 0 4px 0 0;
   opacity: 0;
 }
 
-.markdown-preview-view .list-collapse-indicator {
+/* Reading view: the hidden native checkbox occupies its normal inline slot,
+   so text and wrapped lines line up exactly like the default theme. */
+.markdown-preview-view .contains-task-list .task-list-item input[type='checkbox'],
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list .task-list-item input[type='checkbox'] {
+  top: 0.2em;
+  left: 0;
+  margin: 0;
+  margin-inline-start: calc(var(--checkbox-size, 16px) * -1.5);
+  margin-inline-end: 0.6em;
+}
+
+.markdown-preview-view .list-collapse-indicator,
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .list-collapse-indicator {
   box-sizing: border-box;
   margin-left: -80px !important;
 }
@@ -196,13 +226,13 @@ settings:
 .contains-task-list .task-list-item::before {
   content: '';
   position: absolute;
-  top: 2px;
-  left: -25px;
+  top: calc(var(--list-spacing, 0.075em) + 0.2875em);
+  left: calc(var(--checkbox-size, 16px) * -1.5);
   display: inline-flex;
   justify-content: center;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
+  width: var(--checkbox-size, 16px);
+  height: var(--checkbox-size, 16px);
   margin-right: 15px;
   border: 2px solid var(--task-item-color, #9e9e9e);
   border-radius: 3px;
@@ -212,45 +242,53 @@ settings:
 
 /* No keyframe animation: toggling a checkbox re-renders the whole list in reading view, so the animation replays on every checked item */
 .contains-task-list .is-checked.task-list-item::before {
-  border: 10px solid var(--task-item-color, #0fb6d6);
+  border: calc(var(--checkbox-size, 16px) / 2) solid var(--task-item-color, #0fb6d6);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 1),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 1),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 1) {
   --task-item-color: var(--rainbow-1);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 2),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 2),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 2) {
   --task-item-color: var(--rainbow-2);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 3),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 3),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 3) {
   --task-item-color: var(--rainbow-3);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 4),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 4),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 4) {
   --task-item-color: var(--rainbow-4);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 5),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 5),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 5) {
   --task-item-color: var(--rainbow-5);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 6),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 6),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 6) {
   --task-item-color: var(--rainbow-6);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n + 7),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n + 7),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n + 7) {
   --task-item-color: var(--rainbow-7);
 }
 
 .markdown-preview-view .contains-task-list > .task-list-item:nth-child(8n),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list > .task-list-item:nth-child(8n),
 .claudian-message-content .contains-task-list > .task-list-item:nth-child(8n) {
   --task-item-color: var(--rainbow-8);
 }
@@ -301,27 +339,231 @@ settings:
 .contains-task-list .is-checked.task-list-item::after {
   content: '';
   position: absolute;
-  top: 8px;
+  top: 10.8px;
   left: -21px;
   z-index: 5;
-  width: 4px;
-  height: 8px;
-  border-right: 3px solid #212121;
-  border-bottom: 3px solid #212121;
-  transform: translate(0, -8px) rotate(45deg);
+  width: 3px;
+  height: 6px;
+  border-right: 2px solid #212121;
+  border-bottom: 2px solid #212121;
+  transform: translate(0, -6px) rotate(45deg);
   transform-origin: 0% 100%;
 }
 
 .markdown-preview-view ul > li.task-list-item.is-checked,
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered ul > li.task-list-item.is-checked {
+  color: var(--text-normal) !important;
+  /* Baseline-relative underline shifted up onto the strike line: unlike
+     line-through its height does not depend on each run's font metrics,
+     so formatted runs stay on the same line. */
+  text-decoration-line: underline !important;
+  text-decoration-color: var(--text-normal) !important;
+  text-underline-offset: -0.375rem !important;
+  text-decoration-skip-ink: none !important;
+  text-decoration-thickness: 1px !important;
+}
+
 .claudian-message-content ul > li.task-list-item.is-checked {
-  color: var(--task-item-color) !important;
+  color: var(--text-normal) !important;
   text-decoration: line-through !important;
 }
 
 .markdown-preview-view ul > li.task-list-item.is-checked ul > li:not(.is-checked),
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered ul > li.task-list-item.is-checked ul > li:not(.is-checked),
 .claudian-message-content ul > li.task-list-item.is-checked ul > li:not(.is-checked) {
   color: var(--text-normal) !important;
   text-decoration: none !important;
+}
+
+/* A checked item's strike-through must not bleed into nested tasks: an
+   atomic inline-block stops the ancestor's text-decoration from propagating. */
+.markdown-preview-view ul > li.task-list-item.is-checked > ul.contains-task-list,
+.markdown-source-view.mod-cm6.is-live-preview .markdown-rendered ul > li.task-list-item.is-checked > ul.contains-task-list {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+/* Formatted runs (bold, italic, inline code, links, tags) paint their text
+   with a clipped gradient, so the strike-through propagated from the task
+   item becomes invisible there. Keep the propagated line (no extra
+   decoration of their own, otherwise code would get a second line) and
+   recolour it to the body text colour. The repeated :root raises
+   specificity over the format colour rules further down the stylesheet. */
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > :is(strong, em, code, a),
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > p
+  :is(strong, em, code, a),
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > :is(strong, em, code, a)
+  :is(strong, em, code, a) {
+  text-decoration-line: none !important;
+  text-decoration-color: var(--text-normal) !important;
+  text-underline-offset: -0.375rem !important;
+  text-decoration-skip-ink: none !important;
+  text-decoration-thickness: 1px !important;
+}
+
+/* Inline code and tags carry horizontal padding that text decorations do
+   not cover. Drop it inside checked tasks so the line stays unbroken; the
+   tag pill keeps its width through its ::before background. */
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > :is(code, a.tag),
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > p
+  :is(code, a.tag) {
+  padding-inline: 0 !important;
+}
+
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > a.tag::before,
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > p
+  a.tag::before {
+  inset: 0 -4px !important;
+}
+
+/* Inline math is an inline-block, so no text-decoration reaches it. Draw
+   the strike line as a straight overlay across the formula at the same
+   height as the surrounding task text. */
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > :is(.math-inline, .math:not(.math-block)),
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > p
+  :is(.math-inline, .math:not(.math-block)) {
+  position: relative;
+}
+
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > :is(.math-inline, .math:not(.math-block))::after,
+:root:root:root:root:root:root
+  :is(.markdown-preview-view, .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered)
+  ul
+  > li.task-list-item.is-checked
+  > p
+  :is(.math-inline, .math:not(.math-block))::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.6275em;
+  height: 1px;
+  background: var(--text-normal);
+  pointer-events: none;
+}
+
+/* Live Preview: mirror the reading-view checked-task strike. The line is an
+   underline shifted up onto the strike position so it stays continuous
+   through formatted runs. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X']) {
+  color: var(--text-normal) !important;
+  text-decoration-line: underline !important;
+  text-decoration-color: var(--text-normal) !important;
+  text-underline-offset: -0.375rem !important;
+  text-decoration-skip-ink: none !important;
+  text-decoration-thickness: 1px !important;
+}
+
+/* Inline code padding is not covered by text decorations: drop it inside
+   checked tasks so the line stays unbroken before and after the code. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X'])
+  span.cm-inline-code:not(.cm-formatting):not(.cm-formatting-code) {
+  padding-inline: 0 !important;
+  text-decoration-line: none !important;
+  text-decoration-color: var(--text-normal) !important;
+  text-underline-offset: -0.375rem !important;
+  text-decoration-skip-ink: none !important;
+  text-decoration-thickness: 1px !important;
+}
+
+/* Tag pills pad their first and last span by 5px, which the underline does
+   not cover. Fill those two ends with a matching strike segment. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X'])
+  span:is(.cm-hashtag-begin, .cm-formatting-hashtag, .cm-hashtag-end) {
+  position: relative;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X'])
+  span:is(.cm-hashtag-begin, .cm-formatting-hashtag)::before {
+  content: '';
+  position: absolute;
+  top: 0.85em;
+  left: 0;
+  width: 5px;
+  height: 1px;
+  background: var(--text-normal);
+  pointer-events: none;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X'])
+  span.cm-hashtag-end::after {
+  content: '';
+  position: absolute;
+  top: 0.85em;
+  right: 0;
+  width: 5px;
+  height: 1px;
+  background: var(--text-normal);
+  pointer-events: none;
+}
+
+/* Inline math is an atomic inline-block, so no text-decoration reaches it.
+   Draw the strike as a straight overlay at the same height as task text. */
+:root:root:root:root:root:root
+  .markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X'])
+  :is(.math-inline, .math:not(.math-block)) {
+  position: relative;
+}
+
+:root:root:root:root:root:root
+  .markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X'])
+  :is(.math-inline, .math:not(.math-block))::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.6275em;
+  height: 1px;
+  background: var(--text-normal);
+  pointer-events: none;
 }
 
 /* ============================================================
@@ -580,8 +822,8 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
 .markdown-rendered pre:is(.language-markdown, .language-md) .token.code-snippet {
   color: transparent !important;
   background-image: linear-gradient(90deg, #4aa6f2, #8accff, #c4e5ff);
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent !important;
 }
 
@@ -681,8 +923,8 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
   span.cm-formatting-code {
   color: transparent !important;
   background-image: linear-gradient(90deg, #4aa6f2, #8accff, #c4e5ff) !important;
-  background-clip: text !important;
   -webkit-background-clip: text !important;
+  background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
@@ -888,6 +1130,7 @@ body.theme-light .markdown-source-view.mod-cm6 .cm-html-embed pre code {
   right: 8px;
   padding: 0.15em 0.8em;
   border: none !important;
+  -webkit-appearance: none;
   appearance: none;
   box-shadow: none !important;
   border-radius: 8px;
@@ -933,15 +1176,15 @@ pre.code-lang-host,
 .markdown-source-view.mod-cm6 .cm-comment,
 .markdown-source-view.mod-cm6 .cm-formatting-comment {
   background-image: linear-gradient(90deg, #00f078 0%, #00c8ff 100%) !important;
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-comment {
   background-image: none !important;
-  background-clip: initial;
   -webkit-background-clip: initial;
+  background-clip: initial;
   -webkit-text-fill-color: currentColor;
 }
 
@@ -1048,6 +1291,58 @@ body.theme-dark .claudian-container .claudian-message-content .footnotes hr {
 .claudian-message-content sup.footnote-ref > a.footnote-link:is([href='#fn-8'], [href^='#fn-8-']) {
   color: var(--rainbow-8) !important;
   -webkit-text-fill-color: currentColor !important;
+}
+
+/* Keep the native footnote reference badge background on hover. Obsidian
+   1.16+ switches it to a translucent accent tint on hover, which lets the
+   jump-flash square behind the reference show through and cover the badge. */
+.markdown-rendered sup.footnote-ref > a.footnote-link:hover,
+.markdown-rendered sup.footnote-ref > a.footnote-link:focus-visible,
+.claudian-message-content sup.footnote-ref > a.footnote-link:hover,
+.claudian-message-content sup.footnote-ref > a.footnote-link:focus-visible {
+  background-color: var(--footnote-ref-background) !important;
+}
+
+/* When jumping to a footnote, Obsidian flashes the definition <li> with a
+   dark text-fill colour; the list marker inherits that fill and vanishes
+   outside the flash background. Give the flashed li its rainbow fill for
+   the marker, while keeping the definition text dark on the flash. */
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 1).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 1).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-1) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 2).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 2).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-2) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 3).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 3).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-3) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 4).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 4).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-4) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 5).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 5).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-5) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 6).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 6).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-6) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n + 7).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n + 7).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-7) !important;
+}
+.markdown-rendered .footnotes > ol > li:nth-child(8n).is-flashing,
+.claudian-message-content .footnotes > ol > li:nth-child(8n).is-flashing {
+  -webkit-text-fill-color: var(--rainbow-8) !important;
+}
+.markdown-rendered .footnotes > ol > li.is-flashing > *,
+.claudian-message-content .footnotes > ol > li.is-flashing > * {
+  color: var(--search-match-color) !important;
+  -webkit-text-fill-color: var(--search-match-color) !important;
 }
 
 /* The back-reference arrows use the same cycle as their footnote. */
@@ -1202,6 +1497,148 @@ body.theme-dark .claudian-container .claudian-message-content .footnotes hr {
   .cm-line.HyperMD-footnote
   .cm-hmd-footnote > .cm-underline {
   color: var(--footnote-label-color, var(--text-muted)) !important;
+}
+
+/* Live Preview footnote references follow the same 8-colour cycle as the
+   reading view. Live Preview spans carry no footnote id, so the cycle is
+   based on the order of the lines that contain references, with each extra
+   reference on the same line taking the next colour. */
+.cm-content
+  > .cm-line:nth-child(8n + 1 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-1);
+  --fn-ref-2: var(--rainbow-2);
+  --fn-ref-3: var(--rainbow-3);
+  --fn-ref-4: var(--rainbow-4);
+  --fn-ref-5: var(--rainbow-5);
+  --fn-ref-6: var(--rainbow-6);
+  --fn-ref-7: var(--rainbow-7);
+  --fn-ref-8: var(--rainbow-8);
+}
+.cm-content
+  > .cm-line:nth-child(8n + 2 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-2);
+  --fn-ref-2: var(--rainbow-3);
+  --fn-ref-3: var(--rainbow-4);
+  --fn-ref-4: var(--rainbow-5);
+  --fn-ref-5: var(--rainbow-6);
+  --fn-ref-6: var(--rainbow-7);
+  --fn-ref-7: var(--rainbow-8);
+  --fn-ref-8: var(--rainbow-1);
+}
+.cm-content
+  > .cm-line:nth-child(8n + 3 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-3);
+  --fn-ref-2: var(--rainbow-4);
+  --fn-ref-3: var(--rainbow-5);
+  --fn-ref-4: var(--rainbow-6);
+  --fn-ref-5: var(--rainbow-7);
+  --fn-ref-6: var(--rainbow-8);
+  --fn-ref-7: var(--rainbow-1);
+  --fn-ref-8: var(--rainbow-2);
+}
+.cm-content
+  > .cm-line:nth-child(8n + 4 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-4);
+  --fn-ref-2: var(--rainbow-5);
+  --fn-ref-3: var(--rainbow-6);
+  --fn-ref-4: var(--rainbow-7);
+  --fn-ref-5: var(--rainbow-8);
+  --fn-ref-6: var(--rainbow-1);
+  --fn-ref-7: var(--rainbow-2);
+  --fn-ref-8: var(--rainbow-3);
+}
+.cm-content
+  > .cm-line:nth-child(8n + 5 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-5);
+  --fn-ref-2: var(--rainbow-6);
+  --fn-ref-3: var(--rainbow-7);
+  --fn-ref-4: var(--rainbow-8);
+  --fn-ref-5: var(--rainbow-1);
+  --fn-ref-6: var(--rainbow-2);
+  --fn-ref-7: var(--rainbow-3);
+  --fn-ref-8: var(--rainbow-4);
+}
+.cm-content
+  > .cm-line:nth-child(8n + 6 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-6);
+  --fn-ref-2: var(--rainbow-7);
+  --fn-ref-3: var(--rainbow-8);
+  --fn-ref-4: var(--rainbow-1);
+  --fn-ref-5: var(--rainbow-2);
+  --fn-ref-6: var(--rainbow-3);
+  --fn-ref-7: var(--rainbow-4);
+  --fn-ref-8: var(--rainbow-5);
+}
+.cm-content
+  > .cm-line:nth-child(8n + 7 of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-7);
+  --fn-ref-2: var(--rainbow-8);
+  --fn-ref-3: var(--rainbow-1);
+  --fn-ref-4: var(--rainbow-2);
+  --fn-ref-5: var(--rainbow-3);
+  --fn-ref-6: var(--rainbow-4);
+  --fn-ref-7: var(--rainbow-5);
+  --fn-ref-8: var(--rainbow-6);
+}
+.cm-content
+  > .cm-line:nth-child(8n of .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))) {
+  --fn-ref-1: var(--rainbow-8);
+  --fn-ref-2: var(--rainbow-1);
+  --fn-ref-3: var(--rainbow-2);
+  --fn-ref-4: var(--rainbow-3);
+  --fn-ref-5: var(--rainbow-4);
+  --fn-ref-6: var(--rainbow-5);
+  --fn-ref-7: var(--rainbow-6);
+  --fn-ref-8: var(--rainbow-7);
+}
+
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 1 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-1, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 2 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-2, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 3 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-3, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 4 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-4, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 5 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-5, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 6 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-6, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n + 7 of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-7, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cm-content
+  > .cm-line:has(span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote))
+  span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote):nth-child(8n of span.cm-footref:not(.cm-formatting):not(.cm-formatting-inline-footnote)) {
+  color: var(--fn-ref-8, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 
@@ -1515,8 +1952,8 @@ i {
   color: #00eaff !important;
   font-family: 'OperatorMonoSSmLig-Book', 'Rubik', sans-serif !important;
   background-image: linear-gradient(90deg, #00eaff 0%, #405bff 100%) !important;
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -1627,12 +2064,12 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   height: 6px;
   background: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206%206'%3E%3Cpath%20d='M0%203%20C0.5%203%200.5%201%201.5%201%20C2.5%201%202.5%203%203%203%20C3.5%203%203.5%205%204.5%205%20C5.5%205%205.5%203%206%203'%20fill='none'%20stroke='white'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3C/svg%3E");
-  -webkit-mask-position: left center;
-  -webkit-mask-repeat: repeat-x;
-  -webkit-mask-size: 6px 6px;
   mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206%206'%3E%3Cpath%20d='M0%203%20C0.5%203%200.5%201%201.5%201%20C2.5%201%202.5%203%203%203%20C3.5%203%203.5%205%204.5%205%20C5.5%205%205.5%203%206%203'%20fill='none'%20stroke='white'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-position: left center;
   mask-position: left center;
+  -webkit-mask-repeat: repeat-x;
   mask-repeat: repeat-x;
+  -webkit-mask-size: 6px 6px;
   mask-size: 6px 6px;
   pointer-events: none;
   transition: height 200ms ease;
@@ -1682,12 +2119,12 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   height: 6px;
   background: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206%206'%3E%3Cpath%20d='M0%203%20C0.5%203%200.5%201%201.5%201%20C2.5%201%202.5%203%203%203%20C3.5%203%203.5%205%204.5%205%20C5.5%205%205.5%203%206%203'%20fill='none'%20stroke='white'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3C/svg%3E");
-  -webkit-mask-position: left center;
-  -webkit-mask-repeat: repeat-x;
-  -webkit-mask-size: 6px 6px;
   mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206%206'%3E%3Cpath%20d='M0%203%20C0.5%203%200.5%201%201.5%201%20C2.5%201%202.5%203%203%203%20C3.5%203%203.5%205%204.5%205%20C5.5%205%205.5%203%206%203'%20fill='none'%20stroke='white'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-position: left center;
   mask-position: left center;
+  -webkit-mask-repeat: repeat-x;
   mask-repeat: repeat-x;
+  -webkit-mask-size: 6px 6px;
   mask-size: 6px 6px;
   pointer-events: none;
 }
@@ -1767,6 +2204,16 @@ a,
 a:hover,
 .internal-link:hover {
   color: #0fb6d6;
+}
+
+/* Inline fields like [status:: 进行中] are parsed as bare links in Live
+   Preview. Keep their hover text in the normal body color instead of
+   switching to the accent color. */
+.markdown-source-view.mod-cm6 .cm-hmd-barelink.cm-link:hover,
+.markdown-source-view.mod-cm6 .cm-hmd-barelink.cm-link:hover .cm-underline {
+  color: var(--text-normal) !important;
+  -webkit-text-fill-color: var(--text-normal) !important;
+  background-image: none !important;
 }
 
 .internal-link:hover,
@@ -1859,22 +2306,22 @@ a:hover,
   vertical-align: -0.15em;
   background-color: currentColor;
   content: '';
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
   -webkit-mask-position: center;
+  mask-position: center;
   -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .nav-folder-title-content::before {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6.5h7l2 2H21v9.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 18.3zM3 9h18' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6.5h7l2 2H21v9.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 18.3zM3 9h18' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6.5h7l2 2H21v9.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 18.3zM3 9h18' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .nav-file-title-content::before {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3.5h8l4.5 4.5v12H6zM14 3.5V8h4.5M9 12h6M9 15h6' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3.5h8l4.5 4.5v12H6zM14 3.5V8h4.5M9 12h6M9 15h6' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3.5h8l4.5 4.5v12H6zM14 3.5V8h4.5M9 12h6M9 15h6' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* Hide custom icons and the left bar while renaming so the caret/input is not left of the icon */
@@ -1977,7 +2424,7 @@ a.tag {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   white-space: nowrap;
-  border-radius: 4px;
+  border-radius: var(--tag-radius, 2em);
   padding: 2px 6px;
   text-decoration: none;
   font-style: normal;
@@ -2099,8 +2546,8 @@ a.tag[href*='#想法']::before {
 .metadata-properties-heading .metadata-properties-title {
   background-image: linear-gradient(90deg, #47c9a3, #7edc8e, #b8f5ce);
   font-weight: 700;
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
@@ -2152,58 +2599,108 @@ a.tag[href*='#想法']::before {
 
 /* Native date inputs expose separate YYYY / MM / DD fields. Only the
    number colors are themed; the field keeps Obsidian's native layout. */
-body.theme-light
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-year-field,
-body.theme-light
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-year-field {
-  color: #1d4ed8;
+body.theme-light input[type='date']::-webkit-datetime-edit-year-field,
+body.theme-light input[type='datetime-local']::-webkit-datetime-edit-year-field {
+  color: #1d4ed8 !important;
 }
 
-body.theme-light
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-month-field,
-body.theme-light
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-month-field {
-  color: #6d28d9;
+body.theme-light input[type='date']::-webkit-datetime-edit-month-field,
+body.theme-light input[type='datetime-local']::-webkit-datetime-edit-month-field {
+  color: #6d28d9 !important;
 }
 
-body.theme-light
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-day-field,
-body.theme-light
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-day-field {
-  color: #15803d;
+body.theme-light input[type='date']::-webkit-datetime-edit-day-field,
+body.theme-light input[type='datetime-local']::-webkit-datetime-edit-day-field {
+  color: #15803d !important;
 }
 
-body.theme-dark
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-year-field,
-body.theme-dark
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-year-field {
-  color: #93c5fd;
+body.theme-light input[type='datetime-local']::-webkit-datetime-edit-hour-field {
+  color: #b45309 !important;
 }
 
-body.theme-dark
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-month-field,
-body.theme-dark
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-month-field {
-  color: #c4b5fd;
+body.theme-light input[type='datetime-local']::-webkit-datetime-edit-minute-field {
+  color: #be185d !important;
 }
 
-body.theme-dark
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-day-field,
-body.theme-dark
-  :is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-day-field {
-  color: #86efac;
+body.theme-light input[type='datetime-local']::-webkit-datetime-edit-second-field {
+  color: #0e7490 !important;
+}
+
+body.theme-dark input[type='date']::-webkit-datetime-edit-year-field,
+body.theme-dark input[type='datetime-local']::-webkit-datetime-edit-year-field {
+  color: #93c5fd !important;
+}
+
+body.theme-dark input[type='date']::-webkit-datetime-edit-month-field,
+body.theme-dark input[type='datetime-local']::-webkit-datetime-edit-month-field {
+  color: #c4b5fd !important;
+}
+
+body.theme-dark input[type='date']::-webkit-datetime-edit-day-field,
+body.theme-dark input[type='datetime-local']::-webkit-datetime-edit-day-field {
+  color: #86efac !important;
+}
+
+body.theme-dark input[type='datetime-local']::-webkit-datetime-edit-hour-field {
+  color: #fcd34d !important;
+}
+
+body.theme-dark input[type='datetime-local']::-webkit-datetime-edit-minute-field {
+  color: #f9a8d4 !important;
+}
+
+body.theme-dark input[type='datetime-local']::-webkit-datetime-edit-second-field {
+  color: #67e8f9 !important;
+}
+
+/* Obsidian 1.16 renders property date/datetime values as contenteditable
+   segments instead of native date inputs. Give those the same palette. */
+body.theme-light .date-input-segment[data-segment-type='year'] {
+  color: #1d4ed8 !important;
+}
+
+body.theme-light .date-input-segment[data-segment-type='month'] {
+  color: #6d28d9 !important;
+}
+
+body.theme-light .date-input-segment[data-segment-type='day'] {
+  color: #15803d !important;
+}
+
+body.theme-light .date-input-segment[data-segment-type='hour'] {
+  color: #b45309 !important;
+}
+
+body.theme-light .date-input-segment[data-segment-type='minute'] {
+  color: #be185d !important;
+}
+
+body.theme-light .date-input-segment[data-segment-type='second'] {
+  color: #0e7490 !important;
+}
+
+body.theme-dark .date-input-segment[data-segment-type='year'] {
+  color: #93c5fd !important;
+}
+
+body.theme-dark .date-input-segment[data-segment-type='month'] {
+  color: #c4b5fd !important;
+}
+
+body.theme-dark .date-input-segment[data-segment-type='day'] {
+  color: #86efac !important;
+}
+
+body.theme-dark .date-input-segment[data-segment-type='hour'] {
+  color: #fcd34d !important;
+}
+
+body.theme-dark .date-input-segment[data-segment-type='minute'] {
+  color: #f9a8d4 !important;
+}
+
+body.theme-dark .date-input-segment[data-segment-type='second'] {
+  color: #67e8f9 !important;
 }
 
 [data-property-type='multitext'].metadata-property-type-menu__type,
@@ -2290,6 +2787,70 @@ body.theme-dark
     .metadata-property-value input
   ) {
   background-color: transparent !important;
+}
+
+/* Property checkboxes: the transparent input rule above hid the checked
+   fill and marker, so the box looked unclickable. Restore a visible
+   accent border/fill and a readable checkmark. */
+.metadata-container
+  .metadata-property-value
+  input.metadata-input-checkbox {
+  --checkbox-color: var(--color-accent);
+  --checkbox-border-color: var(--color-accent);
+  --checkbox-border-color-hover: var(--color-accent);
+  --checkbox-marker-color: #ffffff !important;
+  border-color: var(--color-accent) !important;
+  background-color: transparent !important;
+  cursor: pointer;
+  opacity: 1;
+  pointer-events: auto;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.metadata-container
+  .metadata-property-value
+  input.metadata-input-checkbox:hover {
+  --cm-8: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  box-shadow: 0 0 0 3px var(--cm-8);
+}
+
+.metadata-container
+  .metadata-property-value
+  input.metadata-input-checkbox:checked {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* Tag pills in the properties panel keep their pill background but use
+   the same rainbow gradient text as tags in notes. Aliases and other
+   multitext properties share the same pill DOM, so scope this to the
+   tags property only. */
+.metadata-container
+  :is(
+    .metadata-property[data-property-type='tags'],
+    .metadata-property[data-property-key='tags'],
+    .metadata-property:has([data-property-type='tags'])
+  )
+  .multi-select-pill-content {
+  color: transparent !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--rainbow-1),
+    var(--rainbow-2),
+    var(--rainbow-3),
+    var(--rainbow-4),
+    var(--rainbow-5),
+    var(--rainbow-6),
+    var(--rainbow-7),
+    var(--rainbow-8)
+  );
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent !important;
 }
 
 /* ============================================================
@@ -2630,8 +3191,8 @@ del,
 s {
   color: #ff146f !important;
   background-image: linear-gradient(90deg, #ff146f 0%, #ff7100 100%) !important;
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   text-decoration-line: line-through;
   text-decoration-color: #ff3f58 !important;
@@ -2719,98 +3280,106 @@ s {
 
 .markdown-rendered ul > li:nth-child(8n + 1) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 1) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 1 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 1 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-1) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 2) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 2) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 2 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 2 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-2) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 3) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 3) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 3 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 3 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-3) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 4) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 4) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 4 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 4 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-4) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 5) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 5) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 5 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 5 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-5) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 6) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 6) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 6 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 6 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-6) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n + 7) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n + 7) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 7 of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 7 of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-7) !important;
 }
 
 .markdown-rendered ul > li:nth-child(8n) > .list-bullet::after,
 .claudian-message-content ul > li:nth-child(8n) > .list-bullet::after,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n of .cm-line:has(.cm-formatting-list-ul)) .cm-formatting-list-ul > .list-bullet::after {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n of .cm-line:has(.cm-formatting-list-ul):not(.HyperMD-task-line)) .cm-formatting-list-ul > .list-bullet::after {
   background-color: var(--rainbow-8) !important;
 }
 
 .markdown-rendered li:nth-child(8n + 1)::marker,
 .claudian-message-content li:nth-child(8n + 1)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 1 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 1 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-1) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n + 2)::marker,
 .claudian-message-content li:nth-child(8n + 2)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 2 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 2 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-2) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n + 3)::marker,
 .claudian-message-content li:nth-child(8n + 3)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 3 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 3 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-3) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n + 4)::marker,
 .claudian-message-content li:nth-child(8n + 4)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 4 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 4 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-4) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n + 5)::marker,
 .claudian-message-content li:nth-child(8n + 5)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 5 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 5 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-5) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n + 6)::marker,
 .claudian-message-content li:nth-child(8n + 6)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 6 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 6 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-6) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n + 7)::marker,
 .claudian-message-content li:nth-child(8n + 7)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 7 of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n + 7 of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-7) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-rendered li:nth-child(8n)::marker,
 .claudian-message-content li:nth-child(8n)::marker,
-.markdown-source-view.mod-cm6 .cm-line:nth-child(8n of .cm-line:has(.cm-formatting-list)) .cm-formatting-list {
+.markdown-source-view.mod-cm6 .cm-line:nth-child(8n of .cm-line:has(.cm-formatting-list-ol)) .cm-formatting-list-ol {
   color: var(--rainbow-8) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .markdown-source-view.mod-cm6 .cm-indent::before {
@@ -2823,6 +3392,129 @@ s {
 
 .markdown-source-view.mod-cm6 .cm-active-indent::before {
   opacity: 0.8;
+}
+
+/* Live Preview list indentation: reading mode indents each nesting level by
+   --list-indent, while Live Preview uses the literal source spaces (about
+   10px for a 2-space indent). Give the indent span of each nesting depth
+   the same width as reading mode so nested bullets, numbers and task
+   checkboxes line up between the two modes. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-2
+  .cm-hmd-list-indent {
+  width: var(--list-indent) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-3
+  .cm-hmd-list-indent {
+  width: calc(var(--list-indent) * 2) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-4
+  .cm-hmd-list-indent {
+  width: calc(var(--list-indent) * 3) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-5
+  .cm-hmd-list-indent {
+  width: calc(var(--list-indent) * 4) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-6
+  .cm-hmd-list-indent {
+  width: calc(var(--list-indent) * 5) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-7
+  .cm-hmd-list-indent {
+  width: calc(var(--list-indent) * 6) !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line-8
+  .cm-hmd-list-indent {
+  width: calc(var(--list-indent) * 7) !important;
+}
+
+/* Live Preview indentation guides: Obsidian only draws its .cm-indent guide
+   for 4-space source indentation, so 2-space nested lists show no guide line
+   while reading mode does. Draw the same guide as a line background instead:
+   one line per nesting level, offset by --indentation-guide-editing-indent
+   inside each --list-indent step, matching reading mode's placement. Using
+   the line box keeps the guide continuous between adjacent lines. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line {
+  --rbs-list-guide: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(var(--indentation-guide-editing-indent) - var(--indentation-guide-width)),
+    var(--indentation-guide-color) calc(var(--indentation-guide-editing-indent) - var(--indentation-guide-width)),
+    var(--indentation-guide-color) var(--indentation-guide-editing-indent),
+    transparent var(--indentation-guide-editing-indent),
+    transparent var(--list-indent)
+  );
+}
+
+/* Replace Obsidian's own 4-space guide with the background above so
+   4-space indented lists do not show a doubled line. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line
+  .cm-indent::before {
+  display: none;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-2 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: var(--list-indent) 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-3 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--list-indent) * 2) 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-4 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--list-indent) * 3) 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-5 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--list-indent) * 4) 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-6 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--list-indent) * 5) 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-7 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--list-indent) * 6) 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line-8 {
+  background-image: var(--rbs-list-guide);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: calc(var(--list-indent) * 7) 100%;
 }
 
 /* ============================================================
@@ -3068,8 +3760,8 @@ blockquote {
 .cm-strong,
 strong,
 b {
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   padding: 0;
   color: #7aa2f7;
@@ -3079,7 +3771,7 @@ b {
 
 /* Bold/italic formatting marks are neutralised in the italic section. */
 
-strong .math.math-inline .MathJax {
+strong .math.math-inline mjx-container {
   position: inherit !important;
 }
 
@@ -3189,11 +3881,12 @@ b kbd {
   border-radius: var(--card-radius);
   padding-inline: 2rem;
   box-shadow: var(--card-shadow);
-  background: color-mix(
+  --cm-85: color-mix(
     in srgb,
     var(--callout-accent) 24%,
     var(--ink-surface)
   );
+  background: var(--cm-85);
 }
 
 /* Edit mode never uses the card treatment. */
@@ -3206,8 +3899,8 @@ b kbd {
 .claudian-container .claudian-message-content .callout-title-inner {
   color: transparent;
   background: linear-gradient(135deg, var(--callout-accent), var(--callout-accent-2));
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -3307,18 +4000,22 @@ body .workspace-ribbon.mod-right.is-collapsed {
 }
 
 .workspace-ribbon .clickable-icon.side-dock-ribbon-action:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --cm-84: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  background-color: var(--cm-84);
   color: var(--text-accent);
 }
 
 .workspace-ribbon .clickable-icon.side-dock-ribbon-action:active {
-  background-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  --cm-83: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  background-color: var(--cm-83);
   color: var(--text-accent);
 }
 
 .workspace-ribbon .clickable-icon.side-dock-ribbon-action:focus-visible {
-  background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --cm-82: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  background-color: var(--cm-82);
+  --cm-81: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  box-shadow: 0 0 0 2px var(--cm-81);
   color: var(--text-accent);
   outline: none;
 }
@@ -3329,8 +4026,10 @@ body .workspace-ribbon.mod-right.is-collapsed {
 
 .nav-file-title.is-active,
 .nav-folder-title.is-active {
-  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --cm-80: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  background: var(--cm-80);
+  --cm-79: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border: 1px solid var(--cm-79);
   color: var(--text-accent);
 }
 
@@ -3553,14 +4252,16 @@ input[type="search"]::placeholder {
 }
 
 .theme-dark input[type="color"]:hover::-webkit-color-swatch {
+  --cm-78: color-mix(in srgb, var(--color-accent) 45%, transparent);
   box-shadow: inset 0 0 0 2px var(--color-accent),
-    0 0 6px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    0 0 6px var(--cm-78);
 }
 
 .theme-dark input[type="color"]:focus::-webkit-color-swatch,
 .theme-dark input[type="color"]:focus-visible::-webkit-color-swatch {
+  --cm-77: color-mix(in srgb, var(--color-accent) 45%, transparent);
   box-shadow: inset 0 0 0 1px var(--color-accent),
-    0 0 0 2px color-mix(in srgb, var(--color-accent) 45%, transparent);
+    0 0 0 2px var(--cm-77);
 }
 
 /* Focus state for text fields, search boxes and textareas.
@@ -3585,9 +4286,12 @@ input[type="search"]::placeholder {
     .prompt-input,
     .document-search-input
   ):focus {
-  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 32%, transparent),
-    inset 0 0 8px color-mix(in srgb, var(--color-accent) 8%, transparent) !important;
+  --cm-76: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-color: var(--cm-76) !important;
+  --cm-74: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  --cm-75: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  box-shadow: 0 0 0 2px var(--cm-74),
+    inset 0 0 8px var(--cm-75) !important;
   outline: none !important;
 }
 
@@ -4554,8 +5258,8 @@ body.theme-light {
 .dt-root .dt-theme-repo-text,
 .dt-root .dt-market-repo-text {
   background-image: none !important;
-  background-clip: border-box !important;
   -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
 }
 
 
@@ -4615,7 +5319,8 @@ body.theme-light {
 /* The recording state ("Press hotkey...") keeps its accent fill. */
 .setting-hotkey.mod-active {
   background-color: var(--interactive-accent) !important;
-  border-color: color-mix(in srgb, var(--interactive-accent) 70%, transparent) !important;
+  --cm-73: color-mix(in srgb, var(--interactive-accent) 70%, transparent);
+  border-color: var(--cm-73) !important;
   color: var(--text-on-accent) !important;
   -webkit-text-fill-color: var(--text-on-accent) !important;
 }
@@ -4738,8 +5443,8 @@ body.theme-light {
   background-image: var(--rainbow-gradient);
   -webkit-mask: linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
@@ -4823,8 +5528,8 @@ body.theme-light {
   background-image: var(--rainbow-gradient);
   -webkit-mask: linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
   z-index: 10;
@@ -5196,14 +5901,16 @@ body.theme-light {
 .canvas-node.is-selected .canvas-node-container,
 .canvas-node.is-focused .canvas-node-container {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 32%, transparent),
+  --cm-72: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  box-shadow: 0 0 0 2px var(--cm-72),
     var(--card-shadow);
 }
 
 /* Edges: muted accent by default; edges with their own canvas colour
    keep it. */
 .canvas-edges g:not(.is-themed) .canvas-display-path {
-  stroke: color-mix(in srgb, var(--color-accent) 45%, var(--text-muted));
+  --cm-71: color-mix(in srgb, var(--color-accent) 45%, var(--text-muted));
+  stroke: var(--cm-71);
 }
 
 .canvas-edges g.is-selected .canvas-display-path,
@@ -5700,8 +6407,8 @@ body .claudian-welcome-greeting::before {
   --mmd-node-strength: 70%;
   /* Diagram lines read brighter than the dark canvas; the default
      55% alpha blue all but disappeared against the ink. */
-  --mermaid-line-color: rgba(150, 180, 255, 0.85);
-  --pele-line: rgba(150, 180, 255, 0.85);
+  --mermaid-line-color: rgba(140, 165, 220, 0.72);
+  --pele-line: rgba(140, 165, 220, 0.72);
 }
 
 .theme-light .mermaid {
@@ -5714,8 +6421,8 @@ body .claudian-welcome-greeting::before {
   --mermaid-text-color: var(--text-normal);
   --mermaid-muted-color: var(--text-muted);
   /* Lines read darker on the pale page than the soft accent. */
-  --mermaid-line-color: rgba(29, 78, 216, 0.75);
-  --pele-line: rgba(29, 78, 216, 0.75);
+  --mermaid-line-color: rgba(37, 99, 235, 0.85);
+  --pele-line: rgba(37, 99, 235, 0.85);
   --mermaid-surface: var(--paper-card);
   --mermaid-surface-alt: var(--paper-alt);
   --mermaid-border-color: var(--paper-border);
@@ -5890,9 +6597,18 @@ body .claudian-welcome-greeting::before {
   filter: drop-shadow(0 2px 5px var(--mmd-shadow-lift));
 }
 
-.mermaid .pele-marker {
-  stroke: none;
+/* Timeline vertical connectors should match the horizontal axis line. */
+.mermaid svg.pele-timeline path.pele-edge {
+  stroke: var(--pele-line);
 }
+
+.mermaid svg.pele-timeline path.pele-edge:hover {
+  stroke: var(--color-accent);
+}
+
+/* Pele markers that are filled (arrowheads) already set stroke="none"
+   inline; stroke-only markers such as the ER crow's foot / one-many bars
+   need their inherited stroke, so do not globally remove it here. */
 
 /* Edge labels sit on a small card so they stay readable over lines. */
 .mermaid .pele-edge-label {
@@ -5908,7 +6624,7 @@ body .claudian-welcome-greeting::before {
   fill: var(--mermaid-surface);
   stroke: var(--background-modifier-border);
   stroke-width: 1;
-  rx: 6px;
+  clip-path: inset(-1px round 6px);
 }
 
 .mermaid .pele-edge-label > text {
@@ -5920,14 +6636,16 @@ body .claudian-welcome-greeting::before {
 /* Clusters and subgraphs: dashed accent outline, very light tint. */
 .mermaid .pele-cluster > rect {
   --_r: 14px;
-  fill: color-mix(in srgb, var(--color-accent) 7%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-70: color-mix(in srgb, var(--color-accent) 7%, var(--mermaid-surface));
+  fill: var(--cm-70);
+  --cm-69: color-mix(
     in srgb,
     var(--color-accent) 32%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-69);
   stroke-dasharray: 5 4;
-  rx: 14px;
+  clip-path: inset(-1px round 14px);
   filter: drop-shadow(0 2px 5px var(--mmd-shadow-soft));
   transition: filter 180ms ease;
 }
@@ -5981,7 +6699,8 @@ body .claudian-welcome-greeting::before {
 }
 
 .mermaid .pele-activation:hover {
-  fill: color-mix(in srgb, var(--color-accent) 42%, var(--mermaid-surface));
+  --cm-68: color-mix(in srgb, var(--color-accent) 42%, var(--mermaid-surface));
+  fill: var(--cm-68);
   filter: drop-shadow(0 3px 8px var(--mmd-shadow-lift));
 }
 
@@ -6002,12 +6721,14 @@ body .claudian-welcome-greeting::before {
 }
 
 .mermaid .pele-note > rect {
-  fill: color-mix(in srgb, var(--mermaid-color-3) 42%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-67: color-mix(in srgb, var(--mermaid-color-3) 42%, var(--mermaid-surface));
+  fill: var(--cm-67);
+  --cm-66: color-mix(
     in srgb,
     var(--mermaid-color-3) 60%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-66);
 }
 
 /* Loop/alt frames are card-like containers too: a soft shadow on the
@@ -6023,7 +6744,7 @@ body .claudian-welcome-greeting::before {
 
 .mermaid .pele-frame > rect:first-of-type {
   stroke-dasharray: 5 4;
-  rx: 8px;
+  clip-path: inset(-1px round 8px);
 }
 
 .mermaid .pele-frame-kind {
@@ -6044,19 +6765,18 @@ body .claudian-welcome-greeting::before {
 /* ---------------- Class diagrams ---------------- */
 
 .mermaid .pele-class .pele-divider {
-  stroke: color-mix(
+  --cm-65: color-mix(
     in srgb,
     var(--background-modifier-border) 80%,
     var(--color-accent)
   );
+  stroke: var(--cm-65);
   stroke-width: 1.2;
 }
 
-.mermaid .pele-class .pele-member {
-  font-family: var(--font-monospace);
-  font-size: 12px;
-}
-
+/* Class members keep the renderer's own font and size: Pele measures the
+   box width from that font, so overriding the font here made the text wider
+   than the measured box and pushed it against the right border. */
 .mermaid .pele-class .pele-attribute {
   fill: var(--text-muted);
 }
@@ -6069,16 +6789,18 @@ body .claudian-welcome-greeting::before {
 
 .mermaid .pele-state-start > circle,
 .mermaid .pele-state-end > circle {
+  --cm-64: color-mix(in srgb, var(--color-accent) 45%, transparent);
   filter: drop-shadow(
-    0 0 5px color-mix(in srgb, var(--color-accent) 45%, transparent)
+    0 0 5px var(--cm-64)
   );
   transition: filter 150ms ease;
 }
 
 .mermaid .pele-state-start > circle:hover,
 .mermaid .pele-state-end > circle:hover {
+  --cm-63: color-mix(in srgb, var(--color-accent) 65%, transparent);
   filter: drop-shadow(
-    0 0 12px color-mix(in srgb, var(--color-accent) 65%, transparent)
+    0 0 12px var(--cm-63)
   );
 }
 
@@ -6089,7 +6811,8 @@ body .claudian-welcome-greeting::before {
 /* ---------------- ER diagrams ---------------- */
 
 .mermaid .pele-er-stripes > rect {
-  fill: color-mix(in srgb, var(--color-accent) 9%, var(--mermaid-surface));
+  --cm-62: color-mix(in srgb, var(--color-accent) 9%, var(--mermaid-surface));
+  fill: var(--cm-62);
 }
 
 .mermaid .pele-er-type {
@@ -6139,7 +6862,7 @@ body .claudian-welcome-greeting::before {
 }
 
 .mermaid .pele-legend-item > rect {
-  rx: 4px;
+  clip-path: inset(-1px round 4px);
 }
 
 /* ---------------- Gantt charts ---------------- */
@@ -6199,12 +6922,28 @@ body .claudian-welcome-greeting::before {
   font-weight: 600;
 }
 
+/* Gantt zebra stripes: alternate section rows between the surface band and
+   a transparent row so the sections stay distinguishable like native. */
 .mermaid .pele-section:nth-of-type(odd) {
-  fill: color-mix(in srgb, var(--mermaid-surface) 94%, var(--color-accent));
+  fill: var(--mermaid-surface);
 }
 
 .mermaid .pele-section:nth-of-type(even) {
-  fill: color-mix(in srgb, var(--mermaid-surface) 96%, var(--mermaid-color-6));
+  fill: transparent;
+}
+
+/* Active tasks are lighter than normal ones in native; keep that contrast
+   in refined mode while still keeping the surface opaque. */
+body.rb-block-card
+  .mermaid
+  svg.pele-gantt
+  .pele-task.pele-active:not(.pele-crit)
+  > rect {
+  fill: color-mix(
+    in srgb,
+    var(--_c, var(--color-accent)) 30%,
+    var(--background-primary)
+  ) !important;
 }
 
 .mermaid .pele-section-label {
@@ -6259,39 +6998,47 @@ body.theme-dark .mermaid svg.pele-gantt .pele-task > .pele-label {
    and the points cycle through the rainbow palette instead of all
    inheriting series-1. */
 .mermaid svg.pele-quadrantChart .pele-quadrant[data-id="1"] > rect {
-  fill: color-mix(in srgb, var(--mermaid-color-4) 20%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-59: color-mix(in srgb, var(--mermaid-color-4) 20%, var(--mermaid-surface));
+  fill: var(--cm-59);
+  --cm-58: color-mix(
     in srgb,
     var(--mermaid-color-4) 34%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-58);
 }
 
 .mermaid svg.pele-quadrantChart .pele-quadrant[data-id="2"] > rect {
-  fill: color-mix(in srgb, var(--mermaid-color-6) 20%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-57: color-mix(in srgb, var(--mermaid-color-6) 20%, var(--mermaid-surface));
+  fill: var(--cm-57);
+  --cm-56: color-mix(
     in srgb,
     var(--mermaid-color-6) 34%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-56);
 }
 
 .mermaid svg.pele-quadrantChart .pele-quadrant[data-id="3"] > rect {
-  fill: color-mix(in srgb, var(--mermaid-color-8) 16%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-55: color-mix(in srgb, var(--mermaid-color-8) 16%, var(--mermaid-surface));
+  fill: var(--cm-55);
+  --cm-54: color-mix(
     in srgb,
     var(--mermaid-color-8) 28%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-54);
 }
 
 .mermaid svg.pele-quadrantChart .pele-quadrant[data-id="4"] > rect {
-  fill: color-mix(in srgb, var(--mermaid-color-3) 20%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-53: color-mix(in srgb, var(--mermaid-color-3) 20%, var(--mermaid-surface));
+  fill: var(--cm-53);
+  --cm-52: color-mix(
     in srgb,
     var(--mermaid-color-3) 34%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-52);
 }
 
 .mermaid svg.pele-quadrantChart .pele-quadrant > .pele-label {
@@ -6398,16 +7145,18 @@ body.theme-dark .mermaid svg.pele-gantt .pele-task > .pele-label {
 }
 
 .mermaid svg.pele-journey .pele-cluster:hover > rect {
-  fill: color-mix(
+  --cm-51: color-mix(
     in srgb,
     var(--color-accent) 11%,
     var(--mermaid-surface)
   );
-  stroke: color-mix(
+  fill: var(--cm-51);
+  --cm-50: color-mix(
     in srgb,
     var(--color-accent) 55%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-50);
 }
 
 .mermaid svg.pele-journey .pele-cluster > rect:hover {
@@ -6420,61 +7169,75 @@ body.theme-dark .mermaid svg.pele-gantt .pele-task > .pele-label {
    curve, a visible grid, and stronger task/section surfaces. */
 body.theme-light .mermaid svg.pele-journey .pele-face circle,
 body.theme-light .mermaid svg.pele-journey .pele-face path {
-  stroke: color-mix(in srgb, var(--text-normal) 72%, var(--color-accent));
+  --cm-49: color-mix(in srgb, var(--text-normal) 72%, var(--color-accent));
+  stroke: var(--cm-49);
   stroke-width: 1.2;
 }
 
 body.theme-light .mermaid svg.pele-journey .pele-grid {
-  stroke: color-mix(in srgb, var(--text-muted) 42%, transparent);
+  --cm-48: color-mix(in srgb, var(--text-muted) 42%, transparent);
+  stroke: var(--cm-48);
   opacity: 0.9;
 }
 
 body.theme-light .mermaid svg.pele-journey .pele-stems {
-  stroke: color-mix(in srgb, var(--text-muted) 40%, transparent);
+  --cm-47: color-mix(in srgb, var(--text-muted) 40%, transparent);
+  stroke: var(--cm-47);
 }
 
 body.theme-light .mermaid svg.pele-journey path.pele-edge,
 body.theme-light .mermaid svg.pele-journey .pele-edge > path:not(.pele-marker) {
-  stroke: color-mix(in srgb, var(--color-accent) 60%, var(--text-normal));
+  --cm-46: color-mix(in srgb, var(--color-accent) 60%, var(--text-normal));
+  stroke: var(--cm-46);
 }
 
 body.theme-light .mermaid svg.pele-journey .pele-task > rect {
-  fill: color-mix(in srgb, var(--rainbow-4) 46%, var(--paper-card));
-  stroke: color-mix(in srgb, var(--rainbow-4) 60%, var(--paper-border));
+  --cm-45: color-mix(in srgb, var(--rainbow-4) 46%, var(--paper-card));
+  fill: var(--cm-45);
+  --cm-44: color-mix(in srgb, var(--rainbow-4) 60%, var(--paper-border));
+  stroke: var(--cm-44);
 }
 
 body.theme-light .mermaid svg.pele-journey .pele-task > .pele-actor {
-  fill: color-mix(in srgb, var(--rainbow-1) 72%, var(--paper-card));
+  --cm-43: color-mix(in srgb, var(--rainbow-1) 72%, var(--paper-card));
+  fill: var(--cm-43);
 }
 
 body.theme-light .mermaid svg.pele-journey .pele-cluster > rect {
-  fill: color-mix(in srgb, var(--color-accent) 20%, var(--paper-card));
-  stroke: color-mix(in srgb, var(--color-accent) 50%, var(--paper-border));
+  --cm-42: color-mix(in srgb, var(--color-accent) 20%, var(--paper-card));
+  fill: var(--cm-42);
+  --cm-41: color-mix(in srgb, var(--color-accent) 50%, var(--paper-border));
+  stroke: var(--cm-41);
 }
 
 /* Same journey palette on the ink canvas, one step darker: the task
    pills, their performer dots and the section bars reuse the light
    mix ratios, but against the dark surface. */
 body.theme-dark .mermaid svg.pele-journey .pele-task > rect {
-  fill: color-mix(in srgb, var(--rainbow-4) 52%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-40: color-mix(in srgb, var(--rainbow-4) 52%, var(--mermaid-surface));
+  fill: var(--cm-40);
+  --cm-39: color-mix(
     in srgb,
     var(--rainbow-4) 55%,
     var(--mermaid-border-color)
   );
+  stroke: var(--cm-39);
 }
 
 body.theme-dark .mermaid svg.pele-journey .pele-task > .pele-actor {
-  fill: color-mix(in srgb, var(--rainbow-1) 70%, var(--mermaid-surface));
+  --cm-38: color-mix(in srgb, var(--rainbow-1) 70%, var(--mermaid-surface));
+  fill: var(--cm-38);
 }
 
 body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
-  fill: color-mix(in srgb, var(--color-accent) 20%, var(--mermaid-surface));
-  stroke: color-mix(
+  --cm-37: color-mix(in srgb, var(--color-accent) 20%, var(--mermaid-surface));
+  fill: var(--cm-37);
+  --cm-36: color-mix(
     in srgb,
     var(--color-accent) 45%,
     var(--background-modifier-border)
   );
+  stroke: var(--cm-36);
 }
 
 /* ---------------- Mind maps ---------------- */
@@ -6493,18 +7256,21 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 }
 
 .mermaid .pele-root > circle {
-  fill: color-mix(in srgb, var(--color-accent) 32%, var(--mermaid-surface));
+  --cm-35: color-mix(in srgb, var(--color-accent) 32%, var(--mermaid-surface));
+  fill: var(--cm-35);
   stroke: var(--color-accent);
   stroke-width: 2;
+  --cm-34: color-mix(in srgb, var(--color-accent) 35%, transparent);
   filter: drop-shadow(
-    0 3px 8px color-mix(in srgb, var(--color-accent) 35%, transparent)
+    0 3px 8px var(--cm-34)
   );
   transition: filter 150ms ease;
 }
 
 .mermaid .pele-root > circle:hover {
+  --cm-33: color-mix(in srgb, var(--color-accent) 55%, transparent);
   filter: drop-shadow(
-    0 6px 16px color-mix(in srgb, var(--color-accent) 55%, transparent)
+    0 6px 16px var(--cm-33)
   );
 }
 
@@ -6611,8 +7377,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   background-image: var(--search-match-gradient) !important;
   color: var(--search-match-color) !important;
   -webkit-text-fill-color: var(--search-match-color) !important;
-  background-clip: padding-box !important;
   -webkit-background-clip: padding-box !important;
+  background-clip: padding-box !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
@@ -6813,8 +7579,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 
 .markdown-rendered abbr[title],
 .cm-html-embed abbr[title] {
+  --cm-32: color-mix(in srgb, var(--rainbow-6) 65%, transparent);
   text-decoration: underline dotted
-    color-mix(in srgb, var(--rainbow-6) 65%, transparent);
+    var(--cm-32);
   text-underline-offset: 2px;
   cursor: help;
 }
@@ -6856,13 +7623,15 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .markdown-rendered q::before,
 .cm-html-embed q::before {
   content: open-quote;
-  color: color-mix(in srgb, var(--rainbow-2) 65%, var(--text-muted));
+  --cm-31: color-mix(in srgb, var(--rainbow-2) 65%, var(--text-muted));
+  color: var(--cm-31);
 }
 
 .markdown-rendered q::after,
 .cm-html-embed q::after {
   content: close-quote;
-  color: color-mix(in srgb, var(--rainbow-2) 65%, var(--text-muted));
+  --cm-30: color-mix(in srgb, var(--rainbow-2) 65%, var(--text-muted));
+  color: var(--cm-30);
 }
 
 .markdown-rendered cite,
@@ -6881,15 +7650,17 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed var {
   font-family: var(--font-monospace);
   font-style: italic;
-  color: var(--rainbow-7);
+  color: var(--rainbow-4);
 }
 
 .markdown-rendered samp,
 .cm-html-embed samp {
   padding: 0 0.3em;
-  border: 1px solid color-mix(in srgb, var(--rainbow-5) 28%, transparent);
+  --cm-29: color-mix(in srgb, var(--rainbow-5) 28%, transparent);
+  border: 1px solid var(--cm-29);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--rainbow-5) 14%, var(--background-primary));
+  --cm-28: color-mix(in srgb, var(--rainbow-5) 14%, var(--background-primary));
+  background: var(--cm-28);
   font-family: var(--font-monospace);
   color: var(--text-normal);
 }
@@ -6927,11 +7698,12 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   padding: 0.7em 1em;
   border: none;
   border-radius: var(--card-radius, 14px);
-  background: color-mix(
+  --cm-27: color-mix(
     in srgb,
     var(--rainbow-6) 9%,
     var(--ink-surface, var(--background-primary))
   );
+  background: var(--cm-27);
   box-shadow: var(--card-shadow);
 }
 
@@ -7048,11 +7820,12 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   padding: 2.35em 1em 0.85em;
   border: none;
   border-radius: var(--card-radius, 14px);
-  background: color-mix(
+  --cm-26: color-mix(
     in srgb,
     var(--rainbow-7) 8%,
     var(--ink-surface, var(--background-primary))
   );
+  background: var(--cm-26);
   box-shadow: var(--card-shadow);
 }
 
@@ -7104,8 +7877,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   ):focus {
   border-color: var(--color-accent);
   outline: none;
+  --cm-25: color-mix(in srgb, var(--color-accent) 24%, transparent);
   box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--color-accent) 24%, transparent);
+    var(--cm-25);
 }
 
 .markdown-rendered textarea,
@@ -7128,8 +7902,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   ),
 .cm-html-embed input[type='checkbox'],
 .cm-html-embed input[type='radio'] {
-  appearance: none !important;
   -webkit-appearance: none !important;
+  appearance: none !important;
   box-sizing: border-box;
   inline-size: 1.05em;
   block-size: 1.05em;
@@ -7159,8 +7933,13 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 /* Obsidian's own 16px mask marker would double up with the drawings
    below. */
 .markdown-rendered
-  input[type='checkbox']:not(.task-list-item input)::after,
-.markdown-rendered input[type='radio']::after,
+  input[type='checkbox']:not(.task-list-item input):not(
+    .bases-property input
+  ):not(.metadata-property input)::after,
+.markdown-rendered
+  input[type='radio']:not(.bases-property input):not(
+    .metadata-property input
+  )::after,
 .cm-html-embed input[type='checkbox']::after,
 .cm-html-embed input[type='radio']::after {
   content: none !important;
@@ -7176,16 +7955,18 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   ),
 .cm-html-embed input[type='checkbox']:hover:not(:checked),
 .cm-html-embed input[type='radio']:hover:not(:checked) {
-  border-color: color-mix(
+  --cm-24: color-mix(
     in srgb,
     var(--color-accent) 55%,
     var(--background-modifier-border-hover)
   );
-  background-color: color-mix(
+  border-color: var(--cm-24);
+  --cm-23: color-mix(
     in srgb,
     var(--color-accent) 8%,
     var(--background-modifier-form-field)
   );
+  background-color: var(--cm-23);
 }
 
 .markdown-rendered
@@ -7200,8 +7981,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed input[type='radio']:checked {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
+  --cm-22: color-mix(in srgb, var(--color-accent) 38%, transparent);
   box-shadow: 0 1px 2px
-    color-mix(in srgb, var(--color-accent) 38%, transparent);
+    var(--cm-22);
 }
 
 .markdown-rendered
@@ -7226,8 +8008,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed input[type='checkbox']:focus-visible,
 .cm-html-embed input[type='radio']:focus-visible {
   outline: none;
+  --cm-21: color-mix(in srgb, var(--color-accent) 30%, transparent);
   box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-accent) 30%, transparent);
+    var(--cm-21);
 }
 
 .markdown-rendered
@@ -7257,11 +8040,12 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed button:not(.code-lang-label):hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
-  background: color-mix(
+  --cm-20: color-mix(
     in srgb,
     var(--color-accent) 10%,
     var(--interactive-normal)
   );
+  background: var(--cm-20);
 }
 
 .markdown-rendered button:not(.code-lang-label):active,
@@ -7278,8 +8062,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .markdown-rendered button:not(.code-lang-label):focus-visible,
 .cm-html-embed button:not(.code-lang-label):focus-visible {
   outline: none;
+  --cm-19: color-mix(in srgb, var(--color-accent) 24%, transparent);
   box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--color-accent) 24%, transparent);
+    var(--cm-19);
 }
 
 /* Submit, reset and button inputs follow the same recipe. */
@@ -7305,11 +8090,12 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   input:is([type='submit'], [type='reset'], [type='button']):hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
-  background: color-mix(
+  --cm-18: color-mix(
     in srgb,
     var(--color-accent) 10%,
     var(--interactive-normal)
   );
+  background: var(--cm-18);
 }
 
 .markdown-rendered
@@ -7332,8 +8118,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed
   input:is([type='submit'], [type='reset'], [type='button']):focus-visible {
   outline: none;
+  --cm-17: color-mix(in srgb, var(--color-accent) 24%, transparent);
   box-shadow: 0 0 0 2px
-    color-mix(in srgb, var(--color-accent) 24%, transparent);
+    var(--cm-17);
 }
 
 /* File inputs: the native chip follows the same surface. */
@@ -7361,11 +8148,12 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed input[type='file']::file-selector-button:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
-  background: color-mix(
+  --cm-16: color-mix(
     in srgb,
     var(--color-accent) 10%,
     var(--interactive-normal)
   );
+  background: var(--cm-16);
 }
 
 .markdown-rendered progress,
@@ -7378,8 +8166,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   border-radius: 999px;
   background: var(--slider-track-background);
   overflow: hidden;
-  appearance: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .markdown-rendered progress::-webkit-progress-bar,
@@ -7391,21 +8179,23 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .markdown-rendered progress::-webkit-progress-value,
 .cm-html-embed progress::-webkit-progress-value {
   border-radius: 999px;
-  background: color-mix(
+  --cm-15: color-mix(
     in srgb,
     var(--mermaid-color-6) 80%,
     var(--color-blue, #086ddd)
   );
+  background: var(--cm-15);
 }
 
 /* Indeterminate progress stays a flat grey bar. */
 .markdown-rendered progress:not([value])::-webkit-progress-bar,
 .cm-html-embed progress:not([value])::-webkit-progress-bar {
-  background: color-mix(
+  --cm-14: color-mix(
     in srgb,
     var(--text-muted) 45%,
     var(--slider-track-background)
   );
+  background: var(--cm-14);
 }
 
 .markdown-rendered progress:not([value])::-webkit-progress-value,
@@ -7423,38 +8213,41 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .markdown-rendered meter::-webkit-meter-optimum-value,
 .cm-html-embed meter::-webkit-meter-optimum-value {
   border-radius: 999px;
-  background: color-mix(
+  --cm-13: color-mix(
     in srgb,
     var(--mermaid-color-4) 80%,
     var(--color-green, #08b94e)
   );
+  background: var(--cm-13);
 }
 
 .markdown-rendered meter::-webkit-meter-suboptimum-value,
 .cm-html-embed meter::-webkit-meter-suboptimum-value {
   border-radius: 999px;
-  background: color-mix(
+  --cm-12: color-mix(
     in srgb,
     var(--mermaid-color-2) 75%,
     var(--color-orange, #ec7500)
   );
+  background: var(--cm-12);
 }
 
 .markdown-rendered meter::-webkit-meter-even-less-good-value,
 .cm-html-embed meter::-webkit-meter-even-less-good-value {
   border-radius: 999px;
-  background: color-mix(
+  --cm-11: color-mix(
     in srgb,
     var(--mermaid-color-1) 80%,
     var(--color-red, #e93147)
   );
+  background: var(--cm-11);
 }
 
 /* Range and color inputs should not inherit the text-field frame. */
 .markdown-rendered input[type='range'],
 .cm-html-embed input[type='range'] {
-  appearance: none;
   -webkit-appearance: none;
+  appearance: none;
   width: 150px;
   max-width: 100%;
   height: 24px;
@@ -7483,8 +8276,9 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   border-radius: 50%;
   background: #ffffff;
   border: 2px solid var(--color-accent);
+  --cm-10: color-mix(in srgb, var(--color-accent) 35%, transparent);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16),
-    0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+    0 0 0 1px var(--cm-10);
 }
 
 body.theme-dark .markdown-rendered input[type='range']::-webkit-slider-thumb,
@@ -7495,8 +8289,8 @@ body.theme-dark .cm-html-embed input[type='range']::-webkit-slider-thumb {
 
 .markdown-rendered input[type='color'],
 .cm-html-embed input[type='color'] {
-  appearance: none;
   -webkit-appearance: none;
+  appearance: none;
   width: 2.4em;
   height: 2.4em;
   aspect-ratio: 1 / 1;
@@ -7651,11 +8445,12 @@ body.theme-dark .cm-html-embed img.svg-figure-img {
   padding: 1em 1.25em;
   border: none;
   border-radius: var(--card-radius, 14px);
-  background: color-mix(
+  --cm-9: color-mix(
     in srgb,
     var(--rainbow-8) 9%,
     var(--ink-surface, var(--background-primary))
   );
+  background: var(--cm-9);
   color: var(--text-normal);
   box-shadow: var(--card-shadow);
 }
@@ -7673,48 +8468,54 @@ body.theme-dark .cm-html-embed img.svg-figure-img {
    callouts do, instead of the dark ink surface. */
 body.theme-light .markdown-rendered details,
 body.theme-light .cm-html-embed details {
-  background: color-mix(in srgb, var(--rainbow-6) 18%, var(--paper-callout));
+  --cm-8: color-mix(in srgb, var(--rainbow-6) 18%, var(--paper-callout));
+  background: var(--cm-8);
 }
 
 body.theme-light .markdown-rendered fieldset,
 body.theme-light .cm-html-embed fieldset {
-  background: color-mix(in srgb, var(--rainbow-7) 16%, var(--paper-callout));
+  --cm-7: color-mix(in srgb, var(--rainbow-7) 16%, var(--paper-callout));
+  background: var(--cm-7);
 }
 
 /* Dark mode: same tinted surfaces, darkened rather than mixed into the
    near-black ink, so the cards stay visible. */
 body.theme-dark .markdown-rendered details,
 body.theme-dark .cm-html-embed details {
-  background: color-mix(
+  --cm-6: color-mix(
     in srgb,
     var(--rainbow-6) 26%,
     var(--ink-surface, #0d1117)
   );
+  background: var(--cm-6);
 }
 
 body.theme-dark .markdown-rendered fieldset,
 body.theme-dark .cm-html-embed fieldset {
-  background: color-mix(
+  --cm-5: color-mix(
     in srgb,
     var(--rainbow-7) 24%,
     var(--ink-surface, #0d1117)
   );
+  background: var(--cm-5);
 }
 
 body.theme-light .markdown-rendered dialog,
 body.theme-light .cm-html-embed dialog {
-  background: color-mix(in srgb, var(--rainbow-8) 16%, var(--paper-callout));
+  --cm-4: color-mix(in srgb, var(--rainbow-8) 16%, var(--paper-callout));
+  background: var(--cm-4);
 }
 
 /* Dark mode keeps the same rose surface, just darkened, instead of
    mixing into the near-black ink. */
 body.theme-dark .markdown-rendered dialog,
 body.theme-dark .cm-html-embed dialog {
-  background: color-mix(
+  --cm-3: color-mix(
     in srgb,
     var(--rainbow-8) 26%,
     var(--ink-surface, #0d1117)
   );
+  background: var(--cm-3);
 }
 
 /* Edit mode keeps raw HTML blocks flat; only the reading view gets the
@@ -7778,7 +8579,8 @@ body.theme-dark .cm-html-embed dialog {
 }
 
 .cm-html-embed thead th {
-  background: color-mix(in srgb, var(--rainbow-6) 12%, var(--background-primary));
+  --cm-2: color-mix(in srgb, var(--rainbow-6) 12%, var(--background-primary));
+  background: var(--cm-2);
   font-weight: 600;
 }
 
@@ -7839,8 +8641,8 @@ body.theme-dark .cm-html-embed dialog {
     -webkit-text-fill-color: currentColor !important;
     background-image: none !important;
     background-color: transparent !important;
-    background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
   }
 
   /* Inline code and the inline-code tokens in markdown code blocks. */
@@ -7851,8 +8653,8 @@ body.theme-dark .cm-html-embed dialog {
     -webkit-text-fill-color: currentColor !important;
     background-color: transparent !important;
     background-image: none !important;
-    background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
   }
 
   /* Obsidian forces theme-light while printing, so the light-mode inline
@@ -7868,8 +8670,8 @@ body.theme-dark .cm-html-embed dialog {
     -webkit-text-fill-color: currentColor !important;
     background-color: transparent !important;
     background-image: none !important;
-    background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
   }
 
   /* Inline title and embed titles. */
@@ -7889,8 +8691,8 @@ body.theme-dark .cm-html-embed dialog {
   .print .markdown-preview-view a.tag {
     -webkit-text-fill-color: currentColor !important;
     background-image: none !important;
-    background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
   }
 
   /* Callout titles use the callout's own accent as a solid colour. */
@@ -7987,11 +8789,6 @@ body.theme-dark .cm-html-embed dialog {
     overflow: visible !important;
   }
 
-  .print .markdown-preview-view p,
-  .print .markdown-preview-view li {
-    orphans: 2;
-    widows: 2;
-  }
 }
 
 /* ============================================================
@@ -8438,11 +9235,12 @@ body.theme-light
     .markdown-source-view.mod-cm6.is-live-preview .callout,
     .claudian-container .claudian-message-content .callout
   ) {
-  background: color-mix(
+  --cm-1: color-mix(
     in srgb,
     var(--callout-accent) 12%,
     var(--paper-callout)
   );
+  background: var(--cm-1);
   border: none;
 }
 
@@ -8777,7 +9575,7 @@ body.theme-dark:is(.dark-ink-black) {
   --ink-user: #0f1218;
   --ink-mermaid: #0d1117;
   --ink-mermaid-surface: #161b22;
-  --ink-mermaid-surface-alt: #0f1218;
+  --ink-mermaid-surface-alt: #1c232d;
 }
 
 /* 黄色 */
@@ -8802,7 +9600,7 @@ body.theme-dark:is(.dark-ink-yellow) {
   --ink-user: #15130e;
   --ink-mermaid: #14120b;
   --ink-mermaid-surface: #1d1a12;
-  --ink-mermaid-surface-alt: #15130e;
+  --ink-mermaid-surface-alt: #252119;
 }
 
 /* 绿色 */
@@ -8827,7 +9625,7 @@ body.theme-dark:is(.dark-ink-green) {
   --ink-user: #0a1510;
   --ink-mermaid: #0b140f;
   --ink-mermaid-surface: #0f1d17;
-  --ink-mermaid-surface-alt: #0a1510;
+  --ink-mermaid-surface-alt: #16261f;
 }
 
 /* 蓝色 */
@@ -8852,7 +9650,7 @@ body.theme-dark:is(.dark-ink-blue) {
   --ink-user: #071221;
   --ink-mermaid: #0a111c;
   --ink-mermaid-surface: #0f192b;
-  --ink-mermaid-surface-alt: #071221;
+  --ink-mermaid-surface-alt: #152238;
 }
 
 /* 紫色 */
@@ -8877,7 +9675,7 @@ body.theme-dark:is(.dark-ink-purple) {
   --ink-user: #120c1e;
   --ink-mermaid: #100c17;
   --ink-mermaid-surface: #191327;
-  --ink-mermaid-surface-alt: #120c1e;
+  --ink-mermaid-surface-alt: #211a34;
 }
 
 /* ---------------------------------------------------------------
@@ -9149,8 +9947,8 @@ body.theme-light
   .HyperMD-codeblock
   .cm-formatting-comment {
   background-image: none !important;
-  background-clip: initial !important;
   -webkit-background-clip: initial !important;
+  background-clip: initial !important;
   color: var(--text-muted) !important;
   -webkit-text-fill-color: currentColor !important;
 }
@@ -9282,8 +10080,8 @@ body .mow-cm-title {
    overrides cannot reset the background image. */
 .markdown-rendered select,
 .cm-html-embed select {
-  appearance: none !important;
   -webkit-appearance: none !important;
+  appearance: none !important;
   /* Let the box grow from the line box: a fixed 30px height with a 24px
      line-height left only 16.8px of content box, clipping CJK glyph
      bottoms. */
@@ -9768,22 +10566,31 @@ body.rb-block-card
    node takes the bright tone matching its refined palette hue.
    ============================================================ */
 
+/* Minimal blocks keep the refined-mode outline colours but drop fills. */
 body:not(.rb-block-card) .mermaid .pele-cluster > rect {
   fill: transparent !important;
-  stroke: var(--rbs-quote-border) !important;
+  stroke: color-mix(
+    in srgb,
+    var(--color-accent) 32%,
+    var(--background-modifier-border)
+  ) !important;
   stroke-opacity: 1 !important;
   stroke-width: 1.5px;
 }
 
+/* Edge-label chips (e.g. 是/否) sit on top of the edge paths. Use the
+   opaque page colour rather than transparent so the line is interrupted
+   behind the label instead of showing through the chip and its text. */
 body:not(.rb-block-card) .mermaid .pele-edge-label > rect {
-  fill: transparent !important;
-  stroke: var(--rbs-quote-border) !important;
+  fill: var(--background-primary) !important;
+  stroke: var(--background-modifier-border) !important;
   stroke-opacity: 1 !important;
 }
 
-/* Every node shape is hollow; default nodes get a bright outline in
-   their own rainbow hue. Shapes painted by a classDef keep their inline
-   stroke colour (fill is still removed). */
+/* Every node shape stays visually hollow with a bright outline in its own
+   rainbow hue, but uses the opaque page colour instead of transparent so
+   edges routed behind the node are masked and never show through it.
+   Shapes painted by a classDef keep their inline stroke colour. */
 body:not(.rb-block-card)
   .mermaid
   .pele-node
@@ -9794,9 +10601,24 @@ body:not(.rb-block-card)
     ellipse,
     path:not(.pele-divider):not(.pele-er-divider)
   ) {
-  fill: transparent !important;
   stroke-opacity: 1 !important;
   stroke-width: 1.5px;
+}
+
+/* Only fill the actual shape surfaces. Outline overlay rects use
+   fill="none" and are painted after internal details (ER stripes and
+   header dividers, etc.); filling them would cover those lines. */
+body:not(.rb-block-card)
+  .mermaid
+  .pele-node
+  > :is(
+    rect,
+    polygon,
+    circle,
+    ellipse,
+    path:not(.pele-divider):not(.pele-er-divider)
+  ):not([fill='none']) {
+  fill: var(--background-primary) !important;
 }
 
 body:not(.rb-block-card)
@@ -9899,9 +10721,13 @@ body:not(.rb-block-card) .mermaid .pele-node .pele-label {
   fill: var(--text-normal) !important;
 }
 
-/* Sequence actors keep the accent outline. */
+/* Sequence actors keep the refined accent outline. */
 body:not(.rb-block-card) .mermaid .pele-actor {
-  --_b: var(--color-accent);
+  --_b: color-mix(
+    in srgb,
+    var(--color-accent) 48%,
+    var(--background-modifier-border)
+  );
 }
 
 /* Activation bars are hollow cards with the accent outline. */
@@ -9911,17 +10737,74 @@ body:not(.rb-block-card) .mermaid :is(.pele-activation, .pele-activations > rect
   stroke-opacity: 1 !important;
 }
 
-/* ER cards: the striped rows also lose their fill. */
-body:not(.rb-block-card) .mermaid .pele-er-stripes > rect {
+/* Journey: hollow task pills and section bars use the same outlines as
+   the refined mode, only without their fills. The performer dot stays
+   filled so the score markers remain visible. */
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-journey
+  .pele-node.pele-task
+  > rect:not([fill='none']):not([style*='stroke']) {
   fill: transparent !important;
+  stroke-width: 1.5px !important;
+  stroke-opacity: 1 !important;
 }
 
-/* Journey task pills: hollow with the bright green outline; the
-   performer dot stays filled so the score markers remain visible. */
-body:not(.rb-block-card) .mermaid svg.pele-journey .pele-task > rect {
+body:not(.rb-block-card).theme-dark
+  .mermaid
+  svg.pele-journey
+  .pele-node.pele-task
+  > rect:not([fill='none']):not([style*='stroke']) {
+  stroke: color-mix(
+    in srgb,
+    var(--rainbow-4) 55%,
+    var(--mermaid-border-color)
+  ) !important;
+}
+
+body:not(.rb-block-card).theme-light
+  .mermaid
+  svg.pele-journey
+  .pele-node.pele-task
+  > rect:not([fill='none']):not([style*='stroke']) {
+  stroke: color-mix(in srgb, var(--rainbow-4) 60%, var(--paper-border)) !important;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-journey .pele-cluster > rect,
+body:not(.rb-block-card) .mermaid svg.pele-journey .pele-cluster:hover > rect {
   fill: transparent !important;
-  stroke: var(--mmd-line-4) !important;
   stroke-width: 1.5px !important;
+  stroke-opacity: 1 !important;
+}
+
+body:not(.rb-block-card).theme-dark
+  .mermaid
+  svg.pele-journey
+  .pele-cluster
+  > rect,
+body:not(.rb-block-card).theme-dark
+  .mermaid
+  svg.pele-journey
+  .pele-cluster:hover
+  > rect {
+  stroke: color-mix(
+    in srgb,
+    var(--color-accent) 45%,
+    var(--background-modifier-border)
+  ) !important;
+}
+
+body:not(.rb-block-card).theme-light
+  .mermaid
+  svg.pele-journey
+  .pele-cluster
+  > rect,
+body:not(.rb-block-card).theme-light
+  .mermaid
+  svg.pele-journey
+  .pele-cluster:hover
+  > rect {
+  stroke: color-mix(in srgb, var(--color-accent) 50%, var(--paper-border)) !important;
 }
 
 body:not(.rb-block-card)
@@ -9932,33 +10815,380 @@ body:not(.rb-block-card)
   fill: var(--mermaid-color-1) !important;
 }
 
-/* Gantt: the section rows are hollow and outlined. */
-body:not(.rb-block-card) .mermaid svg.pele-gantt .pele-section {
-  fill: transparent !important;
-  stroke: var(--rbs-quote-border) !important;
+/* Gantt: section rows are separated by the zebra bands only, matching
+   native; do not add an extra outline around them. */
+
+/* Minimal gantt task states keep the native distinctions: done tasks use
+   a muted outline, critical tasks the critical colour, and active tasks a
+   dashed outline instead of a fill. */
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gantt
+  .pele-task.pele-done:not(.pele-crit)
+  > rect,
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gantt
+  .pele-task.pele-done:not(.pele-crit)
+  > path {
+  stroke: var(--mermaid-border-color) !important;
+  stroke-opacity: 0.9 !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gantt
+  .pele-task.pele-crit
+  > rect,
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gantt
+  .pele-task.pele-crit
+  > path {
+  stroke: var(--pele-critical, #e45756) !important;
   stroke-opacity: 1 !important;
-  stroke-width: 1px;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gantt
+  .pele-task.pele-active
+  > rect {
+  stroke-dasharray: 5 3;
+}
+
+/* Mindmap root: keep the refined-mode accent outline in minimal mode,
+   but leave the centre transparent instead of filling it. */
+body:not(.rb-block-card)
+  .mermaid
+  .pele-node.pele-root
+  > circle:not([fill='none']):not([style*='stroke']) {
+  fill: transparent !important;
+  stroke: var(--color-accent) !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 2px !important;
+}
+
+/* Mindmap branches: use the refined branch colour as a hollow outline. */
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  fill: transparent !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 1.5px !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-0
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-1) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-1
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-2) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-2
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-3) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-3
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-4) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-4
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-5) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-5
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-6) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-6
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-7) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-mindmap
+  .pele-branch.pele-section-7
+  .pele-node:not(.pele-root)
+  > :is(rect, polygon, circle, ellipse, path:not(.pele-divider):not(.pele-er-divider)) {
+  stroke: var(--pele-series-8) !important;
+}
+
+/* Timeline: period and event cards are hollow with the refined series
+   colour as outline. Sections colour their periods/events by section
+   order; without sections the period order drives the colour. */
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(1 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-1);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(2 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-2);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(3 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-3);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(4 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-4);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(5 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-5);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(6 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-6);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(7 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-7);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-cluster.pele-section:nth-child(8 of .pele-cluster.pele-section) {
+  --pele-tl-color: var(--pele-series-8);
+}
+
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(1 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-1);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(2 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-2);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(3 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-3);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(4 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-4);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(5 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-5);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(6 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-6);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(7 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-7);
+}
+.mermaid
+  svg.pele-timeline
+  > .pele-node.pele-period:nth-child(8 of .pele-node.pele-period) {
+  --pele-tl-color: var(--pele-series-8);
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-period
+  > rect:not([fill='none']):not([style*='stroke']),
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-event
+  > rect:not([fill='none']):not([style*='stroke']) {
+  fill: transparent !important;
+  stroke: var(--pele-tl-color, var(--pele-series-1)) !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 1.5px !important;
+}
+
+/* Native timeline events are lighter than periods. Keep that hierarchy:
+   refined events use a lighter tint, minimal events a thinner outline. */
+body.rb-block-card
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-event
+  > rect:not([fill='none']):not([style*='stroke']) {
+  fill: color-mix(
+    in srgb,
+    var(--pele-tl-color, var(--pele-series-1)) 32%,
+    var(--background-primary)
+  ) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-event
+  > rect:not([fill='none']):not([style*='stroke']) {
+  stroke-width: 1px !important;
+  stroke-opacity: 0.65 !important;
+}
+
+/* Keep the timeline connectors on the axis colour and the period dots
+   filled with their series colour in minimal mode too. */
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-period
+  > path.pele-edge,
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-event
+  > path.pele-edge {
+  stroke: var(--pele-line) !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-timeline
+  .pele-node.pele-period
+  > circle.pele-dot {
+  fill: var(--pele-tl-color, var(--pele-series-1)) !important;
+  stroke: var(--background-primary) !important;
+  stroke-width: 2px !important;
 }
 
 /* Sequence notes, git branch pills and commit labels, loop/alt frames:
-   hollow with bright outlines. */
+   hollow with the refined outline colours. */
 body:not(.rb-block-card) .mermaid .pele-note > rect {
   fill: transparent !important;
-  stroke: var(--mmd-line-3) !important;
+  stroke: color-mix(
+    in srgb,
+    var(--mermaid-color-3) 60%,
+    var(--background-modifier-border)
+  ) !important;
   stroke-opacity: 1 !important;
   stroke-width: 1.5px;
 }
 
-body:not(.rb-block-card) .mermaid .pele-branch > rect {
+body:not(.rb-block-card) .mermaid svg.pele-gitGraph .pele-branch > rect {
   fill: transparent !important;
-  stroke: var(--_c, var(--rbs-quote-border)) !important;
   stroke-opacity: 1 !important;
   stroke-width: 1.5px;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(1 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-1) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(2 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-2) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(3 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-3) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(4 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-4) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(5 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-5) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(6 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-6) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(7 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-7) !important;
+}
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-gitGraph
+  .pele-branches
+  > .pele-branch:nth-child(8 of .pele-branch)
+  > rect {
+  stroke: var(--pele-series-8) !important;
 }
 
 body:not(.rb-block-card) .mermaid .pele-commit > rect {
   fill: transparent !important;
-  stroke: var(--rbs-quote-border) !important;
+  stroke: var(--background-modifier-border) !important;
   stroke-opacity: 1 !important;
   stroke-width: 1.5px;
 }
@@ -9966,7 +11196,7 @@ body:not(.rb-block-card) .mermaid .pele-commit > rect {
 body:not(.rb-block-card) .mermaid .pele-frame > rect,
 body:not(.rb-block-card) .mermaid .pele-frame-label > rect {
   fill: transparent !important;
-  stroke: var(--rbs-quote-border) !important;
+  stroke: var(--mermaid-border-color) !important;
   stroke-opacity: 1 !important;
 }
 
@@ -10818,6 +12048,33 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
 
 }
 
+/* Live Preview footnote definition labels: Obsidian gives the label span the
+   same link classes as an external link, so the link gradient and rainbow
+   wave underline from the priority block above leak onto it. Keep the native
+   superscript label style, drop the wave/gradient, and use the footnote
+   rainbow cycle colour set on the definition line. */
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-line.HyperMD-footnote
+  .cm-hmd-footnote:not(.cm-formatting),
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-line.HyperMD-footnote
+  .cm-hmd-footnote > .cm-underline,
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-line.HyperMD-footnote
+  .cm-hmd-footnote.cm-underline {
+  color: var(--footnote-label-color, var(--text-muted)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-decoration: none !important;
+  padding-bottom: 0 !important;
+}
+
 /* ============================================================
    External link wave: metadata panel + wrapped links
    ============================================================ */
@@ -10897,8 +12154,8 @@ body.theme-light {
     -webkit-text-fill-color: currentColor !important;
     background-color: transparent !important;
     background-image: none !important;
-    background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
   }
 
   body.theme-light.theme-light.theme-light.theme-light.theme-light.theme-light
@@ -10908,4 +12165,434 @@ body.theme-light {
     > code {
     color: #1d4ed8 !important;
   }
+}
+
+/* ============================================================
+   Mermaid: extra colour accents for previously monochrome parts
+   and distinct line-type colours. Light mode uses brighter hues;
+   dark mode uses quieter, lower-alpha hues.
+   ============================================================ */
+
+.theme-dark .mermaid {
+  --mmd-line-lifeline: rgba(108, 196, 188, 0.55);
+  --mmd-line-frame: rgba(176, 160, 225, 0.55);
+  --mmd-line-grid: rgba(125, 160, 210, 0.24);
+  --mmd-line-journey: rgba(115, 190, 165, 0.5);
+}
+
+.theme-light .mermaid {
+  --mmd-line-lifeline: rgba(13, 148, 136, 0.8);
+  --mmd-line-frame: rgba(124, 58, 237, 0.75);
+  --mmd-line-grid: rgba(37, 99, 235, 0.32);
+  --mmd-line-journey: rgba(5, 150, 105, 0.75);
+}
+
+/* Sequence: lifelines teal, frame borders violet, messages keep the
+   primary blue, notes amber, activation bars accent. */
+.theme-dark .mermaid .pele-lifeline,
+.theme-light .mermaid .pele-lifeline {
+  stroke: var(--mmd-line-lifeline);
+}
+
+.mermaid .pele-frame > rect:first-of-type,
+.mermaid .pele-frame-label > rect {
+  stroke: var(--mmd-line-frame);
+}
+
+body:not(.rb-block-card) .mermaid .pele-frame > rect,
+body:not(.rb-block-card) .mermaid .pele-frame-label > rect {
+  stroke: var(--mmd-line-frame) !important;
+}
+
+/* Gantt grid lines and journey stems/grid use their own soft tones. */
+.mermaid svg.pele-gantt .pele-grid path {
+  stroke: var(--mmd-line-grid);
+}
+
+body.theme-dark .mermaid svg.pele-journey .pele-stems,
+body.theme-light .mermaid svg.pele-journey .pele-stems {
+  stroke: var(--mmd-line-journey);
+}
+
+body.theme-dark .mermaid svg.pele-journey .pele-grid,
+body.theme-light .mermaid svg.pele-journey .pele-grid {
+  stroke: var(--mmd-line-grid);
+}
+
+/* Packet fields: cycle the eight rainbow tones as soft tinted fills
+   with matching borders. Light mode mixes stronger for a brighter
+   look, dark mode stays quieter. */
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 1) {
+  --pk-c: var(--mermaid-color-1);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 2) {
+  --pk-c: var(--mermaid-color-2);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 3) {
+  --pk-c: var(--mermaid-color-3);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 4) {
+  --pk-c: var(--mermaid-color-4);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 5) {
+  --pk-c: var(--mermaid-color-5);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 6) {
+  --pk-c: var(--mermaid-color-6);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n + 7) {
+  --pk-c: var(--mermaid-color-7);
+}
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node:nth-of-type(8n) {
+  --pk-c: var(--mermaid-color-8);
+}
+
+.mermaid svg.pele-packet .pele-packet-fields > .pele-node {
+  --_s: color-mix(
+    in srgb,
+    var(--pk-c, var(--mermaid-color-6)) 18%,
+    var(--mermaid-surface)
+  );
+  --_b: color-mix(
+    in srgb,
+    var(--pk-c, var(--mermaid-color-6)) 55%,
+    var(--mermaid-border-color)
+  );
+}
+
+body.theme-light .mermaid svg.pele-packet .pele-packet-fields > .pele-node {
+  --_s: color-mix(
+    in srgb,
+    var(--pk-c, var(--mermaid-color-6)) 30%,
+    var(--mermaid-surface)
+  );
+  --_b: color-mix(
+    in srgb,
+    var(--pk-c, var(--mermaid-color-6)) 70%,
+    var(--mermaid-border-color)
+  );
+}
+
+/* Kanban columns: each column gets its own soft rainbow tint and
+   matching border; cards inside inherit the column tone. */
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 1 of .pele-column) {
+  --kb-c: var(--mermaid-color-1);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 2 of .pele-column) {
+  --kb-c: var(--mermaid-color-2);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 3 of .pele-column) {
+  --kb-c: var(--mermaid-color-3);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 4 of .pele-column) {
+  --kb-c: var(--mermaid-color-4);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 5 of .pele-column) {
+  --kb-c: var(--mermaid-color-5);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 6 of .pele-column) {
+  --kb-c: var(--mermaid-color-6);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n + 7 of .pele-column) {
+  --kb-c: var(--mermaid-color-7);
+}
+.mermaid svg.pele-kanban .pele-column:nth-child(8n of .pele-column) {
+  --kb-c: var(--mermaid-color-8);
+}
+
+body.rb-block-card .mermaid svg.pele-kanban .pele-column > rect {
+  fill: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 14%,
+    var(--mermaid-surface)
+  ) !important;
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 55%,
+    var(--mermaid-border-color)
+  ) !important;
+  stroke-opacity: 1 !important;
+}
+
+body.rb-block-card
+  .mermaid
+  svg.pele-kanban
+  .pele-column
+  > .pele-card
+  > rect {
+  fill: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 7%,
+    var(--mermaid-surface)
+  ) !important;
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 42%,
+    var(--mermaid-border-color)
+  ) !important;
+  stroke-opacity: 1 !important;
+}
+
+body.theme-light.rb-block-card .mermaid svg.pele-kanban .pele-column > rect {
+  fill: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 22%,
+    var(--mermaid-surface)
+  ) !important;
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 68%,
+    var(--mermaid-border-color)
+  ) !important;
+}
+
+body.theme-light.rb-block-card
+  .mermaid
+  svg.pele-kanban
+  .pele-column
+  > .pele-card
+  > rect {
+  fill: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 12%,
+    var(--mermaid-surface)
+  ) !important;
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 55%,
+    var(--mermaid-border-color)
+  ) !important;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-kanban .pele-column > rect {
+  fill: transparent !important;
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 70%,
+    var(--mermaid-border-color)
+  ) !important;
+  stroke-opacity: 1 !important;
+}
+
+body:not(.rb-block-card)
+  .mermaid
+  svg.pele-kanban
+  .pele-column
+  > .pele-card
+  > rect:not([fill='none']):not([style*='stroke']) {
+  fill: transparent !important;
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 55%,
+    var(--mermaid-border-color)
+  ) !important;
+  stroke-opacity: 1 !important;
+}
+
+body.theme-light:not(.rb-block-card)
+  .mermaid
+  svg.pele-kanban
+  .pele-column
+  > rect {
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 85%,
+    var(--mermaid-border-color)
+  ) !important;
+}
+
+body.theme-light:not(.rb-block-card)
+  .mermaid
+  svg.pele-kanban
+  .pele-column
+  > .pele-card
+  > rect:not([fill='none']):not([style*='stroke']) {
+  stroke: color-mix(
+    in srgb,
+    var(--kb-c, var(--color-accent)) 70%,
+    var(--mermaid-border-color)
+  ) !important;
+}
+
+/* XY chart bars: cycle the eight series colours across the bars. */
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 1) {
+  fill: var(--pele-series-1);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 2) {
+  fill: var(--pele-series-2);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 3) {
+  fill: var(--pele-series-3);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 4) {
+  fill: var(--pele-series-4);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 5) {
+  fill: var(--pele-series-5);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 6) {
+  fill: var(--pele-series-6);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 7) {
+  fill: var(--pele-series-7);
+}
+.mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n) {
+  fill: var(--pele-series-8);
+}
+
+/* XY chart line, points and line legend swatch use the theme accent colour
+   in both refined and minimal modes. */
+.mermaid svg.pele-xychart .pele-line > path {
+  stroke: var(--color-accent);
+}
+
+.mermaid svg.pele-xychart .pele-line > circle {
+  fill: var(--color-accent);
+}
+
+.mermaid svg.pele-xychart .pele-legend-item path {
+  stroke: var(--color-accent);
+}
+
+/* Minimal XY chart: bars keep only their rainbow borders, with a
+   transparent fill; the accent line stays as the accent stroke. */
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect {
+  fill: transparent !important;
+  stroke-width: 1.5px !important;
+  stroke-opacity: 1 !important;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 1) {
+  stroke: var(--pele-series-1) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 2) {
+  stroke: var(--pele-series-2) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 3) {
+  stroke: var(--pele-series-3) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 4) {
+  stroke: var(--pele-series-4) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 5) {
+  stroke: var(--pele-series-5) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 6) {
+  stroke: var(--pele-series-6) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n + 7) {
+  stroke: var(--pele-series-7) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(8n) {
+  stroke: var(--pele-series-8) !important;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-xychart .pele-legend-item rect {
+  fill: transparent !important;
+  stroke: var(--pele-series-1) !important;
+  stroke-width: 1.5px;
+}
+
+/* Minimal Sankey: nodes and flow ribbons are hollow with coloured
+   outlines instead of solid fills. */
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect {
+  fill: transparent !important;
+  stroke-width: 1.5px !important;
+  stroke-opacity: 1 !important;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 1) {
+  stroke: var(--pele-series-1) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 2) {
+  stroke: var(--pele-series-2) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 3) {
+  stroke: var(--pele-series-3) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 4) {
+  stroke: var(--pele-series-4) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 5) {
+  stroke: var(--pele-series-5) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 6) {
+  stroke: var(--pele-series-6) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n + 7) {
+  stroke: var(--pele-series-7) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-nodes > rect:nth-of-type(8n) {
+  stroke: var(--pele-series-8) !important;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path {
+  fill: transparent !important;
+  stroke-width: 1px !important;
+  stroke-opacity: 0.6 !important;
+  stroke-linejoin: round;
+}
+
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 1) {
+  stroke: var(--pele-series-1) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 2) {
+  stroke: var(--pele-series-2) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 3) {
+  stroke: var(--pele-series-3) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 4) {
+  stroke: var(--pele-series-4) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 5) {
+  stroke: var(--pele-series-5) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 6) {
+  stroke: var(--pele-series-6) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n + 7) {
+  stroke: var(--pele-series-7) !important;
+}
+body:not(.rb-block-card) .mermaid svg.pele-sankey .pele-sankey-links > path:nth-of-type(8n) {
+  stroke: var(--pele-series-8) !important;
+}
+
+/* XY chart bars and the line series get the same resting shadow and
+   hover lift as the other Mermaid blocks. */
+body .mermaid svg.pele-xychart .pele-bars > rect {
+  filter: drop-shadow(0 2px 5px var(--mmd-shadow-soft));
+  transition: filter 150ms ease, fill 150ms ease, stroke 150ms ease,
+    stroke-width 150ms ease;
+  will-change: filter;
+}
+
+body .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(n):hover {
+  filter: drop-shadow(0 5px 12px var(--mmd-shadow-lift));
+  stroke: var(--color-accent) !important;
+  stroke-width: 2px !important;
+}
+
+body .mermaid svg.pele-xychart .pele-line > path,
+body .mermaid svg.pele-xychart .pele-line > circle {
+  filter: drop-shadow(0 2px 5px var(--mmd-shadow-soft));
+  transition: filter 150ms ease, stroke-width 150ms ease, r 150ms ease;
+  will-change: filter;
+}
+
+body .mermaid svg.pele-xychart .pele-line > path:hover,
+body .mermaid svg.pele-xychart .pele-line:hover > path,
+body .mermaid svg.pele-xychart .pele-line > circle:hover,
+body .mermaid svg.pele-xychart .pele-line:hover > circle {
+  filter: drop-shadow(0 5px 12px var(--mmd-shadow-lift));
+}
+
+body .mermaid svg.pele-xychart .pele-line > path:hover,
+body .mermaid svg.pele-xychart .pele-line:hover > path {
+  stroke-width: 2.6;
+}
+
+body .mermaid svg.pele-xychart .pele-line > circle:hover,
+body .mermaid svg.pele-xychart .pele-line:hover > circle {
+  r: 4.2;
 }
