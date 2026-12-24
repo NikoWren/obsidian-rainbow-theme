@@ -32,13 +32,13 @@ The `examples/` folder contains an Obsidian demo vault covering Markdown basics,
 ### Manual installation
 
 1. Download or clone this repository.
-2. Create a folder named `Rainbow Theme` inside your vault's `.obsidian/themes/` directory.
+2. Create a folder named `Rainbow` inside your vault's `.obsidian/themes/` directory.
 3. Copy `manifest.json` and `theme.css` into that folder.
-4. In Obsidian, open **Settings → Appearance → Themes** and select **Rainbow Theme**.
+4. In Obsidian, open **Settings → Appearance → Themes** and select **Rainbow**.
 
 ## Style Settings
 
-If the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin is installed, the theme exposes these options under **Settings → Style Settings → Rainbow Theme**:
+If the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin is installed, the theme exposes these options under **Settings → Style Settings → Rainbow**:
 
 - **Dark mode background tone** — Yellow (default), Black, Green, Blue, Purple
 - **Light mode background tone** — Yellow (default), White, Green, Blue, Purple
