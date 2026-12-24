@@ -1342,10 +1342,13 @@ h6 {
     .cm-comment
   ):not(.cm-formatting-comment):not(.cm-math),
 mark {
-  color: #211b24 !important;
-  background-color: #d6cd4d;
-  background-image: linear-gradient(90deg, #d6cd4d 0%, #a5ce37 52%, #5fb642 100%) !important;
-  -webkit-text-fill-color: #211b24;
+  color: var(--fmt-highlight-ink, #211b24) !important;
+  background-color: var(--fmt-highlight-bg, #d6cd4d) !important;
+  background-image: var(
+    --fmt-highlight-grad,
+    linear-gradient(90deg, #d6cd4d 0%, #a5ce37 52%, #5fb642 100%)
+  ) !important;
+  -webkit-text-fill-color: var(--fmt-highlight-ink, #211b24);
   -webkit-background-clip: padding-box;
   background-clip: padding-box;
 }
@@ -2147,22 +2150,8 @@ a.tag[href*='#想法']::before {
   color: #7edc8e !important;
 }
 
-/* Native date inputs expose separate YYYY / MM / DD fields. */
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-year-field,
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-year-field,
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-month-field,
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-month-field,
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-day-field,
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-day-field {
-  font-weight: 600;
-}
-
+/* Native date inputs expose separate YYYY / MM / DD fields. Only the
+   number colors are themed; the field keeps Obsidian's native layout. */
 body.theme-light
   :is(.metadata-property, .markdown-rendered, .cm-html-embed)
   input[type='date']::-webkit-datetime-edit-year-field,
@@ -2215,13 +2204,6 @@ body.theme-dark
   :is(.metadata-property, .markdown-rendered, .cm-html-embed)
   input[type='datetime-local']::-webkit-datetime-edit-day-field {
   color: #86efac;
-}
-
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='date']::-webkit-datetime-edit-text,
-:is(.metadata-property, .markdown-rendered, .cm-html-embed)
-  input[type='datetime-local']::-webkit-datetime-edit-text {
-  color: var(--text-faint);
 }
 
 [data-property-type='multitext'].metadata-property-type-menu__type,
@@ -3591,7 +3573,9 @@ input[type="search"]::placeholder {
    their native treatment. */
 .theme-dark
   :is(
-    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="date"]):not(
+        [type="datetime-local"]
+      ):not([type="range"]):not(
         [type="color"]
       ):not([type="file"]):not([type="button"]):not([type="submit"]):not(
         [type="reset"]
@@ -7087,13 +7071,13 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
    turned every key/value cell into a box that edit mode never shows. */
 .markdown-rendered
   :is(
-    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']):not(.metadata-property input),
+    input:not([type='checkbox']):not([type='radio']):not([type='date']):not([type='datetime-local']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']):not(.metadata-property input),
     textarea,
     select
   ),
 .cm-html-embed
   :is(
-    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
+    input:not([type='checkbox']):not([type='radio']):not([type='date']):not([type='datetime-local']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
     textarea,
     select
   ) {
@@ -7108,13 +7092,13 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 
 .markdown-rendered
   :is(
-    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']):not(.metadata-property input),
+    input:not([type='checkbox']):not([type='radio']):not([type='date']):not([type='datetime-local']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']):not(.metadata-property input),
     textarea,
     select
   ):focus,
 .cm-html-embed
   :is(
-    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
+    input:not([type='checkbox']):not([type='radio']):not([type='date']):not([type='datetime-local']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
     textarea,
     select
   ):focus {
@@ -7494,7 +7478,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   -webkit-appearance: none;
   width: 22px;
   height: 22px;
-  margin-top: -2px;
+  /* 垂直居中于 5px 轨道：-(滑块高度 - 轨道高度) / 2 */
+  margin-top: calc((5px - 22px) / 2);
   border-radius: 50%;
   background: #ffffff;
   border: 2px solid var(--color-accent);
@@ -7612,6 +7597,28 @@ body.theme-dark .cm-html-embed img.svg-figure-img {
 .cm-html-embed svg[viewBox] {
   max-width: 100%;
   height: auto;
+}
+
+/* Reading mode keeps the editor mounted but hidden with display:none.
+   Chromium cannot resolve paint servers (gradients, filters, masks,
+   patterns) defined inside a display:none subtree, and because that
+   hidden editor precedes the preview in the DOM its copy of an id wins
+   url(#id) lookups, so inline SVG shapes lose their fill in reading
+   view. Keep the hidden editor in the render tree — out of flow, zero
+   size and clipped — while it holds SVG definitions, so the visible
+   copy resolves its own defs. visibility:hidden cannot be used here:
+   it inherits into SVG pattern content and makes the tiles invisible. */
+.workspace-leaf-content[data-mode='preview']
+  > .view-content
+  > .markdown-source-view:has(svg [id]) {
+  display: flex !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  inset: auto !important;
 }
 
 /* Inline SVG is a normal DOM subtree, so the theme (or a snippet) can
@@ -7842,6 +7849,24 @@ body.theme-dark .cm-html-embed dialog {
   .print .markdown-preview-view .token.code-snippet {
     color: #8accff !important;
     -webkit-text-fill-color: currentColor !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+  }
+
+  /* Obsidian forces theme-light while printing, so the light-mode inline
+     code gradient rule is active. Its selector is more specific than the
+     print rule above and would paint a blue pill behind the code; override
+     it here with the darker light-mode blue and no background. */
+  body.theme-light
+    .print
+    .markdown-preview-view
+    :not(pre)
+    > code {
+    color: #1d4ed8 !important;
+    -webkit-text-fill-color: currentColor !important;
+    background-color: transparent !important;
     background-image: none !important;
     background-clip: border-box !important;
     -webkit-background-clip: border-box !important;
@@ -7883,9 +7908,41 @@ body.theme-dark .cm-html-embed dialog {
   }
 
   /* Highlight: the band carries dark text, so print it as a solid
-     colour rather than a gradient. */
+     bright green rather than a gradient. */
   .print .markdown-preview-view mark {
-    background: #d6cd4d !important;
+    background: #7ee787 !important;
+    color: #102a16 !important;
+    -webkit-text-fill-color: #102a16 !important;
+  }
+
+  /* Coloured highlights keep their own solid colour in print. */
+  .print .markdown-preview-view mark[data-highlight="red"] {
+    background: #ff6b6b !important;
+    color: #211b24 !important;
+    -webkit-text-fill-color: #211b24 !important;
+  }
+  .print .markdown-preview-view mark[data-highlight="orange"] {
+    background: #ffa94d !important;
+    color: #211b24 !important;
+    -webkit-text-fill-color: #211b24 !important;
+  }
+  .print .markdown-preview-view mark[data-highlight="yellow"] {
+    background: #ffe066 !important;
+    color: #211b24 !important;
+    -webkit-text-fill-color: #211b24 !important;
+  }
+  .print .markdown-preview-view mark[data-highlight="green"] {
+    background: #51cf66 !important;
+    color: #211b24 !important;
+    -webkit-text-fill-color: #211b24 !important;
+  }
+  .print .markdown-preview-view mark[data-highlight="blue"] {
+    background: #4dabf7 !important;
+    color: #211b24 !important;
+    -webkit-text-fill-color: #211b24 !important;
+  }
+  .print .markdown-preview-view mark[data-highlight="purple"] {
+    background: #b197fc !important;
     color: #211b24 !important;
     -webkit-text-fill-color: #211b24 !important;
   }
@@ -8596,14 +8653,14 @@ body.theme-light .cm-html-embed kbd {
 body.theme-light
   .markdown-rendered
   :is(
-    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
+    input:not([type='checkbox']):not([type='radio']):not([type='date']):not([type='datetime-local']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
     textarea,
     select
   ),
 body.theme-light
   .cm-html-embed
   :is(
-    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
+    input:not([type='checkbox']):not([type='radio']):not([type='date']):not([type='datetime-local']):not([type='range']):not([type='color']):not([type='file']):not([type='submit']):not([type='reset']):not([type='button']),
     textarea,
     select
   ) {
@@ -10078,6 +10135,18 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     --fmt-highlight-bg: #d6cd4d;
     --fmt-highlight-grad: linear-gradient(90deg, #d6cd4d 0%, #a5ce37 52%, #5fb642 100%);
     --fmt-highlight-ink: #211b24;
+    --fmt-hl-red-bg: #ff6b6b;
+    --fmt-hl-red-grad: linear-gradient(90deg, #ff6b6b 0%, #ff4d6d 52%, #ff8787 100%);
+    --fmt-hl-orange-bg: #ffa94d;
+    --fmt-hl-orange-grad: linear-gradient(90deg, #ffa94d 0%, #ff922b 52%, #ffc078 100%);
+    --fmt-hl-yellow-bg: #ffe066;
+    --fmt-hl-yellow-grad: linear-gradient(90deg, #ffe066 0%, #ffd43b 52%, #fff3bf 100%);
+    --fmt-hl-green-bg: #51cf66;
+    --fmt-hl-green-grad: linear-gradient(90deg, #51cf66 0%, #40c057 52%, #8ce99a 100%);
+    --fmt-hl-blue-bg: #4dabf7;
+    --fmt-hl-blue-grad: linear-gradient(90deg, #4dabf7 0%, #339af0 52%, #74c0fc 100%);
+    --fmt-hl-purple-bg: #b197fc;
+    --fmt-hl-purple-grad: linear-gradient(90deg, #b197fc 0%, #9775fa 52%, #d0bfff 100%);
     --fmt-code-grad: linear-gradient(90deg, #4aa6f2, #8accff, #c4e5ff);
     --fmt-code-ink: #4aa6f2;
     --fmt-math-inline: #51cf66;
@@ -10100,6 +10169,48 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     --fmt-code-ink: #1d4ed8;
     --fmt-math-inline: #2f9e44;
     --fmt-math-block: #1a68ae;
+  }
+
+  /* Coloured highlights: Obsidian stores the chosen colour as
+     data-highlight="..." on <mark> in reading view and as a
+     cm-highlight-<colour> class on spans in Live Preview. Map each
+     colour to its own gradient; plain highlights keep the default
+     yellow-green gradient from the body variables above. */
+  mark[data-highlight="red"],
+  .cm-s-obsidian .cm-highlight-red {
+    --fmt-highlight-bg: var(--fmt-hl-red-bg);
+    --fmt-highlight-grad: var(--fmt-hl-red-grad);
+    --fmt-highlight-ink: #211b24;
+  }
+  mark[data-highlight="orange"],
+  .cm-s-obsidian .cm-highlight-orange {
+    --fmt-highlight-bg: var(--fmt-hl-orange-bg);
+    --fmt-highlight-grad: var(--fmt-hl-orange-grad);
+    --fmt-highlight-ink: #211b24;
+  }
+  mark[data-highlight="yellow"],
+  .cm-s-obsidian .cm-highlight-yellow {
+    --fmt-highlight-bg: var(--fmt-hl-yellow-bg);
+    --fmt-highlight-grad: var(--fmt-hl-yellow-grad);
+    --fmt-highlight-ink: #211b24;
+  }
+  mark[data-highlight="green"],
+  .cm-s-obsidian .cm-highlight-green {
+    --fmt-highlight-bg: var(--fmt-hl-green-bg);
+    --fmt-highlight-grad: var(--fmt-hl-green-grad);
+    --fmt-highlight-ink: #211b24;
+  }
+  mark[data-highlight="blue"],
+  .cm-s-obsidian .cm-highlight-blue {
+    --fmt-highlight-bg: var(--fmt-hl-blue-bg);
+    --fmt-highlight-grad: var(--fmt-hl-blue-grad);
+    --fmt-highlight-ink: #211b24;
+  }
+  mark[data-highlight="purple"],
+  .cm-s-obsidian .cm-highlight-purple {
+    --fmt-highlight-bg: var(--fmt-hl-purple-bg);
+    --fmt-highlight-grad: var(--fmt-hl-purple-grad);
+    --fmt-highlight-ink: #211b24;
   }
 
   /* Heading ink per level, consumed when a heading beats bold/italic. */
@@ -10748,4 +10859,53 @@ body {
 
 body.theme-light {
   --fmt-link-wave: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNDQnIGhlaWdodD0nNicgdmlld0JveD0nMCAwIDE0NCA2Jz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9J2cnIHgxPScwJyB5MT0nMCcgeDI9JzE0NCcgeTI9JzAnIGdyYWRpZW50VW5pdHM9J3VzZXJTcGFjZU9uVXNlJz48c3RvcCBvZmZzZXQ9JzAuMDAwJyBzdG9wLWNvbG9yPScjYjQyMzE4Jy8+PHN0b3Agb2Zmc2V0PScwLjEyNScgc3RvcC1jb2xvcj0nI2I0NTMwOScvPjxzdG9wIG9mZnNldD0nMC4yNTAnIHN0b3AtY29sb3I9JyM4YTZkMDAnLz48c3RvcCBvZmZzZXQ9JzAuMzc1JyBzdG9wLWNvbG9yPScjMWE3ZjM3Jy8+PHN0b3Agb2Zmc2V0PScwLjUwMCcgc3RvcC1jb2xvcj0nIzBmNzY2ZScvPjxzdG9wIG9mZnNldD0nMC42MjUnIHN0b3AtY29sb3I9JyMxZDRlZDgnLz48c3RvcCBvZmZzZXQ9JzAuNzUwJyBzdG9wLWNvbG9yPScjNmQyOGQ5Jy8+PHN0b3Agb2Zmc2V0PScwLjg3NScgc3RvcC1jb2xvcj0nI2JlMTg1ZCcvPjxzdG9wIG9mZnNldD0nMS4wMDAnIHN0b3AtY29sb3I9JyNiNDIzMTgnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSdNMCAzIEMwLjUgMyAwLjUgMSAxLjUgMSBDMi41IDEgMi41IDMgMyAzIEMzLjUgMyAzLjUgNSA0LjUgNSBDNS41IDUgNS41IDMgNiAzIE02IDMgQzYuNSAzIDYuNSAxIDcuNSAxIEM4LjUgMSA4LjUgMyA5IDMgQzkuNSAzIDkuNSA1IDEwLjUgNSBDMTEuNSA1IDExLjUgMyAxMiAzIE0xMiAzIEMxMi41IDMgMTIuNSAxIDEzLjUgMSBDMTQuNSAxIDE0LjUgMyAxNSAzIEMxNS41IDMgMTUuNSA1IDE2LjUgNSBDMTcuNSA1IDE3LjUgMyAxOCAzIE0xOCAzIEMxOC41IDMgMTguNSAxIDE5LjUgMSBDMjAuNSAxIDIwLjUgMyAyMSAzIEMyMS41IDMgMjEuNSA1IDIyLjUgNSBDMjMuNSA1IDIzLjUgMyAyNCAzIE0yNCAzIEMyNC41IDMgMjQuNSAxIDI1LjUgMSBDMjYuNSAxIDI2LjUgMyAyNyAzIEMyNy41IDMgMjcuNSA1IDI4LjUgNSBDMjkuNSA1IDI5LjUgMyAzMCAzIE0zMCAzIEMzMC41IDMgMzAuNSAxIDMxLjUgMSBDMzIuNSAxIDMyLjUgMyAzMyAzIEMzMy41IDMgMzMuNSA1IDM0LjUgNSBDMzUuNSA1IDM1LjUgMyAzNiAzIE0zNiAzIEMzNi41IDMgMzYuNSAxIDM3LjUgMSBDMzguNSAxIDM4LjUgMyAzOSAzIEMzOS41IDMgMzkuNSA1IDQwLjUgNSBDNDEuNSA1IDQxLjUgMyA0MiAzIE00MiAzIEM0Mi41IDMgNDIuNSAxIDQzLjUgMSBDNDQuNSAxIDQ0LjUgMyA0NSAzIEM0NS41IDMgNDUuNSA1IDQ2LjUgNSBDNDcuNSA1IDQ3LjUgMyA0OCAzIE00OCAzIEM0OC41IDMgNDguNSAxIDQ5LjUgMSBDNTAuNSAxIDUwLjUgMyA1MSAzIEM1MS41IDMgNTEuNSA1IDUyLjUgNSBDNTMuNSA1IDUzLjUgMyA1NCAzIE01NCAzIEM1NC41IDMgNTQuNSAxIDU1LjUgMSBDNTYuNSAxIDU2LjUgMyA1NyAzIEM1Ny41IDMgNTcuNSA1IDU4LjUgNSBDNTkuNSA1IDU5LjUgMyA2MCAzIE02MCAzIEM2MC41IDMgNjAuNSAxIDYxLjUgMSBDNjIuNSAxIDYyLjUgMyA2MyAzIEM2My41IDMgNjMuNSA1IDY0LjUgNSBDNjUuNSA1IDY1LjUgMyA2NiAzIE02NiAzIEM2Ni41IDMgNjYuNSAxIDY3LjUgMSBDNjguNSAxIDY4LjUgMyA2OSAzIEM2OS41IDMgNjkuNSA1IDcwLjUgNSBDNzEuNSA1IDcxLjUgMyA3MiAzIE03MiAzIEM3Mi41IDMgNzIuNSAxIDczLjUgMSBDNzQuNSAxIDc0LjUgMyA3NSAzIEM3NS41IDMgNzUuNSA1IDc2LjUgNSBDNzcuNSA1IDc3LjUgMyA3OCAzIE03OCAzIEM3OC41IDMgNzguNSAxIDc5LjUgMSBDODAuNSAxIDgwLjUgMyA4MSAzIEM4MS41IDMgODEuNSA1IDgyLjUgNSBDODMuNSA1IDgzLjUgMyA4NCAzIE04NCAzIEM4NC41IDMgODQuNSAxIDg1LjUgMSBDODYuNSAxIDg2LjUgMyA4NyAzIEM4Ny41IDMgODcuNSA1IDg4LjUgNSBDODkuNSA1IDg5LjUgMyA5MCAzIE05MCAzIEM5MC41IDMgOTAuNSAxIDkxLjUgMSBDOTIuNSAxIDkyLjUgMyA5MyAzIEM5My41IDMgOTMuNSA1IDk0LjUgNSBDOTUuNSA1IDk1LjUgMyA5NiAzIE05NiAzIEM5Ni41IDMgOTYuNSAxIDk3LjUgMSBDOTguNSAxIDk4LjUgMyA5OSAzIEM5OS41IDMgOTkuNSA1IDEwMC41IDUgQzEwMS41IDUgMTAxLjUgMyAxMDIgMyBNMTAyIDMgQzEwMi41IDMgMTAyLjUgMSAxMDMuNSAxIEMxMDQuNSAxIDEwNC41IDMgMTA1IDMgQzEwNS41IDMgMTA1LjUgNSAxMDYuNSA1IEMxMDcuNSA1IDEwNy41IDMgMTA4IDMgTTEwOCAzIEMxMDguNSAzIDEwOC41IDEgMTA5LjUgMSBDMTEwLjUgMSAxMTAuNSAzIDExMSAzIEMxMTEuNSAzIDExMS41IDUgMTEyLjUgNSBDMTEzLjUgNSAxMTMuNSAzIDExNCAzIE0xMTQgMyBDMTE0LjUgMyAxMTQuNSAxIDExNS41IDEgQzExNi41IDEgMTE2LjUgMyAxMTcgMyBDMTE3LjUgMyAxMTcuNSA1IDExOC41IDUgQzExOS41IDUgMTE5LjUgMyAxMjAgMyBNMTIwIDMgQzEyMC41IDMgMTIwLjUgMSAxMjEuNSAxIEMxMjIuNSAxIDEyMi41IDMgMTIzIDMgQzEyMy41IDMgMTIzLjUgNSAxMjQuNSA1IEMxMjUuNSA1IDEyNS41IDMgMTI2IDMgTTEyNiAzIEMxMjYuNSAzIDEyNi41IDEgMTI3LjUgMSBDMTI4LjUgMSAxMjguNSAzIDEyOSAzIEMxMjkuNSAzIDEyOS41IDUgMTMwLjUgNSBDMTMxLjUgNSAxMzEuNSAzIDEzMiAzIE0xMzIgMyBDMTMyLjUgMyAxMzIuNSAxIDEzMy41IDEgQzEzNC41IDEgMTM0LjUgMyAxMzUgMyBDMTM1LjUgMyAxMzUuNSA1IDEzNi41IDUgQzEzNy41IDUgMTM3LjUgMyAxMzggMyBNMTM4IDMgQzEzOC41IDMgMTM4LjUgMSAxMzkuNSAxIEMxNDAuNSAxIDE0MC41IDMgMTQxIDMgQzE0MS41IDMgMTQxLjUgNSAxNDIuNSA1IEMxNDMuNSA1IDE0My41IDMgMTQ0IDMnIGZpbGw9J25vbmUnIHN0cm9rZT0ndXJsKCNnKScgc3Ryb2tlLXdpZHRoPScxLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjwvc3ZnPg==");
+}
+
+/* ============================================================
+   Print safety net for gradient text
+
+   Obsidian forces theme-light while printing, and the light-mode
+   gradient rules near the end of the stylesheet are more specific
+   than the @media print resets above. In PDF export the gradients
+   then paint as solid boxes behind bold, italic, strikethrough,
+   links, inline code and callout titles because background-clip:
+   text is not honored reliably by the print pipeline. This block
+   sits last and uses a boosted selector so the solid-colour print
+   palette always wins.
+   ============================================================ */
+@media print {
+  body.theme-light.theme-light.theme-light.theme-light.theme-light.theme-light
+    .print
+    .markdown-preview-view
+    :is(
+      strong,
+      b,
+      em,
+      i,
+      del,
+      s,
+      a:not(.tag):not(.footnote-link):not(.footnote-backref),
+      .callout-title-inner,
+      mjx-container,
+      .inline-title,
+      .markdown-embed-title,
+      a.tag,
+      .token.code,
+      .token.code-snippet,
+      :not(pre) > code
+    ) {
+    -webkit-text-fill-color: currentColor !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+  }
+
+  body.theme-light.theme-light.theme-light.theme-light.theme-light.theme-light
+    .print
+    .markdown-preview-view
+    :not(pre)
+    > code {
+    color: #1d4ed8 !important;
+  }
 }
