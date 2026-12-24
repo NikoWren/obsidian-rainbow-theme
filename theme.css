@@ -193,6 +193,9 @@ settings:
 .markdown-preview-view .contains-task-list .task-list-item ul.contains-task-list::before,
 .markdown-source-view.mod-cm6.is-live-preview .markdown-rendered .contains-task-list .task-list-item ul.contains-task-list::before {
   left: var(--indentation-guide-reading-indent) !important;
+  border-width: 2px !important;
+  border-color: var(--color-accent) !important;
+  opacity: 0.35;
 }
 
 .contains-task-list .task-list-item input[type='checkbox'] {
@@ -3384,10 +3387,19 @@ s {
 
 .markdown-source-view.mod-cm6 .cm-indent::before {
   margin-left: -1px;
-  border-color: var(--text-muted, #999);
+  border-color: var(--color-accent);
   border-width: 2px;
   opacity: 0.35;
   transition: opacity 500ms ease-in-out;
+}
+
+/* Reading view list guides match the 2px code-block guide and use the
+   theme accent colour for unordered, ordered and task lists. */
+.markdown-rendered.show-indentation-guide li > ul::before,
+.markdown-rendered.show-indentation-guide li > ol::before {
+  border-inline-end-width: 2px !important;
+  border-inline-end-color: var(--color-accent) !important;
+  opacity: 0.35;
 }
 
 .markdown-source-view.mod-cm6 .cm-active-indent::before {
@@ -3449,14 +3461,28 @@ s {
    the line box keeps the guide continuous between adjacent lines. */
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-list-line {
+  --rbs-list-guide-color: color-mix(
+    in srgb,
+    var(--color-accent) 35%,
+    transparent
+  );
   --rbs-list-guide: repeating-linear-gradient(
     to right,
     transparent 0,
-    transparent calc(var(--indentation-guide-editing-indent) - var(--indentation-guide-width)),
-    var(--indentation-guide-color) calc(var(--indentation-guide-editing-indent) - var(--indentation-guide-width)),
-    var(--indentation-guide-color) var(--indentation-guide-editing-indent),
+    transparent calc(var(--indentation-guide-editing-indent) - 2px),
+    var(--rbs-list-guide-color) calc(var(--indentation-guide-editing-indent) - 2px),
+    var(--rbs-list-guide-color) var(--indentation-guide-editing-indent),
     transparent var(--indentation-guide-editing-indent),
     transparent var(--list-indent)
+  );
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line.HyperMD-list-line.cm-activeLine {
+  --rbs-list-guide-color: color-mix(
+    in srgb,
+    var(--color-accent) 80%,
+    transparent
   );
 }
 
@@ -6572,10 +6598,10 @@ body .claudian-welcome-greeting::before {
   transition: fill 150ms ease, stroke 150ms ease, stroke-width 150ms ease;
 }
 
-.mermaid .pele-node:hover:not(:has(.pele-node:hover)) > rect,
-.mermaid .pele-node:hover:not(:has(.pele-node:hover)) > polygon,
-.mermaid .pele-node:hover:not(:has(.pele-node:hover)) > circle,
-.mermaid .pele-node:hover:not(:has(.pele-node:hover))
+body.rb-block-card .mermaid .pele-node:hover:not(:has(.pele-node:hover)) > rect,
+body.rb-block-card .mermaid .pele-node:hover:not(:has(.pele-node:hover)) > polygon,
+body.rb-block-card .mermaid .pele-node:hover:not(:has(.pele-node:hover)) > circle,
+body.rb-block-card .mermaid .pele-node:hover:not(:has(.pele-node:hover))
   > path:not(.pele-divider):not(.pele-er-divider) {
   stroke: var(--color-accent) !important;
   stroke-width: 2;
@@ -6590,8 +6616,8 @@ body .claudian-welcome-greeting::before {
   transition: stroke 150ms ease, stroke-width 150ms ease, filter 150ms ease;
 }
 
-.mermaid .pele-edge:hover > path:not(.pele-marker),
-.mermaid path.pele-edge:hover {
+body.rb-block-card .mermaid .pele-edge:hover > path:not(.pele-marker),
+body.rb-block-card .mermaid path.pele-edge:hover {
   stroke: var(--color-accent);
   stroke-width: 2.4;
   filter: drop-shadow(0 2px 5px var(--mmd-shadow-lift));
@@ -6602,7 +6628,7 @@ body .claudian-welcome-greeting::before {
   stroke: var(--pele-line);
 }
 
-.mermaid svg.pele-timeline path.pele-edge:hover {
+body.rb-block-card .mermaid svg.pele-timeline path.pele-edge:hover {
   stroke: var(--color-accent);
 }
 
@@ -6698,7 +6724,7 @@ body .claudian-welcome-greeting::before {
   will-change: filter;
 }
 
-.mermaid .pele-activation:hover {
+body.rb-block-card .mermaid .pele-activation:hover {
   --cm-68: color-mix(in srgb, var(--color-accent) 42%, var(--mermaid-surface));
   fill: var(--cm-68);
   filter: drop-shadow(0 3px 8px var(--mmd-shadow-lift));
@@ -7067,8 +7093,8 @@ body.theme-dark .mermaid svg.pele-gantt .pele-task > .pele-label {
 
 /* `.mmd-hover` is set on both the point and its letter label by the
    Appearance plugin, so hovering either one lifts the pair together. */
-.mermaid svg.pele-quadrantChart .pele-point:hover,
-.mermaid svg.pele-quadrantChart .pele-point.mmd-hover {
+body.rb-block-card .mermaid svg.pele-quadrantChart .pele-point:hover,
+body.rb-block-card .mermaid svg.pele-quadrantChart .pele-point.mmd-hover {
   stroke-width: 2.5;
   filter: drop-shadow(0 3px 7px var(--mmd-shadow-lift));
 }
@@ -7116,8 +7142,8 @@ body.theme-dark .mermaid svg.pele-gantt .pele-task > .pele-label {
   transition: filter 150ms ease, stroke 150ms ease, stroke-width 150ms ease;
 }
 
-.mermaid svg.pele-journey .pele-edge:hover > path:not(.pele-marker),
-.mermaid svg.pele-journey path.pele-edge:hover {
+body.rb-block-card .mermaid svg.pele-journey .pele-edge:hover > path:not(.pele-marker),
+body.rb-block-card .mermaid svg.pele-journey path.pele-edge:hover {
   stroke: var(--color-accent);
   stroke-width: 2.4;
   filter: drop-shadow(0 4px 10px var(--mmd-shadow-lift));
@@ -7144,7 +7170,7 @@ body.theme-dark .mermaid svg.pele-gantt .pele-task > .pele-label {
   transition: fill 150ms ease, stroke 150ms ease, filter 150ms ease;
 }
 
-.mermaid svg.pele-journey .pele-cluster:hover > rect {
+body.rb-block-card .mermaid svg.pele-journey .pele-cluster:hover > rect {
   --cm-51: color-mix(
     in srgb,
     var(--color-accent) 11%,
@@ -12567,7 +12593,7 @@ body .mermaid svg.pele-xychart .pele-bars > rect {
   will-change: filter;
 }
 
-body .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(n):hover {
+body.rb-block-card .mermaid svg.pele-xychart .pele-bars > rect:nth-of-type(n):hover {
   filter: drop-shadow(0 5px 12px var(--mmd-shadow-lift));
   stroke: var(--color-accent) !important;
   stroke-width: 2px !important;
@@ -12587,12 +12613,22 @@ body .mermaid svg.pele-xychart .pele-line:hover > circle {
   filter: drop-shadow(0 5px 12px var(--mmd-shadow-lift));
 }
 
-body .mermaid svg.pele-xychart .pele-line > path:hover,
-body .mermaid svg.pele-xychart .pele-line:hover > path {
+body.rb-block-card .mermaid svg.pele-xychart .pele-line > path:hover,
+body.rb-block-card .mermaid svg.pele-xychart .pele-line:hover > path {
   stroke-width: 2.6;
 }
 
-body .mermaid svg.pele-xychart .pele-line > circle:hover,
-body .mermaid svg.pele-xychart .pele-line:hover > circle {
+body.rb-block-card .mermaid svg.pele-xychart .pele-line > circle:hover,
+body.rb-block-card .mermaid svg.pele-xychart .pele-line:hover > circle {
   r: 4.2;
+}
+
+/* Minimal mode: Mermaid diagrams stay flat and static — no shadows,
+   hover lifts, transitions or animations. Refined mode keeps them. */
+body:not(.rb-block-card) .mermaid,
+body:not(.rb-block-card) .mermaid * {
+  filter: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto !important;
 }
