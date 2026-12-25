@@ -358,9 +358,10 @@ settings:
   color: var(--text-normal) !important;
   /* Baseline-relative underline shifted up onto the strike line: unlike
      line-through its height does not depend on each run's font metrics,
-     so formatted runs stay on the same line. */
+     so formatted runs stay on the same line. The strike follows the
+     task item's 8-colour cycle, matching its checkbox. */
   text-decoration-line: underline !important;
-  text-decoration-color: var(--text-normal) !important;
+  text-decoration-color: var(--task-item-color, var(--text-normal)) !important;
   text-underline-offset: -0.375rem !important;
   text-decoration-skip-ink: none !important;
   text-decoration-thickness: 1px !important;
@@ -369,6 +370,7 @@ settings:
 .claudian-message-content ul > li.task-list-item.is-checked {
   color: var(--text-normal) !important;
   text-decoration: line-through !important;
+  text-decoration-color: var(--task-item-color, var(--text-normal)) !important;
 }
 
 .markdown-preview-view ul > li.task-list-item.is-checked ul > li:not(.is-checked),
@@ -411,7 +413,7 @@ settings:
   > :is(strong, em, code, a)
   :is(strong, em, code, a) {
   text-decoration-line: none !important;
-  text-decoration-color: var(--text-normal) !important;
+  text-decoration-color: var(--task-item-color, var(--text-normal)) !important;
   text-underline-offset: -0.375rem !important;
   text-decoration-skip-ink: none !important;
   text-decoration-thickness: 1px !important;
@@ -482,18 +484,18 @@ settings:
   right: 0;
   top: 0.6275em;
   height: 1px;
-  background: var(--text-normal);
+  background: var(--task-item-color, var(--text-normal));
   pointer-events: none;
 }
 
 /* Live Preview: mirror the reading-view checked-task strike. The line is an
    underline shifted up onto the strike position so it stays continuous
-   through formatted runs. */
+   through formatted runs, coloured by the task item's rainbow cycle. */
 .markdown-source-view.mod-cm6.is-live-preview
   .cm-line.HyperMD-task-line:is([data-task='x'], [data-task='X']) {
   color: var(--text-normal) !important;
   text-decoration-line: underline !important;
-  text-decoration-color: var(--text-normal) !important;
+  text-decoration-color: var(--task-item-color, var(--text-normal)) !important;
   text-underline-offset: -0.375rem !important;
   text-decoration-skip-ink: none !important;
   text-decoration-thickness: 1px !important;
@@ -506,7 +508,7 @@ settings:
   span.cm-inline-code:not(.cm-formatting):not(.cm-formatting-code) {
   padding-inline: 0 !important;
   text-decoration-line: none !important;
-  text-decoration-color: var(--text-normal) !important;
+  text-decoration-color: var(--task-item-color, var(--text-normal)) !important;
   text-underline-offset: -0.375rem !important;
   text-decoration-skip-ink: none !important;
   text-decoration-thickness: 1px !important;
@@ -529,7 +531,7 @@ settings:
   left: 0;
   width: 5px;
   height: 1px;
-  background: var(--text-normal);
+  background: var(--task-item-color, var(--text-normal));
   pointer-events: none;
 }
 
@@ -542,7 +544,7 @@ settings:
   right: 0;
   width: 5px;
   height: 1px;
-  background: var(--text-normal);
+  background: var(--task-item-color, var(--text-normal));
   pointer-events: none;
 }
 
@@ -565,7 +567,7 @@ settings:
   right: 0;
   top: 0.6275em;
   height: 1px;
-  background: var(--text-normal);
+  background: var(--task-item-color, var(--text-normal));
   pointer-events: none;
 }
 
@@ -4108,6 +4110,31 @@ b kbd {
 /* Edit mode never uses the card treatment. */
 .markdown-source-view.mod-cm6.is-live-preview .callout {
   box-shadow: none;
+}
+
+/* Reading-view callouts must not clip child shadows. Obsidian core sets
+   .callout-content to overflow-x: auto, which also computes overflow-y to
+   auto and cuts the bottom shadow of nested callouts, code blocks and
+   tables into a hard, square-cornered edge. Let both the card and its
+   content render child shadows fully, the same way blockquotes do. */
+body.rb-block-card .markdown-preview-view .callout,
+body.rb-block-card .markdown-preview-view .callout-content {
+  overflow: visible;
+}
+
+/* Refined: a nested callout sits inside the parent's 16px bottom padding.
+   Use a tighter elevation than the full card shadow so it stays inside
+   that padding and does not spill past the outer callout's bottom edge. */
+body.rb-block-card .markdown-preview-view .callout .callout {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 6px 14px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.rb-block-card.theme-light .markdown-preview-view .callout .callout {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12),
+    0 6px 14px -6px rgba(15, 23, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .markdown-preview-view .callout-title-inner,
