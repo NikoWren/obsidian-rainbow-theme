@@ -638,13 +638,19 @@ settings:
 }
 
 .cm-s-obsidian span.cm-inline-code.cm-formatting-code {
-  display: inline-flex;
-  min-width: 0.55rem;
+  display: inline;
   color: transparent !important;
   background-image: linear-gradient(90deg, #4aa6f2, #8accff, #c4e5ff) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
+}
+
+/* Backtick markers inside a wikilink alias keep the inline-flex box so the
+   underline offset compensation later in this file stays aligned. */
+.cm-s-obsidian span.cm-inline-code.cm-formatting-code.cm-hmd-internal-link {
+  display: inline-flex;
+  min-width: 0.55rem;
 }
 
 /* Blend the gradient seamlessly across formatting marks and body text */
@@ -1174,7 +1180,7 @@ pre.code-lang-host,
    Comments.css
    ============================================================ */
 
-.markdown-source-view.mod-cm6 .cm-comment,
+.markdown-source-view.mod-cm6 .cm-comment:not(.cm-math),
 .markdown-source-view.mod-cm6 .cm-formatting-comment {
   background-image: linear-gradient(90deg, #00f078 0%, #00c8ff 100%) !important;
   -webkit-background-clip: text;
@@ -1919,13 +1925,12 @@ h6 {
   padding-bottom: 10px;
 }
 
-.view-header-icon,
-.cm-formatting.cm-formatting-header.cm-header {
+.view-header-icon {
   color: #0fb6d6;
 }
 
 .cm-formatting.cm-formatting-header.cm-header {
-  opacity: 0.45;
+  color: var(--text-accent);
 }
 
 /* Inline title (file name at the top) uses the theme accent colour. */
@@ -1948,9 +1953,8 @@ h6 {
    highlight into separate spans (plain text, then bold/italic), so a
    gradient cannot run across them; the seam on those fragments is
    accepted. */
-.cm-s-obsidian span.cm-formatting-highlight,
 .cm-s-obsidian
-  span.cm-highlight:not(.cm-strong):not(.cm-em):not(.cm-strikethrough):not(
+  span.cm-highlight:not(.cm-formatting-highlight):not(.cm-strong):not(.cm-em):not(.cm-strikethrough):not(
     .cm-inline-code
   ):not(.cm-link):not(.cm-url):not(.cm-underline):not(.cm-hmd-internal-link):not(
     .cm-hmd-footnote
@@ -1967,6 +1971,15 @@ mark {
   -webkit-text-fill-color: var(--fmt-highlight-ink, #211b24);
   -webkit-background-clip: padding-box;
   background-clip: padding-box;
+}
+
+/* Highlight delimiters == use the theme accent colour with no band. */
+.cm-s-obsidian span.cm-formatting-highlight {
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 /* Headings have a tighter line-height than the inline font box, so a
@@ -2150,7 +2163,7 @@ body.theme-light .markdown-source-view .cm-html-embed mark a::after {
    Italic.css
    ============================================================ */
 
-.cm-em,
+.cm-em:not(.cm-math),
 em,
 i {
   color: #00eaff !important;
@@ -2177,7 +2190,7 @@ i {
    Reading view nests <em> inside <strong>, so the inner italic would
    otherwise paint the cyan ramp. */
 .markdown-source-view.mod-cm6
-  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong),
+  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong):not(.cm-math),
 .markdown-rendered :is(strong, b) :is(em, i),
 .markdown-preview-view :is(strong, b) :is(em, i) {
   background-image: linear-gradient(62deg, #87c2fd 0%, #dcb9fc 100%) !important;
@@ -2185,14 +2198,14 @@ i {
 
 body.theme-light
   .markdown-source-view.mod-cm6
-  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong),
+  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong):not(.cm-math),
 body.theme-light .markdown-rendered :is(strong, b) :is(em, i),
 body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   background-image: linear-gradient(62deg, #1d4ed8 0%, #6d28d9 100%) !important;
 }
 
-/* Formatting marks stay plain while the cursor is on the line: normal
-   size, no gradient, no shrunk glyphs — just muted punctuation. */
+/* Bold/italic formatting marks use the theme accent colour while the
+   cursor is on the line: normal size, no gradient, no shrunk glyphs. */
 .markdown-source-view.mod-cm6 .cm-formatting-em,
 .markdown-source-view.mod-cm6 .cm-formatting-strong {
   display: inline !important;
@@ -2202,8 +2215,54 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   font-style: normal;
   background: none !important;
   background-image: none !important;
-  color: var(--text-muted) !important;
-  -webkit-text-fill-color: var(--text-muted) !important;
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+}
+
+/* Every auto-hiding Markdown formatting token (bold, italic, strike,
+   highlight, comment, code, links, headings, quotes, math, ...) uses the
+   theme accent colour with no background band. List bullets/numbers are
+   not auto-hidden, so their colour cycling is left intact. */
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  span[class*='cm-formatting']:not(.cm-comment):not(.cm-formatting-comment):not(.cm-formatting-list):not(.cm-formatting-list-ul):not(.cm-formatting-list-ol):not(.cm-formatting-task):not(.cm-formatting-hashtag):not(.cm-hashtag):not(.cm-hashtag-begin):not(.cm-hashtag-end) {
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+  opacity: 1 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-decoration-line: none !important;
+  text-decoration-color: transparent !important;
+}
+
+/* Marks Obsidian hides while the cursor is elsewhere (for example the ">"
+   of a quote line) are wrapped in .cm-transparent with color: transparent.
+   The accent colour above uses -webkit-text-fill-color, which is inherited,
+   so reset it here as well or the hidden mark stays visible. */
+.markdown-source-view.mod-cm6 .cm-transparent {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Formatting markers that appear inside a comment (e.g. the ** in
+   %%**note**%%) are still auto-hidden tokens, so they use the accent
+   colour; the comment delimiters and text keep the comment gradient. */
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  span:is(.cm-formatting-strong, .cm-formatting-em, .cm-formatting-strikethrough, .cm-formatting-highlight) {
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+  opacity: 1 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-decoration-line: none !important;
+  text-decoration-color: transparent !important;
 }
 
 /* ============================================================
@@ -2236,10 +2295,22 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   background-image:
     linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8)),
     linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
-  background-position: 0 0, 0 100%;
-  background-size: 100% 100%, 100% 2px;
+  background-position: 0 0, 0 calc(100% - 0.125em);
+  background-size: 100% 100%, 100% 1.5px;
   -webkit-background-clip: text, padding-box;
   background-clip: text, padding-box;
+}
+
+/* Block IDs / block links in Live Preview: bold pink → purple gradient. */
+.markdown-source-view.mod-cm6 .cm-line span.cm-blockid,
+.cm-s-obsidian span.cm-blockid {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(90deg, var(--rainbow-8), var(--rainbow-7)) !important;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  font-weight: var(--font-semibold, 600) !important;
 }
 
 .cm-s-obsidian span.cm-link:not(.cm-formatting-link) .cm-underline,
@@ -2294,49 +2365,25 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   padding-right: 0;
 }
 
-/* Raw HTML anchors inside notes follow the Markdown link styles: external
-   links get the rainbow gradient + wavy underline, anchors/internal links
-   get the gradient + straight underline. */
-.markdown-rendered a[href^='http']:not(.external-link),
-.cm-html-embed a[href^='http']:not(.external-link),
-.dt-settings-tab-host a[href^='http']:not(.external-link) {
-  color: transparent !important;
-  background-image: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent !important;
-  text-decoration: none !important;
+/* Raw HTML anchors inside notes follow the Markdown link styles: absolute
+   URLs (http/https and mailto) get the rainbow gradient + wave underline,
+   anchors/internal links get the gradient + straight underline. The wave is
+   painted as a background layer so the metrics match .external-link. */
+.markdown-rendered a:is([href^='http'], [href^='mailto']):not(.external-link),
+.cm-html-embed a:is([href^='http'], [href^='mailto']):not(.external-link),
+.dt-settings-tab-host a:is([href^='http'], [href^='mailto']):not(.external-link) {
   position: relative;
-}
-
-.markdown-rendered a[href^='http']:not(.external-link)::after,
-.cm-html-embed a[href^='http']:not(.external-link)::after,
-.dt-settings-tab-host a[href^='http']:not(.external-link)::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -3px;
-  left: 0;
-  height: 6px;
-  background: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206%206'%3E%3Cpath%20d='M0%203%20C0.5%203%200.5%201%201.5%201%20C2.5%201%202.5%203%203%203%20C3.5%203%203.5%205%204.5%205%20C5.5%205%205.5%203%206%203'%20fill='none'%20stroke='white'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%206%206'%3E%3Cpath%20d='M0%203%20C0.5%203%200.5%201%201.5%201%20C2.5%201%202.5%203%203%203%20C3.5%203%203.5%205%204.5%205%20C5.5%205%205.5%203%206%203'%20fill='none'%20stroke='white'%20stroke-width='1.5'%20stroke-linecap='round'/%3E%3C/svg%3E");
-  -webkit-mask-position: left center;
-  mask-position: left center;
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-  -webkit-mask-size: 6px 6px;
-  mask-size: 6px 6px;
-  pointer-events: none;
-}
-
-.markdown-rendered a[href^='http']:not(.external-link):hover::after,
-.cm-html-embed a[href^='http']:not(.external-link):hover::after,
-.dt-settings-tab-host a[href^='http']:not(.external-link):hover::after {
-  height: 7px;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-color: transparent !important;
+  background-image: var(--fmt-link-grad), var(--fmt-link-wave) !important;
+  background-position: 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
+  background-size: 100% 100%, 144px 6px !important;
+  background-repeat: no-repeat, repeat-x !important;
+  -webkit-background-clip: text, padding-box !important;
+  background-clip: text, padding-box !important;
+  padding-bottom: 7px;
+  text-decoration: none !important;
 }
 
 .markdown-rendered
@@ -2347,34 +2394,18 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
   a:not([href^='http']):not([href^='mailto']):not([href^='obsidian://']):not(
     .internal-link
   ):not(.external-link):not(.footnote-link):not(.footnote-backref) {
-  color: transparent !important;
-  background-image: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent !important;
-  text-decoration: none !important;
   position: relative;
-}
-
-.markdown-rendered
-  a:not([href^='http']):not([href^='mailto']):not([href^='obsidian://']):not(
-    .internal-link
-  ):not(.external-link):not(.footnote-link):not(.footnote-backref)::after,
-.cm-html-embed
-  a:not([href^='http']):not([href^='mailto']):not([href^='obsidian://']):not(
-    .internal-link
-  ):not(.external-link):not(.footnote-link):not(.footnote-backref)::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -2px;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5), var(--rainbow-6), var(--rainbow-7), var(--rainbow-8));
-  pointer-events: none;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-color: transparent !important;
+  background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+  background-position: 0 0, 0 calc(100% - 0.125em) !important;
+  background-size: 100% 100%, 100% 1.5px !important;
+  background-repeat: no-repeat !important;
+  -webkit-background-clip: text, padding-box !important;
+  background-clip: text, padding-box !important;
+  padding-bottom: 1.5px;
+  text-decoration: none !important;
 }
 
 .nav-folder-title-content,
@@ -2393,6 +2424,364 @@ body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
 .cm-url:not(.cm-link) {
   color: #7aa2f7 !important;
   opacity: 0.4;
+}
+
+/* Bare URLs without a protocol (e.g. www.example.com) are parsed as .cm-url
+   rather than .cm-link in Live Preview. Render them like external links:
+   rainbow text plus the wavy underline instead of the dimmed URL-target look. */
+.markdown-source-view.mod-cm6.is-live-preview
+  span.cm-url:not(.cm-link):not(.cm-string) {
+  /* When the cursor is on the line the bare URL loses its .cm-underline
+     child, so keep the outer text readable in the link ink colour instead
+     of making it transparent. */
+  color: var(--link-color, var(--text-accent)) !important;
+  -webkit-text-fill-color: var(--link-color, var(--text-accent)) !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+  span.cm-url:not(.cm-link):not(.cm-string)
+  .cm-underline {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-color: transparent !important;
+  background-image: var(--fmt-link-grad), var(--fmt-link-wave) !important;
+  background-position: 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
+  background-size: 100% 100%, 144px 6px !important;
+  background-repeat: no-repeat, repeat-x !important;
+  -webkit-background-clip: text, padding-box !important;
+  background-clip: text, padding-box !important;
+  padding-bottom: 7px;
+  text-decoration: none !important;
+  text-decoration-color: var(--fmt-link-ink) !important;
+}
+
+/* External link targets shown while editing [text](url "title") match the
+   link label: full link colour, no underline. The brackets around them use
+   the theme accent at the same 65% transparency as unresolved links. */
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
+  span.cm-string.cm-url:not(.cm-formatting-link-string) {
+  color: var(--link-color, var(--text-accent)) !important;
+  -webkit-text-fill-color: var(--link-color, var(--text-accent)) !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview span.cm-formatting-link,
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
+  span.cm-formatting-link-string.cm-url {
+  color: var(--color-accent) !important;
+  -webkit-text-fill-color: var(--color-accent) !important;
+  opacity: 0.65 !important;
+  text-decoration: none !important;
+}
+
+/* Empty square brackets such as "[]" that do not form any link or
+   formatting token stay in the normal body colour instead of the accent
+   colour used for real link brackets. */
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-line:not(:has(span.cm-underline, span.cm-url, span.cm-string, span.cm-hmd-internal-link, span.cm-hmd-footnote, span.cm-footref, span.cm-formatting-image, span.cm-link:not(.cm-formatting-link)))
+  span:is(.cm-formatting-link, .cm-formatting-link-start, .cm-formatting-link-end) {
+  color: var(--text-normal) !important;
+  -webkit-text-fill-color: var(--text-normal) !important;
+  opacity: 1 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Footnote reference formatting marks ([^ and ]) are auto-hiding symbols,
+   so they use the theme accent at full strength, matching the marks on
+   footnote definitions instead of the body text colour. */
+.markdown-source-view.mod-cm6.is-live-preview
+  span.cm-footref.cm-formatting {
+  color: var(--color-accent) !important;
+  -webkit-text-fill-color: var(--color-accent) !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+}
+
+/* While editing, hovering a link label or its URL just uses the body text
+   colour instead of a brighter link hover tint. */
+.markdown-source-view.mod-cm6.is-live-preview span.cm-link:hover,
+.markdown-source-view.mod-cm6.is-live-preview
+  span.cm-hmd-internal-link:hover,
+.markdown-source-view.mod-cm6.is-live-preview
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
+  span.cm-string.cm-url:not(.cm-formatting-link-string):hover {
+  color: var(--text-normal) !important;
+  -webkit-text-fill-color: var(--text-normal) !important;
+}
+
+/* Live Preview: inline code inside a link. A code+link combined span
+   paints the link gradient instead of the code gradient, so its text
+   stays visible; when the span also owns the underline layer, paint it
+   like a normal link (wave for external, straight for internal). */
+@media screen {
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-inline-code:is(span.cm-link, span.cm-hmd-internal-link) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad) !important;
+    background-position: 0 0 !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-inline-code.cm-underline:is(span.cm-link) {
+    background-image: var(--fmt-link-grad), var(--fmt-link-wave) !important;
+    background-position: 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
+    background-size: 100% 100%, 144px 6px !important;
+    background-repeat: no-repeat, repeat-x !important;
+    -webkit-background-clip: text, padding-box !important;
+    background-clip: text, padding-box !important;
+    padding-bottom: 7px;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-inline-code.cm-underline:is(span.cm-hmd-internal-link) {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 100%, 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text, padding-box !important;
+    background-clip: text, padding-box !important;
+    padding-bottom: 1.5px;
+  }
+
+  /* Expanded (raw-source) links: Obsidian drops the .cm-underline mark
+     only while the cursor is beside/inside the link. In that state the
+     link and every lower-priority format it outranks use the link accent
+     colour, with brackets accent + 65% opacity and no highlight band. */
+
+  /* Link text itself, expanded. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved)) {
+    color: var(--link-color, var(--text-accent)) !important;
+    -webkit-text-fill-color: currentColor !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+
+  /* Lower-priority formats combined with or nested inside an expanded link. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):is(
+      span.cm-strong,
+      span.cm-em,
+      span.cm-strikethrough,
+      span.cm-highlight,
+      .cm-comment,
+      span.cm-inline-code,
+      span.cm-formatting-code,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved)),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved))
+    :is(
+      span.cm-strong,
+      span.cm-em,
+      span.cm-strikethrough,
+      span.cm-highlight,
+      .cm-comment,
+      span.cm-inline-code,
+      .cm-formatting-code,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):not(.cm-underline):not(.cm-underline *) {
+    color: var(--link-color, var(--text-accent)) !important;
+    -webkit-text-fill-color: currentColor !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+
+  /* Strikethrough in source mode takes the link accent colour (line and text). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):is(span.cm-strikethrough):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved))
+    span.cm-strikethrough:not(.cm-underline):not(.cm-underline *),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-strikethrough:has(
+      :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved))
+    ):not(.cm-underline):not(:has(.cm-underline)) {
+    text-decoration-line: line-through !important;
+    text-decoration-thickness: 1.5px !important;
+    text-decoration-color: var(--link-color, var(--text-accent)) !important;
+  }
+
+  /* Brackets of an expanded link: accent + 65% opacity, no highlight band. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-formatting-link, span.cm-formatting-link-start, span.cm-formatting-link-end):is(
+      span.cm-strong,
+      span.cm-em,
+      span.cm-strikethrough,
+      span.cm-highlight,
+      .cm-comment,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):not(.cm-underline):not(.cm-underline *) {
+    color: var(--text-accent) !important;
+    -webkit-text-fill-color: var(--text-accent) !important;
+    opacity: 1 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+
+  /* Wikilink aliases are plain text in reading view. Live Preview parses
+     inline emphasis inside the alias and swaps the markers into the italic /
+     bold fonts, which makes them look crooked compared with reading view.
+     Keep the whole alias in the body font so both modes show the same plain,
+     upright markers; the link colour / underline is untouched. */
+  .markdown-source-view.mod-cm6 span.cm-link-alias,
+  .markdown-source-view.mod-cm6 span.cm-link-alias * {
+    font-family: var(--font-text, inherit) !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+  }
+
+  /* The alias' own formatting layers (including the marker runs) also take
+     the link gradient, so `~~`, `**`, `==`, `*` look like the alias text
+     instead of keeping their format colour. The underline layer is excluded
+     so the link underline survives. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias:not(.cm-underline),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias *:not(.cm-underline) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    text-decoration: none !important;
+  }
+
+  /* The alias is a wikilink, not a struck-out link: drop the extra mid-height
+     strike layer that the link-inside-strike rules add, so the `~~` markers
+     do not get their own short dash. Text gradient + underline only. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias .cm-underline {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 100%, 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text, padding-box !important;
+    background-clip: text, padding-box !important;
+    padding-bottom: 1.5px !important;
+    text-decoration: none !important;
+  }
+
+  /* Hover: expanded link text and its formatted runs switch to body colour. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved)):hover,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):is(
+      span.cm-strong,
+      span.cm-em,
+      span.cm-strikethrough,
+      span.cm-highlight,
+      .cm-comment,
+      span.cm-inline-code,
+      span.cm-formatting-code,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved)):hover,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved)):hover
+    :is(
+      span.cm-strong,
+      span.cm-em,
+      span.cm-strikethrough,
+      span.cm-highlight,
+      .cm-comment,
+      span.cm-inline-code,
+      .cm-formatting-code,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):not(.cm-underline):not(.cm-underline *),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved))
+    :is(
+      span.cm-strong,
+      span.cm-em,
+      span.cm-strikethrough,
+      span.cm-highlight,
+      .cm-comment,
+      span.cm-inline-code,
+      .cm-formatting-code,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):not(.cm-underline):not(.cm-underline *):hover {
+    color: var(--text-normal) !important;
+    -webkit-text-fill-color: var(--text-normal) !important;
+  }
 }
 
 a,
@@ -2424,7 +2813,7 @@ a:hover,
 .cm-s-obsidian span.cm-hmd-internal-link .cm-underline:hover {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  background-size: 100% 100%, 100% 3px;
+  background-size: 100% 100%, 100% 1.5px;
 }
 
 .external-link:hover,
@@ -2451,20 +2840,20 @@ a:hover,
 .mod-settings .setting-item-description a.internal-link {
   text-decoration-line: underline !important;
   text-decoration-color: var(--color-accent) !important;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 2px;
 }
 
-/* Unresolved links use muted gray with a faint straight underline
+/* Unresolved links use the theme accent with a straight underline
    instead of the rainbow gradient, so missing targets stand out.
    External links keep the wavy underline. */
 .internal-link.is-unresolved,
 .markdown-source-view.mod-cm6 .is-unresolved,
 .markdown-source-view.mod-cm6 .is-unresolved .cm-underline,
 .markdown-source-view.mod-cm6 .cm-underline.is-unresolved {
-  /* Muted gray derived from body text, so it stays clearly dimmer than
-     normal text in both light and dark themes. */
-  --unresolved-link-color: color-mix(in srgb, var(--text-normal) 65%, transparent);
+  /* Theme accent at full strength, matching the accent colour used
+     elsewhere in the theme (no extra transparency). */
+  --unresolved-link-color: var(--color-accent);
   color: var(--unresolved-link-color) !important;
   -webkit-text-fill-color: var(--unresolved-link-color) !important;
   background-image: none !important;
@@ -2476,9 +2865,11 @@ a:hover,
 .markdown-source-view.mod-cm6 .cm-underline.is-unresolved {
   text-decoration-line: underline !important;
   text-decoration-style: solid !important;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-decoration-color: var(--unresolved-link-color, var(--text-muted, #999)) !important;
-  text-underline-offset: 3px;
+  /* Do not let descenders (p, g, y) break the underline. */
+  text-decoration-skip-ink: none !important;
+  text-underline-offset: 0.125em;
 }
 
 .internal-link.is-unresolved:hover,
@@ -3381,7 +3772,7 @@ body.rainbow-wallpaper
    Strikethrough.css
    ============================================================ */
 
-.cm-strikethrough,
+.cm-strikethrough:not(.cm-math),
 del,
 s {
   color: #ff146f !important;
@@ -3464,6 +3855,32 @@ s {
 
 .cm-s-obsidian span.cm-formatting-list {
   color: var(--rainbow-1) !important;
+}
+
+/* Unordered list source marker "-" uses the theme accent colour like the
+   other formatting symbols; rendered bullets keep their colour cycle. */
+.markdown-source-view.mod-cm6 span.cm-formatting-list-ul,
+.markdown-source-view.mod-cm6 span.cm-formatting-list:has(.list-bullet) {
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+  opacity: 1 !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Task list source marker "[ ]" / "[x]" uses the theme accent colour like
+   the other formatting symbols. */
+.markdown-source-view.mod-cm6 span.cm-formatting-task {
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+  opacity: 1 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-decoration-line: none !important;
+  text-decoration-color: transparent !important;
 }
 
 .markdown-rendered ul > li > .list-bullet::after,
@@ -3975,7 +4392,7 @@ blockquote {
    Bold.css
    ============================================================ */
 
-.cm-strong,
+.cm-strong:not(.cm-math),
 strong,
 b {
   -webkit-background-clip: text;
@@ -4003,6 +4420,29 @@ b::selection {
 strong kbd,
 b kbd {
   -webkit-text-fill-color: initial;
+}
+
+/* Bold.css resets padding with `padding: 0` on strong/.cm-strong. When the
+   same text is also italic (***text***, em inside strong or strong inside
+   em), that reset removes the inline padding italic needs for its right
+   overhang. The background-clip: text paint box then stops at the content
+   edge and clips the last slanted strokes, so the end of the gradient fades
+   out. Restore the padding after the reset with a selector that outranks
+   it; the matching negative margins keep the layout width unchanged. */
+.markdown-source-view.mod-cm6 span.cm-em:not(.cm-formatting-em),
+.markdown-source-view.mod-cm6
+  span.cm-em:not(.cm-formatting-em)
+  span.cm-strong:not(.cm-formatting-strong),
+.markdown-rendered :is(em, i),
+.markdown-preview-view :is(em, i),
+.markdown-rendered :is(em, i) :is(strong, b),
+.markdown-preview-view :is(em, i) :is(strong, b),
+.markdown-rendered :is(strong, b) :is(em, i),
+.markdown-preview-view :is(strong, b) :is(em, i) {
+  padding-inline: 0.15em 0.2em;
+  margin-inline: -0.15em -0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* ============================================================
@@ -7805,12 +8245,18 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
    ============================================================ */
 
 /* Inline semantics */
+/* <u> and <ins> share the internal-link underline geometry: 1.5px thick,
+   0.125em (2px at 16px) below the text baseline so the gap scales with
+   font size, same as unresolved links and the link
+   underline/wave layers) and skip-ink off so descenders do not break the
+   line. Their own colours are left untouched. */
 .markdown-rendered u,
 .cm-html-embed u {
   text-decoration: underline;
-  text-decoration-color: var(--rainbow-6);
+  text-decoration-color: var(--text-normal);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 2px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.125em;
 }
 
 .markdown-rendered kbd,
@@ -7848,54 +8294,54 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .cm-html-embed sup {
   font-size: 0.72em;
   line-height: 0;
-  color: var(--rainbow-8);
+  color: var(--text-normal);
 }
 
 .markdown-rendered sub,
 .cm-html-embed sub {
   font-size: 0.72em;
   line-height: 0;
-  color: var(--rainbow-5);
+  color: var(--text-normal);
 }
 
 .markdown-rendered ins,
 .cm-html-embed ins {
-  color: var(--rainbow-4);
+  color: var(--text-normal);
   text-decoration: underline;
-  text-decoration-color: var(--rainbow-4);
-  text-underline-offset: 2px;
+  text-decoration-color: var(--text-normal);
+  text-decoration-thickness: 1.5px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.125em;
 }
 
 .markdown-rendered q,
 .cm-html-embed q {
   quotes: '“' '”' '‘' '’';
-  color: var(--rainbow-2);
+  color: var(--text-normal);
 }
 
 .markdown-rendered q::before,
 .cm-html-embed q::before {
   content: open-quote;
-  --cm-31: color-mix(in srgb, var(--rainbow-2) 65%, var(--text-muted));
-  color: var(--cm-31);
+  color: var(--text-normal);
 }
 
 .markdown-rendered q::after,
 .cm-html-embed q::after {
   content: close-quote;
-  --cm-30: color-mix(in srgb, var(--rainbow-2) 65%, var(--text-muted));
-  color: var(--cm-30);
+  color: var(--text-normal);
 }
 
 .markdown-rendered cite,
 .cm-html-embed cite {
   font-style: italic;
-  color: var(--rainbow-8);
+  color: var(--text-normal);
 }
 
 .markdown-rendered dfn,
 .cm-html-embed dfn {
   font-style: italic;
-  color: var(--rainbow-6);
+  color: var(--text-normal);
 }
 
 .markdown-rendered var,
@@ -7936,7 +8382,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
 .markdown-rendered mark,
 .cm-html-embed mark {
   padding: 0 0.15em;
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--text-highlight-bg);
   color: var(--text-normal);
 }
@@ -7965,9 +8411,8 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   position: relative;
   padding-left: 1.25em;
   cursor: pointer;
-  color: var(--color-accent);
+  color: var(--rbs-details-border, var(--color-accent));
   font-weight: var(--font-semibold, 600);
-  transition: color 120ms ease;
 }
 
 .markdown-rendered summary::-webkit-details-marker,
@@ -7983,20 +8428,15 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   top: 50%;
   width: 0.42em;
   height: 0.42em;
-  border-right: 1.5px solid var(--rainbow-6);
-  border-bottom: 1.5px solid var(--rainbow-6);
+  border-right: 1.5px solid var(--rbs-details-border, var(--rainbow-6));
+  border-bottom: 1.5px solid var(--rbs-details-border, var(--rainbow-6));
   transform: translateY(-60%) rotate(-45deg);
-  transition: transform 150ms ease, border-color 150ms ease;
+  transition: transform 150ms ease;
 }
 
 .markdown-rendered details[open] > summary::before,
 .cm-html-embed details[open] > summary::before {
   transform: translateY(-50%) rotate(45deg);
-}
-
-.markdown-rendered summary:hover,
-.cm-html-embed summary:hover {
-  color: var(--rainbow-6);
 }
 
 .markdown-rendered details[open] > summary,
@@ -8087,7 +8527,7 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   top: 0.8em;
   left: 1em;
   padding: 0;
-  color: var(--color-accent);
+  color: var(--rbs-fieldset-border, var(--color-accent));
   font-weight: var(--font-semibold, 600);
 }
 
@@ -8588,6 +9028,38 @@ body.theme-dark .cm-html-embed input[type='range']::-webkit-slider-thumb {
   border-radius: 8px;
 }
 
+/* Image external links: paint the rainbow wave below the image itself
+   instead of on the link box (which clipped or dashed it in reading view). */
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+  a.external-link:has(img) {
+  display: inline-block !important;
+  vertical-align: bottom;
+  padding-bottom: 7px !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+  a.external-link:has(img)::after {
+  display: block !important;
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background-image: var(--fmt-link-wave) !important;
+  background-repeat: repeat-x !important;
+  background-size: 144px 6px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  pointer-events: none;
+}
+
 /* Colour pair for inline SVG blocks that carry a label: pale pastel on
    paper, a deeper tone in dark mode, so the text stays legible. */
 :root {
@@ -8875,7 +9347,7 @@ body.theme-dark .cm-html-embed dialog {
     background: none !important;
     text-decoration: underline !important;
     text-decoration-color: currentColor !important;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 2px;
   }
 
@@ -9615,21 +10087,21 @@ body.theme-light
 
 /* Gradient text: darker ramps for bold, italic, strikethrough, comments,
    hashtags, properties and the inline title. */
-body.theme-light :is(.cm-strong, strong, b) {
+body.theme-light :is(.cm-strong:not(.cm-math), strong, b) {
   background-image: linear-gradient(62deg, #1d4ed8 0%, #6d28d9 100%) !important;
 }
 
-body.theme-light :is(.cm-em, em, i) {
+body.theme-light :is(.cm-em:not(.cm-math), em, i) {
   background-image: linear-gradient(90deg, #0e7490 0%, #1d4ed8 100%) !important;
 }
 
-body.theme-light :is(.cm-strikethrough, del, s) {
+body.theme-light :is(.cm-strikethrough:not(.cm-math), del, s) {
   background-image: linear-gradient(90deg, #be123c 0%, #c2410c 100%) !important;
 }
 
 body.theme-light
   :is(
-    .markdown-source-view.mod-cm6 .cm-comment,
+    .markdown-source-view.mod-cm6 .cm-comment:not(.cm-math),
     .markdown-source-view.mod-cm6 .cm-formatting-comment
   ) {
   background-image: linear-gradient(90deg, #15803d 0%, #0e7490 100%) !important;
@@ -9762,8 +10234,6 @@ body.theme-dark .cm-html-embed progress:not([value])::-webkit-progress-bar {
 body.theme-light
   :is(
     .notice-cta,
-    .markdown-rendered summary,
-    .markdown-rendered legend,
     .metadata-add-button .text-button-label,
     .metadata-add-button .text-button-icon,
     .dt-list > .dt-loading,
@@ -11614,21 +12084,21 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     --fmt-strong-ink: #7aa2f7;
     --fmt-bold-italic-grad: linear-gradient(90deg, #c084fc 0%, #f472b6 100%);
     --fmt-bold-italic-ink: #c084fc;
-    --fmt-highlight-bg: #d6cd4d;
-    --fmt-highlight-grad: linear-gradient(90deg, #d6cd4d 0%, #a5ce37 52%, #5fb642 100%);
+    --fmt-highlight-bg: #f3e96b;
+    --fmt-highlight-grad: linear-gradient(90deg, #f3e96b 0%, #c9e84f 52%, #7fe06a 100%);
     --fmt-highlight-ink: #211b24;
-    --fmt-hl-red-bg: #ff6b6b;
-    --fmt-hl-red-grad: linear-gradient(90deg, #ff6b6b 0%, #ff4d6d 52%, #ff8787 100%);
-    --fmt-hl-orange-bg: #ffa94d;
-    --fmt-hl-orange-grad: linear-gradient(90deg, #ffa94d 0%, #ff922b 52%, #ffc078 100%);
-    --fmt-hl-yellow-bg: #ffe066;
-    --fmt-hl-yellow-grad: linear-gradient(90deg, #ffe066 0%, #ffd43b 52%, #fff3bf 100%);
-    --fmt-hl-green-bg: #51cf66;
-    --fmt-hl-green-grad: linear-gradient(90deg, #51cf66 0%, #40c057 52%, #8ce99a 100%);
-    --fmt-hl-blue-bg: #4dabf7;
-    --fmt-hl-blue-grad: linear-gradient(90deg, #4dabf7 0%, #339af0 52%, #74c0fc 100%);
-    --fmt-hl-purple-bg: #b197fc;
-    --fmt-hl-purple-grad: linear-gradient(90deg, #b197fc 0%, #9775fa 52%, #d0bfff 100%);
+    --fmt-hl-red-bg: #ff8a8a;
+    --fmt-hl-red-grad: linear-gradient(90deg, #ff8a8a 0%, #ff6b8b 52%, #ffb0b0 100%);
+    --fmt-hl-orange-bg: #ffc078;
+    --fmt-hl-orange-grad: linear-gradient(90deg, #ffc078 0%, #ffa94d 52%, #ffd8a8 100%);
+    --fmt-hl-yellow-bg: #fff0a6;
+    --fmt-hl-yellow-grad: linear-gradient(90deg, #fff0a6 0%, #ffe066 52%, #fff9db 100%);
+    --fmt-hl-green-bg: #8ce99a;
+    --fmt-hl-green-grad: linear-gradient(90deg, #8ce99a 0%, #69db7c 52%, #b2f2bb 100%);
+    --fmt-hl-blue-bg: #74c0fc;
+    --fmt-hl-blue-grad: linear-gradient(90deg, #74c0fc 0%, #4dabf7 52%, #a5d8ff 100%);
+    --fmt-hl-purple-bg: #d0bfff;
+    --fmt-hl-purple-grad: linear-gradient(90deg, #d0bfff 0%, #b197fc 52%, #e5dbff 100%);
     --fmt-code-grad: linear-gradient(90deg, #4aa6f2, #8accff, #c4e5ff);
     --fmt-code-ink: #4aa6f2;
     --fmt-math-inline: #51cf66;
@@ -11823,6 +12293,51 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-thickness: 1.5px !important;
   }
 
+  /* Strikethrough beats heading/bold/italic regardless of nesting order
+     or whether the classes are combined on one span. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-strikethrough:is(
+      span.cm-strong,
+      span.cm-em,
+      .cm-header-1,
+      .cm-header-2,
+      .cm-header-3,
+      .cm-header-4,
+      .cm-header-5,
+      .cm-header-6
+    ):where(:not(.cm-formatting-strikethrough)):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    :is(.cm-line.HyperMD-header, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6)
+    span.cm-strikethrough:where(:not(.cm-formatting-strikethrough)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-strikethrough:where(:not(.cm-formatting-strikethrough)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end)
+    :is(span.cm-strong, span.cm-em, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(h1, h2, h3, h4, h5, h6)
+    :is(del, s):not(:has(code, .math, .math-inline, a.internal-link, a.external-link, mark)),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(h1, h2, h3, h4, h5, h6)
+    :is(del, s):not(:has(code, .math, .math-inline, a.internal-link, a.external-link, mark))
+    :is(strong, b, em, i) {
+    color: var(--fmt-strike-ink) !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-strike-grad) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    text-decoration-line: line-through !important;
+    text-decoration-thickness: 1.5px !important;
+    text-decoration-color: var(--fmt-strike-line) !important;
+  }
+
   /* ---------- 2. Highlight beats strikethrough, heading, bold and italic ---------- */
 
   /* Live Preview: combined span (.cm-highlight with another format) */
@@ -11916,6 +12431,22 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-color: var(--fmt-comment-ink) !important;
   }
 
+  /* Live Preview: a link that shares the highlight token (or sits inside
+     it) is top-tier, so the highlight band must not paint behind it. The
+     combined token can also carry heading/bold classes, which would
+     otherwise re-enable the band above (e.g. ==[[link]]== in a heading). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-highlight:is(span.cm-hmd-internal-link, span.cm-link),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-highlight:has(:is(span.cm-hmd-internal-link, span.cm-link)) {
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+
   /* ============================================================
      Code / Math / Link: top tier
      ============================================================ */
@@ -11984,6 +12515,25 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-color: var(--fmt-code-ink) !important;
   }
 
+  /* A link inside inline code keeps its underline (a non-colour effect)
+     in code ink; the text itself stays code-coloured. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :not(pre) > code
+    :is(a.internal-link, a.external-link) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-code-grad), linear-gradient(var(--fmt-code-ink), var(--fmt-code-ink)) !important;
+    background-position: 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 100%, 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text, padding-box !important;
+    background-clip: text, padding-box !important;
+    padding-bottom: 1.5px !important;
+    text-decoration: none !important;
+  }
+
   /* ---- Math wins over every lower format ---- */
 
   /* The active math ink: green inline, blue block. */
@@ -12050,6 +12600,86 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-color: var(--fmt-math-ink) !important;
   }
 
+  /* Math keeps its colour, but the outer bold / italic / strike still
+     show. Reading view nests <strong>/<em>/<del> around the math wrapper;
+     Live Preview drops those wrappers, so the math-typer plugin adds
+     .mf-* classes to the math widget itself. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(strong, b)
+    :is(.math, .math-inline),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(strong, b)
+    :is(.math, .math-inline)
+    :is(mjx-container, mjx-c),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.math.mf-strong,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.math.mf-strong
+    :is(mjx-container, mjx-c) {
+    font-weight: 700 !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(em, i)
+    :is(.math, .math-inline),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(em, i)
+    :is(.math, .math-inline)
+    :is(mjx-container, mjx-c),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.math.mf-em,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.math.mf-em
+    :is(mjx-container, mjx-c) {
+    font-style: italic !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(del, s)
+    :is(.math, .math-inline, .math-block),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.math.mf-strike {
+    background-image: linear-gradient(currentColor, currentColor) !important;
+    background-position: 0 50% !important;
+    background-size: 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Live Preview / Source mode, cursor inside the math (the source is
+     revealed): the surrounding bold / italic / strike keeps its glyph
+     style, but the formula keeps the syntax colours instead of the
+     emphasis gradient (math wins colour, style may still show). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-math:is(span.cm-em, span.cm-strong, span.cm-strikethrough, span.cm-highlight) {
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-math:is(span.cm-em, span.cm-strong, span.cm-strikethrough, span.cm-highlight):is(.cm-variable, .cm-variable-2, .cm-variable-3, .cm-link) {
+    color: var(--code-property) !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-math:is(span.cm-em, span.cm-strong, span.cm-strikethrough, span.cm-highlight).cm-number {
+    color: var(--code-value) !important;
+  }
+
   /* ---- Link wins over every lower format ---- */
 
   /* Live Preview: internal link keeps its rainbow gradient + underline. */
@@ -12061,10 +12691,11 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     -webkit-text-fill-color: transparent !important;
     background-color: transparent !important;
     background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
-    background-position: 0 0, 0 100% !important;
-    background-size: 100% 100%, 100% 2px !important;
+    background-position: 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 100%, 100% 1.5px !important;
     -webkit-background-clip: text, padding-box !important;
     background-clip: text, padding-box !important;
+    padding-bottom: 1.5px;
     text-decoration: none !important;
     text-decoration-color: var(--fmt-link-ink) !important;
   }
@@ -12078,12 +12709,12 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     -webkit-text-fill-color: transparent !important;
     background-color: transparent !important;
     background-image: var(--fmt-link-grad), var(--fmt-link-wave) !important;
-    background-position: 0 0, 0 100% !important;
+    background-position: 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
     background-size: 100% 100%, 144px 6px !important;
     background-repeat: no-repeat, repeat-x !important;
     -webkit-background-clip: text, padding-box !important;
     background-clip: text, padding-box !important;
-    padding-bottom: 4px;
+    padding-bottom: 7px;
     text-decoration: none !important;
     text-decoration-color: var(--fmt-link-ink) !important;
   }
@@ -12096,10 +12727,11 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     -webkit-text-fill-color: transparent !important;
     background-color: transparent !important;
     background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
-    background-position: 0 0, 0 100% !important;
-    background-size: 100% 100%, 100% 2px !important;
+    background-position: 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 100%, 100% 1.5px !important;
     -webkit-background-clip: text, padding-box !important;
     background-clip: text, padding-box !important;
+    padding-bottom: 1.5px;
     text-decoration: none !important;
     text-decoration-color: var(--fmt-link-ink) !important;
   }
@@ -12112,17 +12744,17 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     -webkit-text-fill-color: transparent !important;
     background-color: transparent !important;
     background-image: var(--fmt-link-grad), var(--fmt-link-wave) !important;
-    background-position: 0 0, 0 100% !important;
+    background-position: 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
     background-size: 100% 100%, 144px 6px !important;
     background-repeat: no-repeat, repeat-x !important;
     -webkit-background-clip: text, padding-box !important;
     background-clip: text, padding-box !important;
-    padding-bottom: 4px;
+    padding-bottom: 7px;
     text-decoration: none !important;
     text-decoration-color: var(--fmt-link-ink) !important;
   }
 
-  /* Unresolved links stay muted gray with a straight underline in both
+  /* Unresolved links stay theme accent with a straight underline in both
      Live Preview and reading view, overriding the high-specificity
      formatting-precedence rainbow link rules above. */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
@@ -12136,7 +12768,7 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     a.internal-link.is-unresolved {
-    --unresolved-link-color: color-mix(in srgb, var(--text-normal) 65%, transparent);
+    --unresolved-link-color: var(--color-accent);
     color: var(--unresolved-link-color) !important;
     -webkit-text-fill-color: var(--unresolved-link-color) !important;
     background-color: transparent !important;
@@ -12145,10 +12777,49 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     background-clip: border-box !important;
     text-decoration-line: underline !important;
     text-decoration-style: solid !important;
-    text-decoration-thickness: 1px !important;
+    text-decoration-thickness: 1.5px !important;
     text-decoration-color: var(--unresolved-link-color) !important;
-    text-underline-offset: 3px;
+    text-decoration-skip-ink: none !important;
+    text-underline-offset: 0.125em;
     opacity: 1;
+  }
+
+  /* Unresolved links with an alias: the alias gradient rules above use a
+     higher specificity than the unresolved rule, so the alias text and its
+     underline would stay rainbow. Keep them on the theme accent instead. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias:has(.is-unresolved),
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias:has(.is-unresolved) * {
+    color: var(--color-accent) !important;
+    -webkit-text-fill-color: var(--color-accent) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias:has(.is-unresolved) .cm-underline {
+    color: var(--color-accent) !important;
+    -webkit-text-fill-color: var(--color-accent) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    padding-bottom: 0 !important;
+    text-decoration-line: underline !important;
+    text-decoration-style: solid !important;
+    text-decoration-thickness: 1.5px !important;
+    text-decoration-color: var(--color-accent) !important;
+    text-decoration-skip-ink: none !important;
+    text-underline-offset: 0.125em !important;
+    opacity: 1 !important;
   }
 
   /* A lower format's band does not survive when a higher-tier format is inside. */
@@ -12169,6 +12840,24 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(del, s):has(code) {
     text-decoration-color: var(--fmt-code-ink) !important;
+    text-decoration-line: none !important;
+  }
+
+  /* Reading view / HTML embeds: when a strike wraps inline code, draw the
+     strike as a centered background layer on the code box instead of the
+     baseline-propagated text-decoration line (which sits off-centre). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(del, s):has(code)
+    code {
+    background-image: var(--fmt-code-grad, linear-gradient(90deg, #4aa6f2, #8accff, #c4e5ff)),
+      linear-gradient(90deg, var(--fmt-code-ink, #4aa6f2), var(--fmt-code-ink, #4aa6f2)) !important;
+    background-position: 0 0, 0 calc(50% - 0.75px) !important;
+    background-size: 100% 100%, 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text, padding-box !important;
+    background-clip: text, padding-box !important;
+    text-decoration-line: none !important;
   }
 
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
@@ -12177,31 +12866,185 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-color: var(--fmt-math-inline) !important;
   }
 
-  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  /* Higher formats than strikethrough (link) turn the strike line into
+     their own colour. In reading view and collapsed Live Preview that is
+     the rainbow link gradient, painted as a top background layer over the
+     link text; in expanded raw-source Live Preview the Links.css rules
+     use the solid link accent colour instead. */
+
+  /* Reading view: hide the solid strike line when a link owns the colour. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(del, s):has(a.internal-link, a.external-link) {
-    text-decoration-color: var(--fmt-link-ink) !important;
+    text-decoration-color: transparent !important;
   }
 
-  /* Live Preview: link combined with strike keeps its line in link ink.
-     The Links.css reset sets text-decoration: none !important on .cm-link,
-     so the line-through must be re-declared here. */
-  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  /* Reading view: internal link inside a strike paints the rainbow strike
+     line on top of its own text + straight underline layers. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(del, s) a.internal-link {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 calc(50% - 0.75px), 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 1.5px, 100% 100%, 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text, padding-box !important;
+    background-clip: padding-box, text, padding-box !important;
+  }
+
+  /* Reading view: external link inside a strike keeps its wave underline
+     and gains the rainbow strike line on top. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(del, s) a.external-link {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-wave) !important;
+    background-position: 0 calc(50% - 3.5px), 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
+    background-size: 100% 1.5px, 100% 100%, 144px 6px !important;
+    background-repeat: no-repeat, no-repeat, repeat-x !important;
+    -webkit-background-clip: padding-box, text, padding-box !important;
+    background-clip: padding-box, text, padding-box !important;
+  }
+
+  /* Reading view: a strike nested inside a link paints the rainbow line
+     on top of its own link-gradient text. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(a.internal-link, a.external-link) :is(del, s) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 50%, 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
+    text-decoration-line: line-through !important;
+    text-decoration-thickness: 1.5px !important;
+    text-decoration-color: transparent !important;
+  }
+
+  /* Live Preview: link combined with strike keeps line-through, but the
+     solid line is hidden because the rainbow line is painted below. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
+    .cm-line
     :is(span.cm-link, span.cm-hmd-internal-link):is(span.cm-strikethrough) {
     text-decoration-line: line-through !important;
     text-decoration-thickness: 1.5px !important;
-    text-decoration-color: var(--fmt-link-ink) !important;
+    text-decoration-color: transparent !important;
   }
 
-  /* Live Preview: a code+link combined span lets the link underline paint. */
-  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
-    span.cm-inline-code:is(span.cm-link, span.cm-hmd-internal-link) {
-    background-color: transparent !important;
-    background-image: none !important;
+    .cm-line
+    span.cm-strikethrough:has(:is(span.cm-link, span.cm-hmd-internal-link) .cm-underline) {
+    text-decoration-color: transparent !important;
+  }
+
+  /* Live Preview collapsed internal link: rainbow strike line on top of
+     the text gradient and the straight underline layer. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-hmd-internal-link:is(span.cm-strikethrough) .cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-hmd-internal-link.cm-strikethrough.cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-strikethrough span.cm-hmd-internal-link .cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-hmd-internal-link .cm-underline.cm-strikethrough {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 calc(50% - 0.75px), 0 0, 0 calc(100% - 0.125em) !important;
+    background-size: 100% 1.5px, 100% 100%, 100% 1.5px !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text, padding-box !important;
+    background-clip: padding-box, text, padding-box !important;
+  }
+
+  /* Live Preview collapsed external link: rainbow strike line on top of
+     the text gradient and the wave underline layer. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link:not(.cm-formatting-link):is(span.cm-strikethrough) .cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link.cm-strikethrough:not(.cm-formatting-link).cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-strikethrough span.cm-link:not(.cm-formatting-link) .cm-underline,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link:not(.cm-formatting-link) .cm-underline.cm-strikethrough {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-wave) !important;
+    background-position: 0 calc(50% - 3.5px), 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
+    background-size: 100% 1.5px, 100% 100%, 144px 6px !important;
+    background-repeat: no-repeat, no-repeat, repeat-x !important;
+    -webkit-background-clip: padding-box, text, padding-box !important;
+    background-clip: padding-box, text, padding-box !important;
+  }
+
+  /* Live Preview collapsed link: a strike nested inside .cm-underline
+     paints the rainbow line on top of its own text. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    .cm-underline span.cm-strikethrough:not(.cm-underline) {
     color: transparent !important;
     -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 50%, 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
+    text-decoration-line: line-through !important;
+    text-decoration-thickness: 1.5px !important;
+    text-decoration-color: transparent !important;
+  }
+
+  /* Suppress the extra wave pseudo-element when the strike line rules
+     already paint the wave as a background layer; otherwise the link
+     shows two wave rows plus the strike line. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(a.internal-link, a.external-link):has(:is(del, s))::after,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(del, s) a.external-link::after,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link:not(.cm-formatting-link):is(span.cm-strikethrough) .cm-underline::after,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link.cm-strikethrough:not(.cm-formatting-link).cm-underline::after,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-strikethrough span.cm-link:not(.cm-formatting-link) .cm-underline::after,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link:not(.cm-formatting-link) .cm-underline.cm-strikethrough::after,
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-link:not(.cm-formatting-link) .cm-underline:has(span.cm-strikethrough)::after {
+    content: none !important;
+    display: none !important;
   }
 
   /* Reading view: lower formats nested inside a link take link colour. */
@@ -12240,6 +13083,36 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     text-decoration-color: var(--fmt-link-ink) !important;
   }
 
+  /* Live Preview: inline code nested inside a link is still overridden by
+     the link (e.g. a wikilink alias `code`). The code rule earlier has
+     higher specificity, so match it here. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    :is(span.cm-link, span.cm-hmd-internal-link)
+    :is(span.cm-inline-code, span.cm-formatting-code) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    text-decoration-color: var(--fmt-link-ink) !important;
+  }
+
+  /* Live Preview: backtick markers of inline code inside a collapsed
+     wikilink alias (e.g. [[索引|`code`]]) are hidden like a normal link.
+     Expanded links drop .cm-underline, so markers stay visible while editing. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    :is(
+      span.cm-hmd-internal-link:is(.cm-underline, :has(.cm-underline)) span.cm-formatting-code,
+      span.cm-hmd-internal-link.cm-formatting-code:is(.cm-underline, :has(.cm-underline)),
+      span.cm-underline:has(.cm-hmd-internal-link) span.cm-formatting-code,
+      span.cm-underline:has(.cm-hmd-internal-link).cm-formatting-code
+    ) {
+    display: none !important;
+  }
+
 
   /* Live Preview: an external link keeps its gradient text even when the
      span also carries lower formats; the inner .cm-underline owns the
@@ -12274,14 +13147,22 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
 
 
   /* Live Preview: an internal link whose alias contains inline code splits
-     into several .cm-underline fragments; the backtick fragments sit a
-     couple of pixels lower, breaking the underline into dashes. Lift their
-     underline layer so the underline reads as one continuous line. */
+     into several .cm-underline fragments; the backtick fragments are 14px
+     inline-flex boxes with extra padding, so their content box ends lower
+     than the 16px text fragment and the underline breaks into dashes at a
+     different height. Lift their underline layer by the same geometry as the
+     text fragment: baseline-to-box-bottom is ~0.56em, minus the 2px gap
+     (0.143em at 16px) and the 1.5px line thickness. */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
     span.cm-hmd-internal-link.cm-formatting-code
     .cm-underline {
-    background-position: 0 0, 0 calc(100% - 2.3px) !important;
+    background-position: 0 0, 0 calc(100% - 0.417em + 1.5px) !important;
+    /* the backtick wrapper has a min-width wider than its glyph, so the
+       underline would stop a hair short of the next fragment; stretch the
+       padding box by that hair without moving the text. */
+    padding-right: 0.6px;
+    margin-right: -0.6px;
   }
 
 
@@ -12886,4 +13767,203 @@ body:not(.rb-block-card) .mermaid * {
   transition: none !important;
   animation: none !important;
   will-change: auto !important;
+}
+
+/* ============================================================
+   Academic three-line table style (experiment)
+   Transparent surface, no card/shadow/vertical lines/zebra/hover;
+   top and bottom rules plus one header rule, tabular numerals and
+   slightly compact cell padding, like a journal paper table.
+   ============================================================ */
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-top: 1.5px solid var(--rbs-table-border, var(--text-muted)) !important;
+  border-bottom: 1.5px solid var(--rbs-table-border, var(--text-muted)) !important;
+  border-radius: 0 !important;
+  border-collapse: collapse !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  :is(th, td) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-image: none !important;
+  border-right: 0 !important;
+  border-left: 0 !important;
+  box-shadow: none !important;
+  padding: var(--size-2-2, 4px) var(--size-4-2, 8px) !important;
+  vertical-align: var(--table-cell-vertical-alignment, middle) !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  thead
+  > tr
+  > th {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-normal) !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--rbs-table-border, var(--rainbow-4)) !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  tbody
+  > tr
+  > td {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom: 0 !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  tbody
+  > tr:last-child
+  > td,
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  > :last-child
+  > tr:last-child
+  > *,
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  > tr:last-child
+  > * {
+  border-bottom: 0 !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  :is(tr, thead, tbody) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  tr:hover
+  > td,
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  tr:nth-child(odd)
+  > td {
+  background-color: transparent !important;
+}
+
+body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-table-widget
+  th
+  .table-cell-wrapper {
+  color: var(--text-normal) !important;
+  font-weight: 600 !important;
+}
+
+/* Refined mode: give the academic table the same card surface language
+   as blockquotes — green table tint + rounded card; the card shadow is
+   used in reading/HTML views (edit mode stays shadow-free like quotes). */
+body.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table {
+  background: var(--table-block-bg) !important;
+  background-color: var(--table-block-bg) !important;
+  border-radius: var(--card-radius, 14px) !important;
+  overflow: hidden !important;
+}
+
+body.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-html-embed)
+  table {
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* Tables are small cards, so the full block shadow reads heavier than on
+   quotes/callouts. Use a slightly softer, tighter elevation for tables. */
+body.theme-dark.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-html-embed)
+  table {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.26),
+    0 8px 20px -12px rgba(0, 0, 0, 0.38),
+    0 18px 36px -22px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+body.theme-light.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-html-embed)
+  table {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08),
+    0 8px 20px -10px rgba(15, 23, 42, 0.18),
+    0 16px 34px -18px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+body.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  table,
+body.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-table-widget,
+body.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6
+  .cm-html-embed {
+  box-shadow: none !important;
+}
+
+/* Refined mode: keep subtle zebra banding on the academic table. */
+body.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table
+  tbody
+  > tr:nth-child(odd)
+  > td {
+  background-color: rgba(128, 128, 128, 0.06) !important;
+}
+
+/* Refined mode: subtle gray table card surface. */
+body.theme-dark.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table {
+  background-color: #1f2a24 !important;
+}
+
+body.theme-light.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  :is(.markdown-rendered, .markdown-preview-view, .claudian-container .claudian-message-content, .cm-table-widget, .cm-html-embed)
+  table {
+  background-color: #e6f2ea !important;
+}
+
+/* Refined mode: edit-mode tables stay flat (no card shadow). */
+body.theme-dark.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6 table,
+body.theme-dark.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6 .cm-table-widget,
+body.theme-dark.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6 .cm-html-embed,
+body.theme-light.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6 table,
+body.theme-light.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6 .cm-table-widget,
+body.theme-light.rb-block-card:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+  .markdown-source-view.mod-cm6 .cm-html-embed {
+  box-shadow: none !important;
 }
