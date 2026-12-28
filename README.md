@@ -10,7 +10,7 @@ A colorful, high-contrast Obsidian theme built around a consistent 8-color rainb
 
 ## Screenshots
 
-![Rainbow — quotes and callouts](screenshot.png)
+![Rainbow — properties and metadata](screenshot.png)
 
 ![Rainbow — footnotes](screenshots/footnotes.png)
 
