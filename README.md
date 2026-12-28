@@ -6,31 +6,39 @@
 
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
 
+Version **2.0.0** adds 18 selectable theme styles, 10 shared background tones for light and dark mode, and bilingual Style Settings labels.
+
 > If Rainbow makes your notes a little nicer, consider giving it a ⭐ Star — it helps support future updates.
 
 ## Screenshots
 
-![Rainbow — properties and metadata](screenshot.png)
+### Cover — Cyber · Dark · Blue
 
-![Rainbow — mermaid diagrams](screenshots/mermaid.png)
+![Rainbow — Cyber theme cover](screenshot.png)
 
-![Rainbow — math formulas](screenshots/math-formulas.png)
+### Theme gallery
 
-![Rainbow — tables](screenshots/tables.png)
+All screenshots were captured in Obsidian 1.16.2 with the demo vault, using a different note for each image to show how the styles handle different Markdown formats.
 
-![Rainbow — quotes and callouts](screenshots/quotes-and-callouts.png)
-
-![Rainbow — footnotes](screenshots/footnotes.png)
-
-![Rainbow — markdown basics](screenshots/markdown-basics.png)
-
-![Rainbow — lists and tasks](screenshots/lists-and-tasks.png)
+| | |
+| --- | --- |
+| [![Classic — Dark — Yellow — Markdown Basics](screenshots/02-classic-markdown-basics.png)](screenshots/02-classic-markdown-basics.png)<br>**Classic** · Dark · Yellow · Markdown Basics | [![Anime — Light — Pink — Quotes and Callouts](screenshots/03-anime-quotes-callouts.png)](screenshots/03-anime-quotes-callouts.png)<br>**Anime** · Light · Pink · Quotes and Callouts |
+| [![Illustration — Light — Orange — Typography](screenshots/04-illustration-typography.png)](screenshots/04-illustration-typography.png)<br>**Illustration** · Light · Orange · Typography | [![Neo-Chinese — Light — White — 引用与提示框](screenshots/05-neochinese-quotes-callouts.png)](screenshots/05-neochinese-quotes-callouts.png)<br>**Neo-Chinese** · Light · White · 引用与提示框 (Quotes and Callouts) |
+| [![Retro — Dark — Green — Code Blocks](screenshots/06-retro-code-blocks.png)](screenshots/06-retro-code-blocks.png)<br>**Retro** · Dark · Green · Code Blocks | [![Memphis — Light — Yellow — Lists and Tasks](screenshots/07-memphis-lists-tasks.png)](screenshots/07-memphis-lists-tasks.png)<br>**Memphis** · Light · Yellow · Lists and Tasks |
+| [![Watercolor — Light — Cyan — Tables](screenshots/08-watercolor-tables.png)](screenshots/08-watercolor-tables.png)<br>**Watercolor** · Light · Cyan · Tables | [![Y2K — Dark — Purple — Links, Tags and Embeds](screenshots/09-y2k-links-tags-embeds.png)](screenshots/09-y2k-links-tags-embeds.png)<br>**Y2K** · Dark · Purple · Links, Tags and Embeds |
+| [![Gothic — Dark — Red — Footnotes](screenshots/10-gothic-footnotes.png)](screenshots/10-gothic-footnotes.png)<br>**Gothic** · Dark · Red · Footnotes | [![Steampunk — Dark — Orange — Math Formulas](screenshots/11-steampunk-math-formulas.png)](screenshots/11-steampunk-math-formulas.png)<br>**Steampunk** · Dark · Orange · Math Formulas |
+| [![Pop — Light — Pink — Formatting Color Precedence](screenshots/12-pop-formatting-precedence.png)](screenshots/12-pop-formatting-precedence.png)<br>**Pop** · Light · Pink · Formatting Color Precedence | [![Bauhaus — Light — White — HTML Elements](screenshots/13-bauhaus-html-elements.png)](screenshots/13-bauhaus-html-elements.png)<br>**Bauhaus** · Light · White · HTML Elements |
+| [![Glitch — Dark — Cyan — Mermaid](screenshots/14-glitch-mermaid.png)](screenshots/14-glitch-mermaid.png)<br>**Glitch** · Dark · Cyan · Mermaid | [![Brutalist — Light — Gray — Index](screenshots/15-brutalist-index.png)](screenshots/15-brutalist-index.png)<br>**Brutalist** · Light · Gray · Index |
+| [![Victorian — Dark — Purple — Properties and Metadata](screenshots/16-victorian-properties.png)](screenshots/16-victorian-properties.png)<br>**Victorian** · Dark · Purple · Properties and Metadata | [![Acid — Dark — Pink — 列表与任务](screenshots/17-acid-lists-tasks.png)](screenshots/17-acid-lists-tasks.png)<br>**Acid** · Dark · Pink · 列表与任务 (Lists and Tasks) |
+| [![Pixel — Dark — Green — LaTeX Source](screenshots/18-pixel-latex-source.png)](screenshots/18-pixel-latex-source.png)<br>**Pixel** · Dark · Green · LaTeX Source | [![Cyber — Light — Cyan — 数学公式](screenshots/19-cyber-light-math.png)](screenshots/19-cyber-light-math.png)<br>**Cyber** · Light · Cyan · 数学公式 (Math Formulas) |
+| [![Cyber — Dark — Purple — Graph View Guide](screenshots/20-cyber-purple-graph-guide.png)](screenshots/20-cyber-purple-graph-guide.png)<br>**Cyber** · Dark · Purple · Graph View Guide | |
 
 ## Highlights
 
 - **Consistent 8-color rainbow cycle** across list bullets, ordered numbers, task checkboxes, headings, links, tags, footnote references, code line numbers, and UI accents
+- **18 theme styles** — from clean Classic to Cyber, Neo-Chinese, Gothic, Pixel, and more
+- **10 background tones** — shared between light and dark mode, from Yellow and White to Cyan, Purple, Red, and Gray
 - **Two content styles** — Minimal (default) for a clean, airy outline look, and Refined for card-like surfaces with layered depth
-- **Light and dark palettes** with selectable background tones
 - **Carefully tuned callouts** — per-type accent gradients, nested callouts, collapsible callouts, and shadows that stay clean at rounded edges
 - **Finished task styling** — rounded checkboxes cycle through the rainbow palette, and completed items keep readable body text with a strike-through that matches the checkbox and stays continuous through bold, italic, inline code, links, tags, and inline math
 - **Rich Markdown support** — code blocks, inline code, tables, quotes, highlights, comments, footnotes, HTML embeds, and custom colored highlights
@@ -48,13 +56,38 @@ Rainbow ships with two block treatments, switchable in Style Settings:
 
 Both styles share the same rainbow palette, typography, and accent rules, so switching between them keeps your notes consistent.
 
+## Theme Styles
+
+Choose a style in **Settings → Style Settings → Rainbow → Theme style**:
+
+| Style | Look |
+| --- | --- |
+| **Classic** | The original Rainbow look — clean 8-color accents on a neutral surface |
+| **Anime** | Soft rounded shapes, sakura accents, and airy typography |
+| **Illustration** | Hand-drawn pencil and crayon edges, paper grain, and a warm earth palette |
+| **Cyber** | Neon cyan and electric purple on deep navy holographic panels, with circuit brackets, grid, and glow |
+| **Neo-Chinese** | Ink-wash texture, xuan paper, calligraphy headings, thin ink rules, and cinnabar seals |
+| **Retro** | 80s terminal look — phosphor green, CRT scanlines, and monospace type |
+| **Memphis** | 80s pop colors, rounded cards, polka dots, dashed rules, and squiggles |
+| **Watercolor** | Layered washes, visible brush strokes, rough handmade paper, and an ochre / ultramarine palette |
+| **Y2K** | Chrome-silver gradients, translucent bubble panels, neon pink and ice blue, holographic sheen |
+| **Gothic** | Deep black-plum surfaces, wine red and gilded gold, rose windows, and pointed arches |
+| **Steampunk** | Copper and brass, riveted metal frames, gears, furnace glow, and steam haze |
+| **Pop** | Comic-book outlines, fluorescent magenta / blue / orange, halftone dots, and speech-bubble titles |
+| **Bauhaus** | Hard geometric shapes, red / yellow / blue primary blocks, asymmetric grid lines, and bold sans headings |
+| **Glitch** | Torn offset bands, RGB ghosting, pixel shatter, scanlines, and neon cyan / pink glow |
+| **Brutalist** | Heavy black-and-white contrast, thick borders, oversized bold type, and hard offset shadows |
+| **Victorian** | Deep wine red and gilded gold, lace frames, pearl studs, ribbons, and script headings |
+| **Acid** | Fluorescent pink, electric blue, acid lime, liquid-metal glass panels, and distorted display type |
+| **Pixel** | 16-bit pixel game look — sharp corners, blocky frames, arcade palette, and pixel icons |
+
 ## Style Settings
 
 If the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin is installed, the theme exposes these options under **Settings → Style Settings → Rainbow**:
 
-- **Dark mode background tone** — Yellow (default), Black, Green, Blue, Purple
-- **Light mode background tone** — Yellow (default), White, Green, Blue, Purple
-- **Content style** — Minimal (default) or Refined
+- **Content style / 内容样式** — Minimal (default) or Refined
+- **Background tone / 背景色调** — Yellow (default), White, Green, Blue, Purple, Pink, Orange, Cyan, Red, Gray; applies to both light and dark mode, while printing always stays white
+- **Theme style / 主题风格** — Classic (default), Anime, Illustration, Cyber, Neo-Chinese, Retro, Memphis, Watercolor, Y2K, Gothic, Steampunk, Pop, Bauhaus, Glitch, Brutalist, Victorian, Acid, Pixel
 
 ## Example Vault
 
