@@ -2186,25 +2186,25 @@ i {
   box-decoration-break: clone;
 }
 
-/* Bold italic (***text***) uses the bold ramp, not the italic one.
-   Reading view nests <em> inside <strong>, so the inner italic would
-   otherwise paint the cyan ramp. Highlight and heading spans are excluded
-   so this background-image never outranks the highlight band or the
-   heading colour (in light mode the extra body.theme-light class made it
-   beat the highlight rule). */
+/* Bold italic (***text***) uses the dedicated bold-italic ramp, not the
+   bold or italic one. Reading view nests <em> inside <strong>, so the inner
+   italic would otherwise paint the cyan ramp. Highlight, heading and comment
+   spans are excluded so this background-image never outranks the highlight
+   band, the heading colour or the comment gradient (in light mode the extra
+   body.theme-light class made it beat the priority rules). */
 .markdown-source-view.mod-cm6
-  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong):not(.cm-math):not(.cm-highlight):not(.cm-highlight *):not(.cm-header):not(.cm-header-1):not(.cm-header-2):not(.cm-header-3):not(.cm-header-4):not(.cm-header-5):not(.cm-header-6),
+  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong):not([class*='cm-formatting']):not(.cm-math):not(.cm-highlight):not(.cm-highlight *):not(.cm-header):not(.cm-header-1):not(.cm-header-2):not(.cm-header-3):not(.cm-header-4):not(.cm-header-5):not(.cm-header-6):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *),
 .markdown-rendered :is(strong, b) :is(em, i),
 .markdown-preview-view :is(strong, b) :is(em, i) {
-  background-image: linear-gradient(62deg, #87c2fd 0%, #dcb9fc 100%) !important;
+  background-image: var(--fmt-bold-italic-grad, linear-gradient(90deg, #c084fc 0%, #f472b6 100%)) !important;
 }
 
 body.theme-light
   .markdown-source-view.mod-cm6
-  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong):not(.cm-math):not(.cm-highlight):not(.cm-highlight *):not(.cm-header):not(.cm-header-1):not(.cm-header-2):not(.cm-header-3):not(.cm-header-4):not(.cm-header-5):not(.cm-header-6),
+  span.cm-em.cm-strong:not(.cm-formatting-em):not(.cm-formatting-strong):not([class*='cm-formatting']):not(.cm-math):not(.cm-highlight):not(.cm-highlight *):not(.cm-header):not(.cm-header-1):not(.cm-header-2):not(.cm-header-3):not(.cm-header-4):not(.cm-header-5):not(.cm-header-6):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *),
 body.theme-light .markdown-rendered :is(strong, b) :is(em, i),
 body.theme-light .markdown-preview-view :is(strong, b) :is(em, i) {
-  background-image: linear-gradient(62deg, #1d4ed8 0%, #6d28d9 100%) !important;
+  background-image: var(--fmt-bold-italic-grad, linear-gradient(90deg, #9333ea 0%, #be185d 100%)) !important;
 }
 
 /* Bold/italic formatting marks use the theme accent colour while the
@@ -12345,12 +12345,12 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   /* Live Preview: combined span (.cm-header-N.cm-strong / .cm-em) */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *) .markdown-source-view.mod-cm6
     :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6)
-    :is(span.cm-strong, span.cm-em):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)),
+    :is(span.cm-strong, span.cm-em):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)):not([class*='cm-formatting']):not(.cm-highlight):not(.cm-highlight *):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *):not(.cm-math):not(.cm-math *),
   /* Live Preview: nested bold/italic inside a heading span */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
     :is(.cm-line.HyperMD-header, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6)
-    :is(span.cm-strong, span.cm-em):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)),
+    :is(span.cm-strong, span.cm-em):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)):not([class*='cm-formatting']):not(.cm-highlight):not(.cm-highlight *):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *):not(.cm-math):not(.cm-math *),
   /* Reading view, embeds and Claudian: bold/italic inside h1-h6 */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
@@ -12368,7 +12368,7 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
 
   /* Live Preview: combined span */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *) .markdown-source-view.mod-cm6
-    span.cm-strikethrough:not(.cm-url):is(
+    span.cm-strikethrough:not(.cm-url):not(.cm-highlight):not(.cm-highlight *):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *):is(
       span.cm-strong,
       span.cm-em,
       .cm-header-1,
@@ -12381,8 +12381,8 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   /* Live Preview: nested heading/bold/italic inside a strikethrough span */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
-    span.cm-strikethrough:not(.cm-url):where(:not(.cm-formatting-strikethrough))
-    :is(span.cm-strong, span.cm-em, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)),
+    span.cm-strikethrough:not(.cm-url):not(.cm-highlight):not(.cm-highlight *):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *):where(:not(.cm-formatting-strikethrough))
+    :is(span.cm-strong, span.cm-em, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)):not(.cm-highlight):not(.cm-highlight *):not(.cm-comment):not(.cm-comment *):not(.cm-strikethrough):not(.cm-strikethrough *):not(.cm-inline-code):not(.cm-inline-code *):not(.cm-link):not(.cm-link *):not(.cm-hmd-internal-link):not(.cm-hmd-internal-link *):not(.math):not(.math *),
   /* Reading view, embeds and Claudian: bold/italic inside del/s */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
@@ -12441,11 +12441,11 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(h1, h2, h3, h4, h5, h6)
-    :is(del, s):not(:has(code, .math, .math-inline, a.internal-link, a.external-link, mark)),
+    :is(del, s):not(mark *):not(:has(code, .math, .math-inline, a.internal-link, a.external-link, mark)),
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(h1, h2, h3, h4, h5, h6)
-    :is(del, s):not(:has(code, .math, .math-inline, a.internal-link, a.external-link, mark))
+    :is(del, s):not(mark *):not(:has(code, .math, .math-inline, a.internal-link, a.external-link, mark))
     :is(strong, b, em, i) {
     color: var(--fmt-strike-ink) !important;
     -webkit-text-fill-color: transparent !important;
