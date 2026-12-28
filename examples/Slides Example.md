@@ -45,11 +45,11 @@ Inline formula: $\nabla \cdot \mathbf{E} = \rho / \varepsilon_0$
 
 ## Table
 
-| Name | Value |
-|---|---:|
-| alpha | 12.5 |
-| beta | 3.14 |
-| gamma | 2.72 |
+| Name  | Value |
+| ----- | ----: |
+| alpha |  12.5 |
+| beta  |  3.14 |
+| gamma |  2.72 |
 
 ---
 

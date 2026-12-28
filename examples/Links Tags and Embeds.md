@@ -86,4 +86,52 @@ Here is a footnote[^ref], and a link to [[Index|Index]].
 - External link: [https://example.com](https://example.com)
 - Heading link: [[Quotes and Callouts#Collapsible Callouts]]
 
+## Other Link Formats
+
+### Same-note and Block Links
+
+- Same-note heading link: [[#Link Display States]]
+- Same-note heading alias: [[#Link Display States|Jump to display states]]
+- Same-note block link: [[#^link-format-block]]
+- Same-note block alias: [[#^link-format-block|Jump to block example]]
+- Cross-note block alias: [[Markdown Basics#^md-basics|Markdown Basics block]]
+- Multi-level heading link: [[Markdown Basics#Heading Levels#Heading 3]]
+
+A paragraph used for the block link example. ^link-format-block
+
+### Markdown-Syntax Internal Links
+
+- Relative-path internal link: [Markdown Basics](Markdown%20Basics.md)
+- Relative path with heading: [Paragraphs and Emphasis](Markdown%20Basics.md#Paragraphs%20and%20Emphasis)
+- Angle-bracket target: [Markdown Basics](<Markdown Basics.md>)
+- Heading anchor link: [Jump to "Link Display States"](#Link%20Display%20States)
+
+### Reference-Style Links
+
+- Full reference-style: [Obsidian website][obsidian]
+- Collapsed reference-style: [obsidian][]
+- Shortcut reference-style: [obsidian]
+- Undefined reference-style: [iwubqjdwq] (no matching definition, shows as unresolved)
+- Undefined full reference-style: [Some text][nonexistent-id]
+
+### Protocols and Autolinks
+
+- Bare HTTPS link: https://example.com
+- Bare email: hello@example.com
+- Mailto link: [Send email](mailto:hello@example.com)
+- Tel link: [Call phone](tel:+8613800000000)
+- Obsidian URI: [Open Index with Obsidian URI](obsidian://open?vault=Test&file=Index)
+- Angle-bracket external link: [Obsidian](<https://obsidian.md>)
+
+### Images and HTML Links
+
+- External image link: [![Example image|621](assets/example-image.svg)](https://obsidian.md)
+- HTML external link: <a href="https://example.com">HTML external link</a>
+- HTML internal link: <a href="Markdown%20Basics.md">HTML internal link</a>
+- HTML mailto link: <a href="mailto:hello@example.com">HTML email link</a>
+
+[obsidian]: https://obsidian.md "Obsidian website"
+
+[Obsidian website][obsidian]
+
 Back to [[Index]].

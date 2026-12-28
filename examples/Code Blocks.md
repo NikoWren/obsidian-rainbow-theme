@@ -582,9 +582,9 @@ const veryLongLine = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
 - Code in a list:
 
-  ```js
-  console.log('inside a list');
-  ```
+```js
+console.log('inside a list');
+```
 
 > Code in a quote:
 >

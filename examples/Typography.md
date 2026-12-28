@@ -30,7 +30,7 @@ This is a regular paragraph. A common case in typography is mixed Chinese and En
 
 The second paragraph is for observing paragraph spacing. Leave one blank line between paragraphs. Line height, space before and after paragraphs, and first-line indentation (not indented in this theme) all show up here.
 
-The third paragraph includes **bold**, *italic*, ***bold italic***, ~~strikethrough~~, ==highlight==, <u>underline</u>, and `inline code`.
+The third paragraph includes **bold**, *italic*, ***bold italic***, ~~strikethrough~~, ==highlight==, and `inline code`.
 
 ## Mixed Chinese and English
 
@@ -63,15 +63,9 @@ This is a fairly long paragraph to check reading width, line height, and wrappin
 
 ## Alignment and Spacing
 
-<div style="text-align:center">This line is centered with HTML.</div>
-
-<div style="text-align:right">This line is right-aligned with HTML.</div>
-
-Left<br>Center<br>Right
-
-<div style="height:24px"></div>
-
-The empty div above creates a bit of extra vertical spacing.
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| Left | Center | Right |
 
 ## Special Characters and Symbols
 
@@ -84,19 +78,18 @@ The empty div above creates a bit of extra vertical spacing.
 
 ## Underline and Strikethrough
 
-- <u>HTML underline</u>
-- <ins>Inserted text</ins>
-- <del>Deleted text</del>
-- <s>Outdated text</s>
+- Underline: `<u>underline</u>` (HTML syntax)
+- Inserted text: `<ins>inserted text</ins>` (HTML syntax)
+- Deleted text: `<del>deleted text</del>` or `<s>outdated text</s>` (HTML syntax)
 - ~~Markdown strikethrough~~
 
 ## Horizontal Rules
 
 ---
 
-***
+---
 
-___
+---
 
 ## Font Weights
 
@@ -104,9 +97,9 @@ ___
 - **Bold**
 - *Italic*
 - ***Bold italic***
-- <strong>HTML strong</strong>
-- <em>HTML em</em>
-- <b>HTML b</b>
-- <i>HTML i</i>
+- **HTML strong** (`<strong>`)
+- *HTML em* (`<em>`)
+- **HTML b** (`<b>`)
+- *HTML i* (`<i>`)
 
 Back to [[Index]].

@@ -2369,9 +2369,9 @@ body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme
    URLs (http/https and mailto) get the rainbow gradient + wave underline,
    anchors/internal links get the gradient + straight underline. The wave is
    painted as a background layer so the metrics match .external-link. */
-.markdown-rendered a:is([href^='http'], [href^='mailto']):not(.external-link),
-.cm-html-embed a:is([href^='http'], [href^='mailto']):not(.external-link),
-.dt-settings-tab-host a:is([href^='http'], [href^='mailto']):not(.external-link) {
+.markdown-rendered a:is([href^='http'], [href^='mailto']):not(.external-link):not(.tag),
+.cm-html-embed a:is([href^='http'], [href^='mailto']):not(.external-link):not(.tag),
+.dt-settings-tab-host a:is([href^='http'], [href^='mailto']):not(.external-link):not(.tag) {
   position: relative;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
@@ -2389,11 +2389,11 @@ body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme
 .markdown-rendered
   a:not([href^='http']):not([href^='mailto']):not([href^='obsidian://']):not(
     .internal-link
-  ):not(.external-link):not(.footnote-link):not(.footnote-backref),
+  ):not(.external-link):not(.footnote-link):not(.footnote-backref):not(.tag),
 .cm-html-embed
   a:not([href^='http']):not([href^='mailto']):not([href^='obsidian://']):not(
     .internal-link
-  ):not(.external-link):not(.footnote-link):not(.footnote-backref) {
+  ):not(.external-link):not(.footnote-link):not(.footnote-backref):not(.tag) {
   position: relative;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
@@ -2424,6 +2424,34 @@ body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme
 .cm-url:not(.cm-link) {
   color: #7aa2f7 !important;
   opacity: 0.4;
+}
+
+/* Source mode: every URL target — the URL of [text](url) with its
+   parentheses, bare URLs / emails and reference-definition URLs — uses the
+   theme accent colour at full strength, matching the link brackets. It also
+   ignores the gradients painted by formats wrapping the link
+   (e.g. ~~[text](url)~~). Autolinks (<https://…>) keep the .cm-link class
+   and are left to the link rules. */
+.markdown-source-view.mod-cm6:not(.is-live-preview)
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
+  span.cm-url:not(.cm-link) {
+  color: var(--text-accent) !important;
+  -webkit-text-fill-color: var(--text-accent) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  opacity: 1 !important;
+  text-decoration-color: var(--text-accent) !important;
+}
+
+/* Source mode: no underline on URL targets — the underline only appears
+   where the link is actually rendered (Live Preview / reading view). A
+   strikethrough wrapping the link (.cm-strikethrough) keeps its line. */
+.markdown-source-view.mod-cm6:not(.is-live-preview)
+  .cm-line:not(.HyperMD-codeblock):not(.HyperMD-frontmatter)
+  span.cm-url:not(.cm-link):not(.cm-strikethrough) {
+  text-decoration-line: none !important;
 }
 
 /* Bare URLs without a protocol (e.g. www.example.com) are parsed as .cm-url
@@ -2638,7 +2666,7 @@ body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme
     .markdown-source-view.mod-cm6
     .cm-line
     span.cm-strikethrough:has(
-      :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-underline):not(.cm-underline *):not(:has(.cm-underline)):not(.is-unresolved):not(:has(.is-unresolved))
+      :is(span.cm-link, span.cm-hmd-internal-link):not(.cm-underline):not(.cm-underline *):not(.is-unresolved)
     ):not(.cm-underline):not(:has(.cm-underline)) {
     text-decoration-line: line-through !important;
     text-decoration-thickness: 1.5px !important;
@@ -3013,7 +3041,7 @@ a.tag {
   white-space: nowrap;
   border-radius: var(--tag-radius, 2em);
   padding: 2px 6px;
-  text-decoration: none;
+  text-decoration: none !important;
   font-style: normal;
   font-size: 0.86rem;
   font-weight: 500;
@@ -4445,6 +4473,34 @@ b kbd {
   box-decoration-break: clone;
 }
 
+/* 阅读模式：斜体里包着自带颜色/底色的格式（删除线、高亮、行内代码、
+   链接）时，内层盒子的右边缘停在内容处，而斜体字形会向右探出约
+   0.2em。外层 <em> 的青色渐变会在这段探出的字形上透出来，看起来
+   像文字最右边没被内层颜色覆盖。把内层元素的右侧绘制盒多延伸
+   0.2em（再用等量负外边距抵消），让内层自己的颜色盖住探出部分，
+   排版宽度保持不变。 */
+.markdown-rendered :is(em, i) > :is(del, s),
+.markdown-preview-view :is(em, i) > :is(del, s),
+.markdown-rendered :is(em, i) > :is(a.internal-link, a.external-link),
+.markdown-preview-view :is(em, i) > :is(a.internal-link, a.external-link) {
+  padding-inline-end: 0.2em;
+  margin-inline-end: -0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.markdown-rendered :is(em, i) > mark,
+.markdown-preview-view :is(em, i) > mark {
+  padding-inline-end: 0.35em;
+  margin-inline-end: -0.2em;
+}
+
+.markdown-rendered :is(em, i) > code,
+.markdown-preview-view :is(em, i) > code {
+  padding-inline-end: calc(5px + 0.2em);
+  margin-inline-end: -0.2em;
+}
+
 /* ============================================================
    Callouts.css
    ============================================================ */
@@ -4552,13 +4608,18 @@ b kbd {
   box-shadow: none;
 }
 
-/* Reading-view callouts must not clip child shadows. Obsidian core sets
-   .callout-content to overflow-x: auto, which also computes overflow-y to
-   auto and cuts the bottom shadow of nested callouts, code blocks and
-   tables into a hard, square-cornered edge. Let both the card and its
-   content render child shadows fully, the same way blockquotes do. */
-body.rb-block-card .markdown-preview-view .callout,
-body.rb-block-card .markdown-preview-view .callout-content {
+/* Callouts must not show a scrollbar or clip child shadows. Obsidian core
+   sets .callout-content to overflow-x: auto, which also computes overflow-y
+   to auto — so even a tiny child-margin overflow turns into a vertical
+   scrollbar on the right of the callout. Let the card and its content grow
+   vertically to fit everything in every block mode, in reading view and
+   Live Preview alike. */
+.markdown-preview-view .callout,
+.markdown-preview-view .callout-content,
+.markdown-source-view.mod-cm6.is-live-preview .callout,
+.markdown-source-view.mod-cm6.is-live-preview .callout-content,
+.claudian-container .claudian-message-content .callout,
+.claudian-container .claudian-message-content .callout-content {
   overflow: visible;
 }
 
@@ -8417,6 +8478,14 @@ body.theme-dark .mermaid svg.pele-journey .pele-cluster > rect {
   border-radius: 0;
   background: var(--text-highlight-bg);
   color: var(--text-normal);
+}
+
+/* 阅读模式会把 %%…%% 注释整段删除。当高亮里只包了注释
+   （==%%注释%%==）时，剩下的 <mark> 变成空元素，仍会画出
+   一条纯色色块；把空高亮直接隐藏，避免出现多余色块。 */
+.markdown-rendered mark:empty,
+.cm-html-embed mark:empty {
+  display: none;
 }
 
 /* Block semantics: details, fieldsets and dialogs are cards like quotes
@@ -12280,7 +12349,7 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
 
   /* Live Preview: combined span */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *) .markdown-source-view.mod-cm6
-    span.cm-strikethrough:is(
+    span.cm-strikethrough:not(.cm-url):is(
       span.cm-strong,
       span.cm-em,
       .cm-header-1,
@@ -12293,7 +12362,7 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   /* Live Preview: nested heading/bold/italic inside a strikethrough span */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
-    span.cm-strikethrough:where(:not(.cm-formatting-strikethrough))
+    span.cm-strikethrough:not(.cm-url):where(:not(.cm-formatting-strikethrough))
     :is(span.cm-strong, span.cm-em, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)),
   /* Reading view, embeds and Claudian: bold/italic inside del/s */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
@@ -12330,7 +12399,7 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
     .cm-line
-    span.cm-strikethrough:is(
+    span.cm-strikethrough:not(.cm-url):is(
       span.cm-strong,
       span.cm-em,
       .cm-header-1,
@@ -12344,11 +12413,11 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     .markdown-source-view.mod-cm6
     .cm-line
     :is(.cm-line.HyperMD-header, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6)
-    span.cm-strikethrough:where(:not(.cm-formatting-strikethrough)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end),
+    span.cm-strikethrough:not(.cm-url):where(:not(.cm-formatting-strikethrough)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end),
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
     .cm-line
-    span.cm-strikethrough:where(:not(.cm-formatting-strikethrough)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end)
+    span.cm-strikethrough:not(.cm-url):where(:not(.cm-formatting-strikethrough)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *):not(.cm-formatting-link):not(.cm-formatting-link-start):not(.cm-formatting-link-end)
     :is(span.cm-strong, span.cm-em, .cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6):where(:not(.cm-formatting-strong)):where(:not(.cm-formatting-em)):not(.cm-highlight):not(.cm-comment):not(.cm-inline-code):not(.cm-link):not(.cm-hmd-internal-link):not(.math):not(.cm-highlight *):not(.cm-comment *):not(.cm-inline-code *):not(.cm-link *):not(.cm-hmd-internal-link *):not(.math *),
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
@@ -12908,33 +12977,37 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(del, s):has(a.internal-link, a.external-link) {
+    /* The link inside paints the rainbow line as its own background layer,
+       so the strike's text-decoration line is dropped entirely. */
+    text-decoration-line: none !important;
     text-decoration-color: transparent !important;
   }
 
   /* Reading view: internal link inside a strike paints the rainbow strike
-     line on top of its own text + straight underline layers. */
+     line on top of its own text gradient. The link's straight underline
+     layer is dropped so link + strike shows a single horizontal line. */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(del, s) a.internal-link {
-    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-grad) !important;
-    background-position: 0 calc(50% - 0.75px), 0 0, 0 calc(100% - 0.125em) !important;
-    background-size: 100% 1.5px, 100% 100%, 100% 1.5px !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 calc(50% - 0.75px), 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
     background-repeat: no-repeat !important;
-    -webkit-background-clip: padding-box, text, padding-box !important;
-    background-clip: padding-box, text, padding-box !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
   }
 
-  /* Reading view: external link inside a strike keeps its wave underline
-     and gains the rainbow strike line on top. */
+  /* Reading view: external link inside a strike keeps the rainbow strike
+     line only; its wave underline layer is dropped (one line in total). */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
     :is(del, s) a.external-link {
-    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-wave) !important;
-    background-position: 0 calc(50% - 3.5px), 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
-    background-size: 100% 1.5px, 100% 100%, 144px 6px !important;
-    background-repeat: no-repeat, no-repeat, repeat-x !important;
-    -webkit-background-clip: padding-box, text, padding-box !important;
-    background-clip: padding-box, text, padding-box !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 calc(50% - 3.5px), 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
   }
 
   /* Reading view: a strike nested inside a link paints the rainbow line
@@ -12951,9 +13024,25 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     background-repeat: no-repeat !important;
     -webkit-background-clip: padding-box, text !important;
     background-clip: padding-box, text !important;
-    text-decoration-line: line-through !important;
-    text-decoration-thickness: 1.5px !important;
+    /* The rainbow line is painted by the background layer above; drop the
+       text-decoration line, otherwise nested formats (strong/em) inside the
+       strike show a second line at the font's strikeout position. */
+    text-decoration-line: none !important;
     text-decoration-color: transparent !important;
+  }
+
+  /* Reading view: a link that wraps a strike paints only the strike line
+     (in link colour). Drop the link's own underline / wave layer, otherwise
+     the text shows two horizontal lines (strike + underline). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    :is(a.internal-link, a.external-link, a[href]):has(:is(del, s)):not(.is-unresolved) {
+    background-image: var(--fmt-link-grad) !important;
+    background-position: 0 0 !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
   }
 
   /* Live Preview: link combined with strike keeps line-through, but the
@@ -12975,7 +13064,8 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   }
 
   /* Live Preview collapsed internal link: rainbow strike line on top of
-     the text gradient and the straight underline layer. */
+     the text gradient; the underline layer is dropped so only the strike
+     line shows. */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
     .cm-line
@@ -12992,16 +13082,17 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     .markdown-source-view.mod-cm6
     .cm-line
     span.cm-hmd-internal-link .cm-underline.cm-strikethrough {
-    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-grad) !important;
-    background-position: 0 calc(50% - 0.75px), 0 0, 0 calc(100% - 0.125em) !important;
-    background-size: 100% 1.5px, 100% 100%, 100% 1.5px !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 calc(50% - 0.75px), 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
     background-repeat: no-repeat !important;
-    -webkit-background-clip: padding-box, text, padding-box !important;
-    background-clip: padding-box, text, padding-box !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
   }
 
   /* Live Preview collapsed external link: rainbow strike line on top of
-     the text gradient and the wave underline layer. */
+     the text gradient; the wave underline layer is dropped so only the
+     strike line shows. */
   body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
     .markdown-source-view.mod-cm6
     .cm-line
@@ -13018,12 +13109,12 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     .markdown-source-view.mod-cm6
     .cm-line
     span.cm-link:not(.cm-formatting-link) .cm-underline.cm-strikethrough {
-    background-image: var(--fmt-link-grad), var(--fmt-link-grad), var(--fmt-link-wave) !important;
-    background-position: 0 calc(50% - 3.5px), 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
-    background-size: 100% 1.5px, 100% 100%, 144px 6px !important;
-    background-repeat: no-repeat, no-repeat, repeat-x !important;
-    -webkit-background-clip: padding-box, text, padding-box !important;
-    background-clip: padding-box, text, padding-box !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 calc(50% - 3.5px), 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
   }
 
   /* Live Preview collapsed link: a strike nested inside .cm-underline
@@ -13132,18 +13223,7 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
   }
 
   /* Live Preview: backtick markers of inline code inside a collapsed
-     wikilink alias (e.g. [[索引|`code`]]) are hidden like a normal link.
-     Expanded links drop .cm-underline, so markers stay visible while editing. */
-  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
-    .markdown-source-view.mod-cm6
-    :is(
-      span.cm-hmd-internal-link:is(.cm-underline, :has(.cm-underline)) span.cm-formatting-code,
-      span.cm-hmd-internal-link.cm-formatting-code:is(.cm-underline, :has(.cm-underline)),
-      span.cm-underline:has(.cm-hmd-internal-link) span.cm-formatting-code,
-      span.cm-underline:has(.cm-hmd-internal-link).cm-formatting-code
-    ) {
-    display: none !important;
-  }
+     wikilink alias stay visible, matching Reading view. */
 
 
   /* Live Preview: an external link keeps its gradient text even when the
@@ -13197,6 +13277,23 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     margin-right: -0.6px;
   }
 
+  /* Without the Wikilink Typer plugin, Obsidian renders a wikilink alias that
+     contains inline code as three `.cm-underline` fragments. The backtick
+     fragments are 14px inline-flex boxes (min-width 0.55rem) that are wider
+     and sit lower than their glyph, so the underline breaks into short dashes
+     at a lower height. Stretch the inner underline across the whole box and
+     lift its line onto the text fragment's line so the alias gets one
+     continuous straight underline. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    span.cm-link-alias.cm-formatting-code
+    > .cm-underline {
+    flex: 1 1 auto !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    background-position: 0 0, 0 calc(100% - 0.125em - 0.14em) !important;
+  }
+
 
   /* Raw HTML in Live Preview lives in .cm-html-embed, whose direct child
      can be <code> itself (so the :not(pre) > code form above would miss
@@ -13238,6 +13335,162 @@ body:not(.rb-block-card) .mermaid svg.pele-pie .pele-slice:nth-of-type(8n) {
     background-image: none !important;
     -webkit-background-clip: border-box !important;
     background-clip: border-box !important;
+  }
+
+  /* ---- Plugin-rendered link labels (Wikilink Typer / Math Typer) ---- */
+  /* Both plugins render collapsed link labels in Live Preview with the same
+     DOM reading view uses. The link is the outermost top-tier format, so it
+     wins over every inner format: bold / italic / strike / highlight / code
+     / math keep the link rainbow gradient text, drop their own colour, band
+     and strike line, and the underline comes from the link wrapper itself
+     (same result as the reading-view link rules above). */
+
+  /* Wikilink Typer alias widget (resolved wikilink): inner formats take the
+     link gradient. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .wl-alias
+    .cm-underline
+    :is(strong, b, em, i, del, s, mark, code, .math, .math-inline, mjx-container) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    text-decoration-line: none !important;
+    text-decoration-color: var(--fmt-link-ink) !important;
+  }
+
+  /* Wikilink Typer alias widget: a strike inside a resolved link paints the
+     rainbow strike line over the gradient text (single line, like reading
+     view). `.wl-alias-content` lifts the specificity above the generic
+     inner-format rule above (`:is(del, s)` only carries element weight). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .wl-alias
+    .cm-underline
+    .wl-alias-content
+    :is(del, s) {
+    background-image: var(--fmt-link-grad), var(--fmt-link-grad) !important;
+    background-position: 0 50%, 0 0 !important;
+    background-size: 100% 1.5px, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: padding-box, text !important;
+    background-clip: padding-box, text !important;
+  }
+
+  /* Wikilink Typer alias widget: when the alias wraps a strike, drop the
+     link's underline layer so link + strike shows one rainbow line. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .wl-alias
+    .cm-underline:has(:is(del, s)) {
+    background-image: var(--fmt-link-grad) !important;
+    background-position: 0 0 !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+  }
+
+  /* Wikilink Typer alias widget (unresolved wikilink): inner formats take
+     the unresolved link's solid accent colour, no band or strike. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .wl-alias
+    .is-unresolved
+    .cm-underline
+    :is(strong, b, em, i, del, s, mark, code, .math, .math-inline, mjx-container) {
+    color: var(--color-accent) !important;
+    -webkit-text-fill-color: var(--color-accent) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    text-decoration-line: none !important;
+  }
+
+  /* Math Typer link widget: `$...$` inside a collapsed Markdown link label
+     belongs to an external link, so it takes the external-link style
+     (rainbow gradient text + wave underline). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .mt-link-math {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad), var(--fmt-link-wave) !important;
+    background-position: 0 0, 0 calc(100% - 0.125em - 1.25px) !important;
+    background-size: 100% 100%, 144px 6px !important;
+    background-repeat: no-repeat, repeat-x !important;
+    -webkit-background-clip: text, padding-box !important;
+    background-clip: text, padding-box !important;
+    padding-bottom: 7px;
+    text-decoration: none !important;
+    text-decoration-color: var(--fmt-link-ink) !important;
+  }
+
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .mt-link-math
+    :is(mjx-container, mjx-c) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-color: transparent !important;
+    background-image: var(--fmt-link-grad) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+  }
+
+  /* The math widget inside a link label opens the link on click, so it gets
+     the same pointer cursor as the rest of the link. */
+  .markdown-source-view.mod-cm6 .mt-link-math,
+  .markdown-source-view.mod-cm6 .mt-link-math * {
+    cursor: pointer;
+  }
+
+  /* Reading view: lower formats inside an unresolved internal link (the
+     Wikilink Typer reading-view renderer) keep the unresolved link's solid
+     accent colour instead of the rainbow link gradient. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    :is(.markdown-rendered, .markdown-preview-view, .claudian-message-content, .cm-html-embed)
+    a.internal-link.is-unresolved
+    :is(code, strong, b, em, i, del, s, mark, .math, .math-inline, mjx-container) {
+    color: var(--color-accent) !important;
+    -webkit-text-fill-color: var(--color-accent) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    text-decoration-line: none !important;
+  }
+
+  /* Wikilink Typer splits the formatting markers of an expanded / Source-mode
+     alias (`**`, `~~`, `==`, ...) into their own spans, but Obsidian leaves
+     them nested inside the alias text span. Hovering a marker therefore also
+     matches `:hover` on the text span, which would whiten the whole alias.
+     Keep the text span in the normal link colour when only its nested marker
+     is hovered; the hovered marker itself still turns white through the
+     expanded-link hover rule above (same as external link labels). */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-hmd-internal-link.cm-link-alias:not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.cm-underline):not(.cm-underline *):not(.is-unresolved):not(:has(.is-unresolved)):has(.wl-marker:hover) {
+    color: var(--link-color) !important;
+    -webkit-text-fill-color: var(--link-color) !important;
+  }
+
+  /* Wikilink Typer marks every marker of one side with a shared `wl-g-*`
+     group class and toggles `wl-marker-hover` on the whole group on mouse
+     over, so `~~` / `***` on one side turn white together like the single
+     marker span of an external link label. */
+  body:is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *):is(.theme-light, .theme-dark, *)
+    .markdown-source-view.mod-cm6
+    .cm-line
+    span.cm-hmd-internal-link.wl-marker.wl-marker:not(.cm-formatting-link):not(.cm-formatting-link-string):not(.cm-formatting-link-start):not(.cm-formatting-link-end):not(.cm-hmd-footnote):not(.cm-hmd-barelink):not(.is-unresolved):not(:has(.is-unresolved)).wl-marker-hover {
+    color: var(--text-normal) !important;
+    -webkit-text-fill-color: var(--text-normal) !important;
   }
 
 }

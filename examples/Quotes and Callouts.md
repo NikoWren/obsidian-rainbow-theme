@@ -56,7 +56,7 @@
 > Info callout.
 
 > [!todo] Todo
-> - [x] Todo one
+> - [ ] Todo one
 > - [x] Todo two
 > - [x] Todo three
 > - [x] Todo four
@@ -155,6 +155,8 @@
 > def hello(name: str) -> str:
 >     return f"Hello, {name}"
 > ```
+> 
+>  > [!tip] Inner
 >
 > | Name | Value |
 > |---:|---:|

@@ -7,6 +7,10 @@
 - Third item with a slightly longer sentence to check indentation and second-line alignment after wrapping.
 - Fourth item with **bold**, *italic*, `inline code`, and a [[Index|link]].
 
+- First item
+- Second item
+- Third item with a slightly longer sentence to check indentation and second-line alignment after wrapping.
+- Fourth item with **bold**, *italic*, `inline code`, and a [[Index|link]].
 ## Ordered Lists
 
 1. First step
@@ -54,34 +58,34 @@ Starting from another number:
 - [x] Long task: this is a fairly long task description to check checkbox/text alignment and whether wrapped lines stay under the text rather than under the checkbox.
   - [ ] Sub-task A
   - [x] Sub-task B
-    - [ ] Grandchild task
-- [ ] Task with a formula: $E = mc^2$
+    - [x] Grandchild task
+- [x] Task with a formula: $E = mc^2$
 - [x] Task with a tag #example
 
 ## Other Blocks in Lists
 
 - A quote inside a list item:
 
-  > This is a blockquote inside a list.
-  > Second line.
+> This is a blockquote inside a list.
+> Second line.
 
 - Code inside a list item:
 
-  ```js
-  const list = ['a', 'b', 'c'];
-  console.log(list.join(' → '));
-  ```
+```js
+const list = ['a', 'b', 'c'];
+console.log(list.join(' → '));
+```
 
 - A formula inside a list item:
 
-  $$
-  \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
-  $$
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
 
 - A callout inside a list item:
 
-  > [!tip] Callout in a list
-  > Checks the left margin and corner radius of a callout in an indented list.
+> [!tip] Callout in a list  
+> Checks the left margin and corner radius of a callout in an indented list.
 
 ## Definition-Style Layout (Simulated with Bold)
 
@@ -105,3 +109,4 @@ Starting from another number:
 12. Item 12
 
 Back to [[Index]].
+

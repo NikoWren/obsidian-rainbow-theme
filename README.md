@@ -10,9 +10,21 @@ A colorful, high-contrast Obsidian theme built around a consistent 8-color rainb
 
 ## Screenshots
 
-![Rainbow — dark mode](screenshot.png)
+![Rainbow — quotes and callouts](screenshot.png)
 
-![Rainbow — light mode](screenshot-light.png)
+![Rainbow — footnotes](screenshots/footnotes.png)
+
+![Rainbow — markdown basics](screenshots/markdown-basics.png)
+
+![Rainbow — lists and tasks](screenshots/lists-and-tasks.png)
+
+![Rainbow — tables](screenshots/tables.png)
+
+![Rainbow — properties and metadata](screenshots/properties-and-metadata.png)
+
+![Rainbow — mermaid diagrams](screenshots/mermaid.png)
+
+![Rainbow — math formulas](screenshots/math-formulas.png)
 
 ## Highlights
 

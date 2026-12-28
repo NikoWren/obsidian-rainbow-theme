@@ -9,7 +9,7 @@ A typical work note may contain explanatory text, tasks, tables, formulas, code,
 > [!info] Today's Goals
 > - [x] Review theme styles
 > - [ ] Check dark mode
-> - [ ] Check light mode
+> - [x] Check light mode
 > - [ ] Check again with wallpaper mode
 
 ## Data
