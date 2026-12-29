@@ -6,39 +6,46 @@
 
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
 
-Version **2.0.0** adds 18 selectable theme styles, 10 shared background tones for light and dark mode, and bilingual Style Settings labels.
+Version **2.1.0** brings the theme to **30 selectable styles** — adding Academic, Neumorphic, Collage, Bohemian, Op Art, Atompunk, Clay, Sketch, Focus, Paper, Zen, and Dim — alongside four content styles, 10 shared background tones, and bilingual Style Settings labels.
 
 > If Rainbow makes your notes a little nicer, consider giving it a ⭐ Star — it helps support future updates.
 
 ## Screenshots
 
-### Cover — Cyber · Dark · Blue
+### Cover — Pop (Light) × Acid (Dark)
 
-![Rainbow — Cyber theme cover](screenshot.png)
+![Rainbow theme cover — Pop light and Acid dark diagonal split](screenshot.png)
+
+The cover pairs the Pop light screenshot with the Acid dark screenshot in a diagonal split.
 
 ### Theme gallery
 
-All screenshots were captured in Obsidian 1.16.2 with the demo vault, using a different note for each image to show how the styles handle different Markdown formats.
+All screenshots were captured in Obsidian 1.16.2 from the English demo notes in the Test vault, using the **Standard** content style. Each of the 30 styles appears once — 15 light and 15 dark — with a background tone chosen to suit the style.
 
-| | |
+| Light mode | Dark mode |
 | --- | --- |
-| [![Classic — Dark — Yellow — Markdown Basics](screenshots/02-classic-markdown-basics.png)](screenshots/02-classic-markdown-basics.png)<br>**Classic** · Dark · Yellow · Markdown Basics | [![Anime — Light — Pink — Quotes and Callouts](screenshots/03-anime-quotes-callouts.png)](screenshots/03-anime-quotes-callouts.png)<br>**Anime** · Light · Pink · Quotes and Callouts |
-| [![Illustration — Light — Orange — Typography](screenshots/04-illustration-typography.png)](screenshots/04-illustration-typography.png)<br>**Illustration** · Light · Orange · Typography | [![Neo-Chinese — Light — White — 引用与提示框](screenshots/05-neochinese-quotes-callouts.png)](screenshots/05-neochinese-quotes-callouts.png)<br>**Neo-Chinese** · Light · White · 引用与提示框 (Quotes and Callouts) |
-| [![Retro — Dark — Green — Code Blocks](screenshots/06-retro-code-blocks.png)](screenshots/06-retro-code-blocks.png)<br>**Retro** · Dark · Green · Code Blocks | [![Memphis — Light — Yellow — Lists and Tasks](screenshots/07-memphis-lists-tasks.png)](screenshots/07-memphis-lists-tasks.png)<br>**Memphis** · Light · Yellow · Lists and Tasks |
-| [![Watercolor — Light — Cyan — Tables](screenshots/08-watercolor-tables.png)](screenshots/08-watercolor-tables.png)<br>**Watercolor** · Light · Cyan · Tables | [![Y2K — Dark — Purple — Links, Tags and Embeds](screenshots/09-y2k-links-tags-embeds.png)](screenshots/09-y2k-links-tags-embeds.png)<br>**Y2K** · Dark · Purple · Links, Tags and Embeds |
-| [![Gothic — Dark — Red — Footnotes](screenshots/10-gothic-footnotes.png)](screenshots/10-gothic-footnotes.png)<br>**Gothic** · Dark · Red · Footnotes | [![Steampunk — Dark — Orange — Math Formulas](screenshots/11-steampunk-math-formulas.png)](screenshots/11-steampunk-math-formulas.png)<br>**Steampunk** · Dark · Orange · Math Formulas |
-| [![Pop — Light — Pink — Formatting Color Precedence](screenshots/12-pop-formatting-precedence.png)](screenshots/12-pop-formatting-precedence.png)<br>**Pop** · Light · Pink · Formatting Color Precedence | [![Bauhaus — Light — White — HTML Elements](screenshots/13-bauhaus-html-elements.png)](screenshots/13-bauhaus-html-elements.png)<br>**Bauhaus** · Light · White · HTML Elements |
-| [![Glitch — Dark — Cyan — Mermaid](screenshots/14-glitch-mermaid.png)](screenshots/14-glitch-mermaid.png)<br>**Glitch** · Dark · Cyan · Mermaid | [![Brutalist — Light — Gray — Index](screenshots/15-brutalist-index.png)](screenshots/15-brutalist-index.png)<br>**Brutalist** · Light · Gray · Index |
-| [![Victorian — Dark — Purple — Properties and Metadata](screenshots/16-victorian-properties.png)](screenshots/16-victorian-properties.png)<br>**Victorian** · Dark · Purple · Properties and Metadata | [![Acid — Dark — Pink — 列表与任务](screenshots/17-acid-lists-tasks.png)](screenshots/17-acid-lists-tasks.png)<br>**Acid** · Dark · Pink · 列表与任务 (Lists and Tasks) |
-| [![Pixel — Dark — Green — LaTeX Source](screenshots/18-pixel-latex-source.png)](screenshots/18-pixel-latex-source.png)<br>**Pixel** · Dark · Green · LaTeX Source | [![Cyber — Light — Cyan — 数学公式](screenshots/19-cyber-light-math.png)](screenshots/19-cyber-light-math.png)<br>**Cyber** · Light · Cyan · 数学公式 (Math Formulas) |
-| [![Cyber — Dark — Purple — Graph View Guide](screenshots/20-cyber-purple-graph-guide.png)](screenshots/20-cyber-purple-graph-guide.png)<br>**Cyber** · Dark · Purple · Graph View Guide | |
+| [![Anime — Light — Pink — Lists and Tasks](screenshots/01-anime-light-pink.png)](screenshots/01-anime-light-pink.png)<br>**Anime** · Light · Pink · Lists and Tasks | [![Classic — Dark — Gray — Graph View Guide](screenshots/16-classic-dark-gray.png)](screenshots/16-classic-dark-gray.png)<br>**Classic** · Dark · Gray · Graph View Guide |
+| [![Illustration — Light — Green — Links, Tags and Embeds](screenshots/02-illustration-light-green.png)](screenshots/02-illustration-light-green.png)<br>**Illustration** · Light · Green · Links, Tags and Embeds | [![Cyber — Dark — Blue — Comprehensive Example](screenshots/17-cyber-dark-blue.png)](screenshots/17-cyber-dark-blue.png)<br>**Cyber** · Dark · Blue · Comprehensive Example |
+| [![Neo-Chinese — Light — Yellow — Quotes and Callouts](screenshots/03-neochinese-light-yellow.png)](screenshots/03-neochinese-light-yellow.png)<br>**Neo-Chinese** · Light · Yellow · Quotes and Callouts | [![Y2K — Dark — Purple — Slides Example](screenshots/18-y2k-dark-purple.png)](screenshots/18-y2k-dark-purple.png)<br>**Y2K** · Dark · Purple · Slides Example |
+| [![Retro — Light — Orange — Tables](screenshots/04-retro-light-orange.png)](screenshots/04-retro-light-orange.png)<br>**Retro** · Light · Orange · Tables | [![Gothic — Dark — Red — Quotes and Callouts](screenshots/19-gothic-dark-red.png)](screenshots/19-gothic-dark-red.png)<br>**Gothic** · Dark · Red · Quotes and Callouts |
+| [![Memphis — Light — Cyan — Index](screenshots/05-memphis-light-cyan.png)](screenshots/05-memphis-light-cyan.png)<br>**Memphis** · Light · Cyan · Index | [![Steampunk — Dark — Yellow — HTML Elements](screenshots/20-steampunk-dark-yellow.png)](screenshots/20-steampunk-dark-yellow.png)<br>**Steampunk** · Dark · Yellow · HTML Elements |
+| [![Watercolor — Light — Blue — Markdown Basics](screenshots/06-watercolor-light-blue.png)](screenshots/06-watercolor-light-blue.png)<br>**Watercolor** · Light · Blue · Markdown Basics | [![Bauhaus — Dark — White — Tables](screenshots/21-bauhaus-dark-white.png)](screenshots/21-bauhaus-dark-white.png)<br>**Bauhaus** · Dark · White · Tables |
+| [![Pop — Light — Yellow — HTML Elements](screenshots/07-pop-light-yellow.png)](screenshots/07-pop-light-yellow.png)<br>**Pop** · Light · Yellow · HTML Elements | [![Glitch — Dark — Cyan — Code Blocks](screenshots/22-glitch-dark-cyan.png)](screenshots/22-glitch-dark-cyan.png)<br>**Glitch** · Dark · Cyan · Code Blocks |
+| [![Victorian — Light — Purple — Footnotes](screenshots/08-victorian-light-purple.png)](screenshots/08-victorian-light-purple.png)<br>**Victorian** · Light · Purple · Footnotes | [![Brutalist — Dark — Gray — HTML Elements](screenshots/23-brutalist-dark-gray.png)](screenshots/23-brutalist-dark-gray.png)<br>**Brutalist** · Dark · Gray · HTML Elements |
+| [![Pixel — Light — Blue — Code Blocks](screenshots/09-pixel-light-blue.png)](screenshots/09-pixel-light-blue.png)<br>**Pixel** · Light · Blue · Code Blocks | [![Acid — Dark — Green — Formatting Color Precedence](screenshots/24-acid-dark-green.png)](screenshots/24-acid-dark-green.png)<br>**Acid** · Dark · Green · Formatting Color Precedence |
+| [![Academic — Light — Gray — Math Formulas](screenshots/10-academic-light-gray.png)](screenshots/10-academic-light-gray.png)<br>**Academic** · Light · Gray · Math Formulas | [![Op Art — Dark — White — Typography](screenshots/25-opart-dark-white.png)](screenshots/25-opart-dark-white.png)<br>**Op Art** · Dark · White · Typography |
+| [![Neumorphic — Light — Gray — Quotes and Callouts](screenshots/11-neumorphic-light-gray.png)](screenshots/11-neumorphic-light-gray.png)<br>**Neumorphic** · Light · Gray · Quotes and Callouts | [![Atompunk — Dark — Orange — Mermaid](screenshots/26-atompunk-dark-orange.png)](screenshots/26-atompunk-dark-orange.png)<br>**Atompunk** · Dark · Orange · Mermaid |
+| [![Collage — Light — White — Formatting Color Precedence](screenshots/12-collage-light-white.png)](screenshots/12-collage-light-white.png)<br>**Collage** · Light · White · Formatting Color Precedence | [![Sketch — Dark — Blue — Comprehensive Example](screenshots/27-sketch-dark-blue.png)](screenshots/27-sketch-dark-blue.png)<br>**Sketch** · Dark · Blue · Comprehensive Example |
+| [![Bohemian — Light — Orange — Lists and Tasks](screenshots/13-bohemian-light-orange.png)](screenshots/13-bohemian-light-orange.png)<br>**Bohemian** · Light · Orange · Lists and Tasks | [![Focus — Dark — Gray — Formatting Color Precedence](screenshots/28-focus-dark-gray.png)](screenshots/28-focus-dark-gray.png)<br>**Focus** · Dark · Gray · Formatting Color Precedence |
+| [![Clay — Light — Pink — Tables](screenshots/14-clay-light-pink.png)](screenshots/14-clay-light-pink.png)<br>**Clay** · Light · Pink · Tables | [![Zen — Dark — Green — Graph View Guide](screenshots/29-zen-dark-green.png)](screenshots/29-zen-dark-green.png)<br>**Zen** · Dark · Green · Graph View Guide |
+| [![Paper — Light — Yellow — LaTeX Source](screenshots/15-paper-light-yellow.png)](screenshots/15-paper-light-yellow.png)<br>**Paper** · Light · Yellow · LaTeX Source | [![Dim — Dark — Purple — Links, Tags and Embeds](screenshots/30-dim-dark-purple.png)](screenshots/30-dim-dark-purple.png)<br>**Dim** · Dark · Purple · Links, Tags and Embeds |
 
 ## Highlights
 
 - **Consistent 8-color rainbow cycle** across list bullets, ordered numbers, task checkboxes, headings, links, tags, footnote references, code line numbers, and UI accents
-- **18 theme styles** — from clean Classic to Cyber, Neo-Chinese, Gothic, Pixel, and more
+- **30 theme styles** — from clean Classic to Cyber, Neo-Chinese, Gothic, Pixel, Academic, Op Art, Clay, and beyond
 - **10 background tones** — shared between light and dark mode, from Yellow and White to Cyan, Purple, Red, and Gray
-- **Two content styles** — Minimal (default) for a clean, airy outline look, and Refined for card-like surfaces with layered depth
+- **Four content styles** — Plain strips block decoration, Minimal keeps crisp colored outlines, Standard adds card surfaces (used in all screenshots), and Refined adds hover motion
 - **Carefully tuned callouts** — per-type accent gradients, nested callouts, collapsible callouts, and shadows that stay clean at rounded edges
 - **Finished task styling** — rounded checkboxes cycle through the rainbow palette, and completed items keep readable body text with a strike-through that matches the checkbox and stays continuous through bold, italic, inline code, links, tags, and inline math
 - **Rich Markdown support** — code blocks, inline code, tables, quotes, highlights, comments, footnotes, HTML embeds, and custom colored highlights
@@ -47,14 +54,16 @@ All screenshots were captured in Obsidian 1.16.2 with the demo vault, using a di
 
 ## Content Styles
 
-Rainbow ships with two block treatments, switchable in Style Settings:
+Rainbow ships with four block treatments, switchable in Style Settings:
 
 | Style | Look |
 | --- | --- |
+| **Plain** | Strips block colours, borders, frames, and shadows for a bare text-first layout |
 | **Minimal** (default) | Transparent surfaces, crisp accent outlines, no shadows — light and unobtrusive |
-| **Refined** | Soft card surfaces with layered shadows for callouts, quotes, code blocks, tables, and embeds |
+| **Standard** | Soft card surfaces with accent outlines and layered depth for callouts, quotes, code blocks, tables, and embeds — the look used in every screenshot here |
+| **Refined** | Standard cards plus subtle hover motion and depth changes for callouts, quotes, code blocks, tables, and embeds |
 
-Both styles share the same rainbow palette, typography, and accent rules, so switching between them keeps your notes consistent.
+All four styles share the same rainbow palette, typography, and accent rules, so switching between them keeps your notes consistent.
 
 ## Theme Styles
 
@@ -80,14 +89,26 @@ Choose a style in **Settings → Style Settings → Rainbow → Theme style**:
 | **Victorian** | Deep wine red and gilded gold, lace frames, pearl studs, ribbons, and script headings |
 | **Acid** | Fluorescent pink, electric blue, acid lime, liquid-metal glass panels, and distorted display type |
 | **Pixel** | 16-bit pixel game look — sharp corners, blocky frames, arcade palette, and pixel icons |
+| **Academic** | Formal journal and conference-paper typography — serif body and headings, navy ink, hairline rules, three-line tables, and restrained formal controls |
+| **Neumorphic** | Low-contrast cool-gray surfaces, pale blue accents, paired light and dark soft shadows, generous radii, and no hard borders |
+| **Collage** | Aged cream paper, torn paper cards, masking-tape accents, hard offset shadows, mixed editorial fonts, and a mottled old-paper ground |
+| **Bohemian** | Warm earth palette, woven textile ground, dreamcatcher and mandala ornaments, tassel trim, hand-drawn display headings, and soft rounded cards |
+| **Op Art** | High-impact optical geometry — black-and-white wave patterns, radial bursts, checker dither, razor corners, and fluorescent pink, cyan, and lime highlights |
+| **Atompunk** | Retro-futurist space cockpit — streamlined chrome panels, rocket and atom motifs, analogue dials, warm orange against deep teal, starfield ground, and subtle scanlines |
+| **Clay** | Squishy claymorphism — pillowy rounded panels, soft diffuse shadows, macaron colours, playful clay ornaments, and pressed clay buttons |
+| **Sketch** | Hand-drawn sketchbook look — variable-weight pencil strokes, paper grain, washed watercolour blotches, asymmetric hand-set cards, and wavy rules |
+| **Focus** | Strictly achromatic grayscale — white or light-grey grounds, dark grey body copy, pure black H1, hairline dividers, and generous whitespace |
+| **Paper** | Off-white kraft-paper ground with fine fibre grain, dark brown-grey ink, muted ochre accents, soft thin rules, and generous margins |
+| **Zen** | Low-saturation earth palette with a barely-there natural grain, deep ink text, hairline ink dividers, asymmetric open whitespace, and no ornamental extras |
+| **Dim** | Dark-anchored low-key look with charcoal surfaces, soft white-grey heading hierarchy, very low-saturation cool grey-blue accents, no neon glow, and wide line spacing |
 
 ## Style Settings
 
 If the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin is installed, the theme exposes these options under **Settings → Style Settings → Rainbow**:
 
-- **Content style / 内容样式** — Minimal (default) or Refined
-- **Background tone / 背景色调** — Yellow (default), White, Green, Blue, Purple, Pink, Orange, Cyan, Red, Gray; applies to both light and dark mode, while printing always stays white
-- **Theme style / 主题风格** — Classic (default), Anime, Illustration, Cyber, Neo-Chinese, Retro, Memphis, Watercolor, Y2K, Gothic, Steampunk, Pop, Bauhaus, Glitch, Brutalist, Victorian, Acid, Pixel
+- **Content style / 内容样式** — Plain, Minimal (default), Standard, Refined
+- **Background tone / 背景色调** — Yellow (default), White (renders as a neutral black surface in dark mode), Green, Blue, Purple, Pink, Orange, Cyan, Red, Gray; applies to both light and dark mode, while printing always stays white
+- **Theme style / 主题风格** — Classic (default), Anime, Illustration, Cyber, Neo-Chinese, Retro, Memphis, Watercolor, Y2K, Gothic, Steampunk, Pop, Bauhaus, Glitch, Brutalist, Victorian, Acid, Pixel, Academic, Neumorphic, Collage, Bohemian, Op Art, Atompunk, Clay, Sketch, Focus, Paper, Zen, Dim
 
 ## Example Vault
 
