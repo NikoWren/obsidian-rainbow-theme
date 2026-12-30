@@ -6,7 +6,7 @@
 
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
 
-Version **2.1.0** brings the theme to **30 selectable styles** — adding Academic, Neumorphic, Collage, Bohemian, Op Art, Atompunk, Clay, Sketch, Focus, Paper, Zen, and Dim — alongside four content styles, 10 shared background tones, and bilingual Style Settings labels.
+Version **2.1.1** is a polish release for the 30-style theme — adding style-specific heading motion, refined selection states across styles, and per-style level-6 headings, plus fixes for Acid/Pixel heading shadows, Atompunk titlebar hover contrast, dark-mode background tone labels, and selector syntax cleanup.
 
 > If Rainbow makes your notes a little nicer, consider giving it a ⭐ Star — it helps support future updates.
 

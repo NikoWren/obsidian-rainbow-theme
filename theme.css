@@ -2528,7 +2528,7 @@ body.rb-style-acid .inline-title {
   box-shadow: 5px 5px 0 var(--ac-border),
     0 0 20px rgba(var(--ac-pink-rgb), 0.35);
   transform: skewX(-5deg) rotate(-1deg);
-  text-shadow: var(--ac-text-glow);
+  text-shadow: none;
 }
 
 body.rb-style-acid .inline-title::before {
@@ -2553,7 +2553,7 @@ body.rb-style-pixel .inline-title {
   background-color: #101020;
   border: 4px solid var(--px-yellow);
   box-shadow: 0 0 0 2px #101020, 6px 6px 0 var(--px-shadow);
-  text-shadow: 3px 3px 0 var(--px-shadow);
+  text-shadow: none;
 }
 
 body.rb-style-pixel .inline-title::before {
@@ -5874,7 +5874,7 @@ body.rb-style-acid .titlebar {
   --titlebar-font: var(--ac-display-font);
   --titlebar-weight: 900;
   --titlebar-tracking: 0.04em;
-  --titlebar-text-shadow: var(--ac-text-glow);
+  --titlebar-text-shadow: none;
 }
 
 body.rb-style-acid .titlebar-text::before {
@@ -5904,7 +5904,7 @@ body.rb-style-pixel .titlebar {
   --titlebar-weight: 900;
   --titlebar-tracking: 0.08em;
   --titlebar-transform: uppercase;
-  --titlebar-text-shadow: 3px 3px 0 var(--px-shadow);
+  --titlebar-text-shadow: none;
   --sel-ribbon-fg: var(--px-yellow);
   --sel-ribbon-hover-bg: var(--px-yellow);
   --sel-ribbon-hover-fg: #101020;
@@ -11777,27 +11777,27 @@ body.theme-light :is(a:hover, .internal-link:hover) {
    --------------------------------------------------------------- */
 
 body.theme-dark:is(.dark-ink-black, .bg-tone-white) {
-  --ink: #000000;
+  --ink: #0d1117;
   --ink-card: #000000;
   --ink-panel: #000000;
-  --ink-control: #1c1c1c;
-  --ink-control-hover: #272727;
-  --ink-field: #0a0a0a;
-  --ink-field-hover: #141414;
-  --ink-dropdown: #0d0d0d;
-  --ink-dropdown-hover: #1a1a1a;
-  --ink-chip: #141414;
-  --ink-input: #0a0a0a;
-  --ink-dialog: #0a0a0a;
+  --ink-control: #21262d;
+  --ink-control-hover: #2b3139;
+  --ink-field: #161b22;
+  --ink-field-hover: #1c2128;
+  --ink-dropdown: #161b22;
+  --ink-dropdown-hover: #1f2630;
+  --ink-chip: #191621;
+  --ink-input: #14161c;
+  --ink-dialog: #14161c;
   --ink-code: #000000;
-  --ink-surface: #1a1a1a;
+  --ink-surface: #232d3b;
   --ink-table: #000000;
-  --ink-border: #2e2e2e;
-  --ink-track: #1a1a1a;
-  --ink-user: #050505;
-  --ink-mermaid: #000000;
-  --ink-mermaid-surface: #0a0a0a;
-  --ink-mermaid-surface-alt: #141414;
+  --ink-border: #343443;
+  --ink-track: #21262d;
+  --ink-user: #0f1218;
+  --ink-mermaid: #0d1117;
+  --ink-mermaid-surface: #161b22;
+  --ink-mermaid-surface-alt: #1c232d;
 }
 
 /* 黄色 */
@@ -30210,18 +30210,6 @@ body.rb-style-pop .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
   box-shadow: var(--pop-shadow);
 }
 
-body.rb-style-pop .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
-  content: '';
-  position: absolute;
-  left: 1.6em;
-  bottom: -11px;
-  width: 0;
-  height: 0;
-  border-top: 14px solid var(--pop-ink);
-  border-right: 14px solid transparent;
-  pointer-events: none;
-}
-
 /* Controls: comic pill buttons, halftone tags and hard shadows. */
 body.rb-style-pop button:not(.clickable-icon),
 body.rb-style-pop .mod-cta {
@@ -37922,7 +37910,7 @@ body.rb-style-acid .cm-html-embed figcaption {
   font-weight: 900;
   letter-spacing: 0.02em;
   color: var(--ac-pink);
-  text-shadow: var(--ac-text-glow);
+  text-shadow: none;
 }
 
 body.rb-style-acid.rb-style-acid
@@ -39231,7 +39219,7 @@ body.rb-style-pixel .cm-html-embed figcaption {
   font-weight: 900;
   letter-spacing: 0.03em;
   color: var(--px-yellow);
-  text-shadow: 2px 2px 0 var(--px-ink);
+  text-shadow: none;
 }
 
 body.rb-style-pixel.rb-style-pixel
@@ -43652,7 +43640,7 @@ body.rb-style-acid {
   --sel-hdr-font: var(--ac-display-font);
   --sel-hdr-weight: 900;
   --sel-hdr-tracking: 0.04em;
-  --sel-hdr-text-shadow: var(--ac-text-glow);
+  --sel-hdr-text-shadow: none;
 }
 
 body.rb-style-pixel {
@@ -43672,7 +43660,7 @@ body.rb-style-pixel {
   --sel-hdr-weight: 900;
   --sel-hdr-tracking: 0.08em;
   --sel-hdr-transform: uppercase;
-  --sel-hdr-text-shadow: 2px 2px 0 var(--px-shadow);
+  --sel-hdr-text-shadow: none;
 }
 
 /* The breadcrumb bar is transparent over the workspace surface, so the
@@ -44113,10 +44101,10 @@ body.rb-style-academic {
   --acad-code-bg: var(--ink-code);
   --acad-shadow: 0 1px 2px rgba(0, 0, 0, 0.4),
     0 10px 24px -16px rgba(0, 0, 0, 0.6);
-  --acad-display-font: "Times New Roman", "SimSun", "STSong",
-    "Songti SC", serif;
-  --acad-body-font: "Times New Roman", "SimSun", "STSong", "Songti SC",
-    serif;
+  --acad-display-font: "Cambria", "Latin Modern Roman", "CMU Serif",
+    "Times New Roman", "SimSun", "STSong", "Songti SC", serif;
+  --acad-body-font: "Cambria", "Latin Modern Roman", "CMU Serif",
+    "Times New Roman", "SimSun", "STSong", "Songti SC", serif;
   --acad-ui-font: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
     "Segoe UI", sans-serif;
 
@@ -44152,21 +44140,22 @@ body.rb-style-academic {
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28),
     0 8px 22px -16px rgba(0, 0, 0, 0.5);
 
-  --sel-tab-bgc: transparent;
-  --sel-tab-bg: none;
-  --sel-tab-fg: var(--acad-muted);
-  --sel-tab-border: none;
+  --sel-tab-bgc: var(--acad-panel);
+  --sel-tab-bg: linear-gradient(180deg, rgba(var(--acad-navy-rgb), 0.14), transparent 78%);
+  --sel-tab-fg: var(--acad-navy);
+  --sel-tab-border: 1px solid rgba(var(--acad-navy-rgb), 0.42);
   --sel-tab-radius: 2px;
-  --sel-tab-shadow: none;
-  --sel-file-bgc: rgba(var(--acad-navy-rgb), 0.1);
+  --sel-tab-shadow: inset 0 -2px 0 var(--acad-navy);
+  --sel-file-bgc: rgba(var(--acad-navy-rgb), 0.18);
   --sel-file-fg: var(--acad-navy);
-  --sel-file-border: 1px solid rgba(var(--acad-navy-rgb), 0.32);
+  --sel-file-border: 1px solid rgba(var(--acad-navy-rgb), 0.5);
   --sel-file-radius: 2px;
-  --sel-pill-bgc: rgba(var(--acad-navy-rgb), 0.08);
+  --sel-file-shadow: inset 3px 0 0 var(--acad-navy);
+  --sel-pill-bgc: rgba(var(--acad-navy-rgb), 0.16);
   --sel-pill-fg: var(--acad-navy);
-  --sel-pill-border: 1px solid rgba(var(--acad-navy-rgb), 0.35);
+  --sel-pill-border: 1px solid rgba(var(--acad-navy-rgb), 0.5);
   --sel-pill-radius: 999px;
-  --sel-pill-shadow: none;
+  --sel-pill-shadow: inset 0 -2px 0 rgba(var(--acad-navy-rgb), 0.55);
   --sel-drop-bgc: var(--acad-panel-strong);
   --sel-drop-fg: var(--acad-ink);
   --sel-drop-border: 1px solid var(--acad-rule);
@@ -44243,10 +44232,10 @@ body.rb-style-academic {
   --sel-ribbon-hover-border: 1px solid rgba(var(--acad-navy-rgb), 0.35);
   --sel-ribbon-hover-shadow: none;
   --sel-ribbon-hover-transform: none;
-  --sel-ribbon-active-bg: rgba(var(--acad-navy-rgb), 0.16);
+  --sel-ribbon-active-bg: rgba(var(--acad-navy-rgb), 0.24);
   --sel-ribbon-active-fg: var(--acad-navy);
-  --sel-ribbon-active-border: 1px solid rgba(var(--acad-navy-rgb), 0.45);
-  --sel-ribbon-active-shadow: none;
+  --sel-ribbon-active-border: 1px solid rgba(var(--acad-navy-rgb), 0.55);
+  --sel-ribbon-active-shadow: inset 0 -2px 0 var(--acad-navy);
   --sel-ribbon-radius: 3px;
   --sel-ribbon-focus: var(--acad-navy);
   --sel-code-flair-bgc: var(--acad-code-bg);
@@ -44300,11 +44289,11 @@ body.theme-light.rb-style-academic {
   --acad-faint: #777771;
   --acad-rule: var(--paper-border);
   --acad-rule-strong: #1f1f1f;
-  --acad-navy: #1a3d7c;
-  --acad-navy-rgb: 26, 61, 124;
+  --acad-navy: #1e5fae;
+  --acad-navy-rgb: 30, 95, 174;
   --acad-burgundy: #8b1e2d;
   --acad-burgundy-rgb: 139, 30, 45;
-  --acad-code-bg: var(--paper-code);
+  --acad-code-bg: #f4f5f7;
   --acad-shadow: 0 1px 2px rgba(0, 0, 0, 0.06),
     0 8px 22px -18px rgba(0, 0, 0, 0.22);
   --text-accent: var(--acad-navy);
@@ -44383,8 +44372,8 @@ body.rb-style-academic
   font-weight: 700 !important;
   color: var(--acad-ink-strong) !important;
   text-align: left !important;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: 0;
   border: none !important;
   padding-bottom: 0 !important;
 }
@@ -44392,8 +44381,8 @@ body.rb-style-academic
 body.rb-style-academic .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
   color: var(--acad-ink-strong);
   text-align: left;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: 0;
   border: none;
   padding-bottom: 0;
 }
@@ -44543,9 +44532,9 @@ body.rb-style-academic.rb-style-academic
   border: 1px solid var(--acad-rule) !important;
   border-left: 3px solid var(--acad-navy) !important;
   border-radius: 2px !important;
-  background-color: var(--acad-panel) !important;
+  background-color: var(--acad-paper-alt) !important;
   background-image: none !important;
-  box-shadow: var(--acad-shadow) !important;
+  box-shadow: none !important;
 }
 
 body.rb-style-academic .callout .callout-title,
@@ -44609,9 +44598,9 @@ body.rb-style-academic.rb-style-academic
   ) {
   background-color: var(--acad-code-bg) !important;
   background-image: none !important;
-  border: 1px solid var(--acad-rule) !important;
-  border-left: 3px solid var(--acad-navy) !important;
-  border-radius: 2px !important;
+  border: none !important;
+  border-left: none !important;
+  border-radius: 3px !important;
   box-shadow: none !important;
 }
 
@@ -44847,24 +44836,25 @@ body.rb-style-neumorphic {
   --line-height-tight: 1.28;
   --card-shadow: var(--neu-raised);
 
-  --sel-tab-bgc: transparent;
-  --sel-tab-bg: none;
-  --sel-tab-fg: var(--neu-muted);
-  --sel-tab-border: none;
+  --sel-tab-bgc: var(--neu-surface-soft);
+  --sel-tab-bg: linear-gradient(180deg, rgba(var(--neu-accent-rgb), 0.22), rgba(var(--neu-accent-rgb), 0.06));
+  --sel-tab-fg: var(--neu-accent-deep);
+  --sel-tab-border: 1px solid rgba(var(--neu-accent-rgb), 0.25);
   --sel-tab-radius: 999px;
-  --sel-tab-shadow: none;
+  --sel-tab-shadow: var(--neu-raised-sm);
   --sel-tab-hover-bgc: var(--neu-surface-soft);
   --sel-tab-hover-fg: var(--neu-ink);
   --sel-tab-hover-border: none;
   --sel-tab-hover-radius: 999px;
   --sel-tab-hover-shadow: var(--neu-raised-sm);
   --sel-tab-hover-transform: none;
-  --sel-file-bgc: var(--neu-surface-soft);
-  --sel-file-fg: var(--neu-accent);
+  --sel-file-bgc: rgba(var(--neu-accent-rgb), 0.16);
+  --sel-file-fg: var(--neu-accent-deep);
   --sel-file-border: none;
   --sel-file-radius: 12px;
-  --sel-pill-bgc: var(--neu-surface);
-  --sel-pill-fg: var(--neu-accent);
+  --sel-file-shadow: var(--neu-raised-sm);
+  --sel-pill-bgc: rgba(var(--neu-accent-rgb), 0.16);
+  --sel-pill-fg: var(--neu-accent-deep);
   --sel-pill-border: none;
   --sel-pill-radius: 999px;
   --sel-pill-shadow: var(--neu-raised-sm);
@@ -44948,9 +44938,9 @@ body.rb-style-neumorphic {
   --sel-ribbon-hover-border: none;
   --sel-ribbon-hover-shadow: var(--neu-raised-sm);
   --sel-ribbon-hover-transform: none;
-  --sel-ribbon-active-bg: var(--neu-surface-soft);
-  --sel-ribbon-active-fg: var(--neu-accent);
-  --sel-ribbon-active-border: none;
+  --sel-ribbon-active-bg: rgba(var(--neu-accent-rgb), 0.18);
+  --sel-ribbon-active-fg: var(--neu-accent-deep);
+  --sel-ribbon-active-border: 1px solid rgba(var(--neu-accent-rgb), 0.22);
   --sel-ribbon-active-shadow: var(--neu-pressed);
   --sel-ribbon-radius: 12px;
   --sel-ribbon-focus: var(--neu-accent);
@@ -53054,7 +53044,6 @@ body.rb-style-opart.rb-style-opart .inline-title {
   text-align: left !important;
   text-transform: uppercase;
   text-shadow: 3px 3px 0 var(--op-neon-pink), 6px 6px 0 var(--op-neon-cyan) !important;
-  transform: skew(-4deg);
   transition: transform 0.18s ease, text-shadow 0.18s ease;
 }
 body.rb-style-opart.rb-style-opart .inline-title::before {
@@ -53070,7 +53059,7 @@ body.rb-style-opart.rb-style-opart .inline-title::after {
   text-shadow: none !important;
 }
 body.rb-style-opart.rb-style-opart .inline-title:hover {
-  transform: skew(3deg) translateX(3px);
+  transform: translateX(3px);
   text-shadow: 5px 5px 0 var(--op-neon-cyan), 10px 10px 0 var(--op-neon-pink) !important;
 }
 
@@ -53088,11 +53077,10 @@ body.rb-style-opart.rb-style-opart .markdown-rendered h1 {
   line-height: 1.12 !important;
   text-transform: uppercase;
   text-shadow: 3px 3px 0 var(--op-neon-pink), 6px 6px 0 var(--op-neon-cyan) !important;
-  transform: skew(-2deg);
   transition: transform 0.18s ease, letter-spacing 0.18s ease;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h1:hover {
-  transform: skew(2deg) translateX(4px);
+  transform: translateX(4px);
   letter-spacing: 0.075em !important;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h1::before {
@@ -53120,11 +53108,10 @@ body.rb-style-opart.rb-style-opart .markdown-rendered h2 {
   line-height: 1.18 !important;
   text-transform: uppercase;
   box-shadow: 5px 5px 0 var(--op-neon-pink), 9px 9px 0 var(--op-neon-cyan) !important;
-  transform: skew(-3deg);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h2:hover {
-  transform: skew(2deg) translateX(5px);
+  transform: translateX(5px);
   box-shadow: 7px 7px 0 var(--op-neon-cyan), 12px 12px 0 var(--op-neon-pink) !important;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h2::before {
@@ -53148,11 +53135,10 @@ body.rb-style-opart.rb-style-opart .markdown-rendered h3 {
   letter-spacing: 0.06em !important;
   text-transform: uppercase;
   box-shadow: 4px 4px 0 var(--op-neon-pink) !important;
-  transform: skew(-2deg);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h3:hover {
-  transform: skew(2deg) translateX(3px);
+  transform: translateX(3px);
   box-shadow: 6px 6px 0 var(--op-neon-lime) !important;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h3::before {
@@ -53175,11 +53161,10 @@ body.rb-style-opart.rb-style-opart .markdown-rendered h4 {
   letter-spacing: 0.05em !important;
   text-transform: uppercase;
   box-shadow: 3px 3px 0 var(--op-neon-pink) !important;
-  transform: rotate(-1.2deg);
   transition: transform 0.18s ease;
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h4:hover {
-  transform: rotate(1.2deg) translateX(3px);
+  transform: translateX(3px);
 }
 body.rb-style-opart.rb-style-opart .markdown-rendered h4::before {
   content: "▸  " !important;
@@ -55947,12 +55932,12 @@ body.rb-style-atompunk.rb-style-atompunk .titlebar {
   color: #eef3f5 !important;
   --sel-ribbon-fg: #eef3f5;
   --sel-ribbon-bgc: transparent;
-  --sel-ribbon-hover-bgc: var(--atp-orange-soft);
+  --sel-ribbon-hover-bg: var(--atp-orange-soft);
   --sel-ribbon-hover-fg: #08131c;
   --sel-ribbon-hover-border: 2px solid #08131c;
   --sel-ribbon-hover-shadow: 0 0 12px rgba(255, 179, 71, 0.45);
   --sel-ribbon-hover-transform: none;
-  --sel-ribbon-active-bgc: var(--atp-teal);
+  --sel-ribbon-active-bg: var(--atp-teal);
   --sel-ribbon-active-fg: #08131c;
   --sel-ribbon-active-border: 2px solid #08131c;
   --sel-ribbon-active-shadow: 0 0 12px rgba(55, 198, 201, 0.45);
@@ -61816,7 +61801,6 @@ body.rb-style-sketch.rb-style-sketch.rb-style-sketch .inline-title {
   letter-spacing: 0.01em !important;
   text-shadow: 1px 1px 0 rgba(var(--sk-ochre-rgb), 0.35);
   box-shadow: none !important;
-  transform: rotate(-0.8deg);
   transform-origin: left center;
   transition: transform 0.18s ease;
 }
@@ -61833,7 +61817,7 @@ body.rb-style-sketch.rb-style-sketch.rb-style-sketch .inline-title::after {
   text-shadow: none !important;
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .inline-title:hover {
-  transform: rotate(0deg) translateX(3px);
+  transform: translateX(3px);
 }
 
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h1 {
@@ -61855,7 +61839,7 @@ body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h1 {
   transition: transform 0.18s ease, letter-spacing 0.18s ease;
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h1:hover {
-  transform: translateX(3px) rotate(-0.4deg);
+  transform: translateX(3px);
   letter-spacing: 0.02em !important;
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h1::before {
@@ -61888,12 +61872,11 @@ body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h2 {
   line-height: 1.25 !important;
   text-shadow: 1px 1px 0 rgba(var(--sk-ochre-rgb), 0.25);
   box-shadow: none !important;
-  transform: rotate(-0.35deg);
   transform-origin: left center;
   transition: transform 0.18s ease;
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h2:hover {
-  transform: rotate(0deg) translateX(3px);
+  transform: translateX(3px);
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h2::before {
   content: "✎  " !important;
@@ -61942,7 +61925,7 @@ body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h4 {
   transition: transform 0.18s ease;
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h4:hover {
-  transform: translateX(2px) rotate(-0.5deg);
+  transform: translateX(2px);
 }
 body.rb-style-sketch.rb-style-sketch.rb-style-sketch .markdown-rendered h4::before {
   content: "•  " !important;
@@ -70380,27 +70363,32 @@ body.rb-style-zen.rb-style-zen {
   --sel-hdr-tracking: 0.04em;
 
   --sel-tab-bgc: var(--zen-panel);
-  --sel-tab-fg: var(--zen-ink);
-  --sel-tab-bg: none;
-  --sel-tab-border: 1px solid transparent;
-  --sel-tab-shadow: none;
+  --sel-tab-bg: linear-gradient(180deg, rgba(var(--zen-moss-rgb), 0.18), rgba(var(--zen-clay-rgb), 0.12));
+  --sel-tab-fg: var(--zen-ink-strong);
+  --sel-tab-border: 1px solid rgba(var(--zen-clay-rgb), 0.6);
+  --sel-tab-shadow: inset 0 -2px 0 var(--zen-clay), 0 2px 6px rgba(var(--zen-clay-rgb), 0.22);
   --sel-tab-hover-bgc: var(--zen-bg-alt);
   --sel-tab-hover-fg: var(--zen-ink-strong);
   --sel-tab-hover-border: 1px solid var(--zen-rule);
   --sel-tab-hover-shadow: none;
   --sel-tab-hover-transform: none;
 
-  --sel-pill-bgc: rgba(var(--zen-moss-rgb), 0.16);
-  --sel-pill-bg: none;
-  --sel-pill-fg: var(--zen-ink);
-  --sel-pill-border: 1px solid rgba(var(--zen-moss-rgb), 0.32);
-  --sel-pill-shadow: none;
+  --sel-ribbon-active-bg: rgba(var(--zen-clay-rgb), 0.26);
+  --sel-ribbon-active-fg: var(--zen-ink-strong);
+  --sel-ribbon-active-border: 1px solid rgba(var(--zen-clay-rgb), 0.55);
+  --sel-ribbon-active-shadow: inset 2px 0 0 var(--zen-clay), 0 2px 6px rgba(var(--zen-clay-rgb), 0.22);
 
-  --sel-file-bgc: rgba(var(--zen-clay-rgb), 0.1);
-  --sel-file-fg: var(--zen-ink);
-  --sel-file-border: 1px solid transparent;
+  --sel-pill-bgc: rgba(var(--zen-moss-rgb), 0.24);
+  --sel-pill-bg: none;
+  --sel-pill-fg: var(--zen-ink-strong);
+  --sel-pill-border: 1px solid rgba(var(--zen-moss-rgb), 0.55);
+  --sel-pill-shadow: 0 2px 6px rgba(var(--zen-clay-rgb), 0.2);
+
+  --sel-file-bgc: rgba(var(--zen-clay-rgb), 0.20);
+  --sel-file-fg: var(--zen-ink-strong);
+  --sel-file-border: 1px solid rgba(var(--zen-clay-rgb), 0.55);
   --sel-file-radius: 5px;
-  --sel-file-shadow: none;
+  --sel-file-shadow: inset 3px 0 0 var(--zen-clay);
   --sel-file-hover-bgc: rgba(var(--zen-clay-rgb), 0.16);
   --sel-file-hover-border: 1px solid rgba(var(--zen-clay-rgb), 0.24);
   --sel-file-hover-shadow: none;
@@ -73319,28 +73307,33 @@ body.rb-style-dim.rb-style-dim.rb-style-dim {
   --sel-hdr-font: var(--dim-body-font);
   --sel-hdr-tracking: 0.01em;
 
-  --sel-tab-bgc: var(--dim-panel);
-  --sel-tab-fg: var(--dim-ink);
-  --sel-tab-bg: none;
-  --sel-tab-border: 1px solid var(--dim-rule);
-  --sel-tab-shadow: none;
+  --sel-tab-bgc: var(--dim-panel-alt);
+  --sel-tab-bg: linear-gradient(180deg, rgba(var(--dim-accent-rgb), 0.22), rgba(var(--dim-accent-rgb), 0.08));
+  --sel-tab-fg: var(--dim-ink-strong);
+  --sel-tab-border: 1px solid rgba(var(--dim-accent-rgb), 0.48);
+  --sel-tab-shadow: inset 0 -2px 0 var(--dim-accent), 0 2px 8px rgba(0, 0, 0, 0.18);
   --sel-tab-hover-bgc: var(--dim-panel-alt);
   --sel-tab-hover-fg: var(--dim-ink-strong);
   --sel-tab-hover-border: 1px solid var(--dim-rule-strong);
   --sel-tab-hover-shadow: none;
   --sel-tab-hover-transform: none;
 
-  --sel-pill-bgc: rgba(var(--dim-accent-rgb), 0.14);
-  --sel-pill-bg: none;
-  --sel-pill-fg: var(--dim-accent-soft);
-  --sel-pill-border: 1px solid rgba(var(--dim-accent-rgb), 0.28);
-  --sel-pill-shadow: none;
+  --sel-ribbon-active-bg: rgba(var(--dim-accent-rgb), 0.24);
+  --sel-ribbon-active-fg: var(--dim-ink-strong);
+  --sel-ribbon-active-border: 1px solid rgba(var(--dim-accent-rgb), 0.5);
+  --sel-ribbon-active-shadow: inset 2px 0 0 var(--dim-accent), 0 2px 8px rgba(0, 0, 0, 0.25);
 
-  --sel-file-bgc: rgba(var(--dim-accent-rgb), 0.12);
-  --sel-file-fg: var(--dim-ink);
-  --sel-file-border: 1px solid transparent;
+  --sel-pill-bgc: rgba(var(--dim-accent-rgb), 0.22);
+  --sel-pill-bg: none;
+  --sel-pill-fg: var(--dim-ink-strong);
+  --sel-pill-border: 1px solid rgba(var(--dim-accent-rgb), 0.5);
+  --sel-pill-shadow: 0 2px 8px rgba(var(--dim-accent-rgb), 0.25);
+
+  --sel-file-bgc: rgba(var(--dim-accent-rgb), 0.22);
+  --sel-file-fg: var(--dim-ink-strong);
+  --sel-file-border: 1px solid rgba(var(--dim-accent-rgb), 0.45);
   --sel-file-radius: 6px;
-  --sel-file-shadow: none;
+  --sel-file-shadow: inset 3px 0 0 var(--dim-accent);
   --sel-file-hover-bgc: rgba(var(--dim-accent-rgb), 0.18);
   --sel-file-hover-border: 1px solid rgba(var(--dim-accent-rgb), 0.28);
   --sel-file-hover-shadow: none;
@@ -74132,6 +74125,636 @@ body.rb-style-dim.rb-style-dim.rb-style-dim:is(.theme-light, .theme-dark, *):is(
   body.rb-style-dim *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ============================================================
+   Per-style heading motion (prompt-aligned)
+   Reading-view h1-h3 interactions; Cyber / Glitch intentionally
+   keep their original effects. Quiet reading styles stay calm.
+   ============================================================ */
+
+/* Classic — short centred rule opens on hover, ink deepens slightly. */
+@keyframes rb-h-classic-line {
+  from { transform: scaleX(0.55); opacity: 0.5; }
+  to { transform: scaleX(1); opacity: 0.9; }
+}
+body.rb-style-classic .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  padding-bottom: 0.16em;
+  transition: filter 0.32s ease, text-shadow 0.32s ease;
+}
+body.rb-style-classic .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "";
+  display: block;
+  width: 2.8em;
+  height: 2px;
+  margin-top: 0.16em;
+  background-color: currentColor;
+  opacity: 0.5;
+  transform: scaleX(0.55);
+  transform-origin: center;
+  transition: transform 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.4s ease;
+  pointer-events: none;
+}
+body.rb-style-classic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: brightness(0.88) contrast(1.06);
+  text-shadow: 0.25px 0 0 currentColor;
+}
+body.rb-style-classic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  transform: scaleX(1);
+  opacity: 0.9;
+}
+
+/* Academic — structured numbering; hover washes a very light grey, number highlights. */
+body.rb-style-academic .markdown-rendered {
+  counter-reset: rb-acad-h1;
+}
+body.rb-style-academic .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0.06em 0.28em;
+  margin-left: -0.28em;
+  border-radius: 2px;
+  transition: background-color 0.45s ease, box-shadow 0.45s ease;
+}
+body.rb-style-academic .markdown-rendered h1 {
+  counter-increment: rb-acad-h1;
+  counter-reset: rb-acad-h2;
+}
+body.rb-style-academic .markdown-rendered h1::before {
+  content: counter(rb-acad-h1, decimal-leading-zero) " ";
+  color: var(--acad-navy);
+  opacity: 0.55;
+  transition: opacity 0.45s ease, text-shadow 0.45s ease;
+}
+body.rb-style-academic .markdown-rendered h2 {
+  counter-increment: rb-acad-h2;
+}
+body.rb-style-academic .markdown-rendered h2::before {
+  content: counter(rb-acad-h1) "." counter(rb-acad-h2) " ";
+  color: var(--acad-navy);
+  opacity: 0.55;
+  transition: opacity 0.45s ease, text-shadow 0.45s ease;
+}
+body.rb-style-academic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  background-color: rgba(128, 128, 128, 0.07);
+}
+body.rb-style-academic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  opacity: 1;
+  text-shadow: 0 0 6px rgba(var(--acad-navy-rgb), 0.28);
+}
+
+/* Focus — current paragraph dims the rest and firms up its own heading; no movement. */
+body.rb-style-focus .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  opacity: 0.84;
+  transition: opacity 0.38s ease, filter 0.38s ease;
+}
+body.rb-style-focus
+  .markdown-rendered:has(:is(p, li, blockquote, table, pre):hover)
+  :is(h1, h2, h3, h4, h5, h6) {
+  opacity: 0.46;
+}
+body.rb-style-focus .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover,
+body.rb-style-focus
+  .markdown-rendered
+  :is(h1, h2, h3, h4, h5, h6):has(+ :is(p, ul, ol, blockquote, table, pre):hover) {
+  opacity: 1;
+  filter: contrast(1.08);
+}
+
+/* Paper — left ink line grows downward on hover, text darkens like wet ink. */
+body.rb-style-paper.rb-style-paper.rb-style-paper .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  padding-left: 0.58em !important;
+  background-image: linear-gradient(currentColor, currentColor) !important;
+  background-repeat: no-repeat !important;
+  background-position: left top !important;
+  background-size: 2px 0% !important;
+  transition: background-size 0.68s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.4s ease !important;
+}
+body.rb-style-paper.rb-style-paper.rb-style-paper .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  background-size: 2px 100% !important;
+  filter: brightness(0.88) contrast(1.03);
+}
+
+/* Zen — gentle ink reveal and a faint ink dot blooming below. */
+@keyframes rb-h-zen-reveal {
+  0% { opacity: 0.12; filter: blur(2px); transform: translateY(3px); background-size: 4px 4px; }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); background-size: 10px 10px; }
+}
+body.rb-style-zen.rb-style-zen.rb-style-zen .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  background-image: radial-gradient(rgba(128, 128, 128, 0.42) 0 1.5px, transparent 2.2px) !important;
+  background-repeat: no-repeat !important;
+  background-position: left calc(100% + 0.25em) !important;
+  background-size: 5px 5px !important;
+  animation: rb-h-zen-reveal 1.5s ease-out both;
+}
+
+/* Dim — hover lifts brightness a touch and adds a soft halo without glare. */
+body.rb-style-dim .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: filter 0.5s ease, text-shadow 0.5s ease;
+}
+body.rb-style-dim .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: brightness(1.12);
+  text-shadow: 0 0 10px rgba(var(--dim-accent-rgb), 0.25);
+}
+
+/* Anime — float up on hover, soft outline glow, twinkling star. */
+@keyframes rb-h-anime-twinkle {
+  0%, 100% { opacity: 0.72; transform: rotate(-8deg) scale(0.92); }
+  50% { opacity: 1; transform: rotate(3deg) scale(1.12); }
+}
+body.rb-style-anime .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: transform 0.25s ease, filter 0.25s ease, text-shadow 0.25s ease;
+}
+body.rb-style-anime .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  animation: rb-h-anime-twinkle 2.8s ease-in-out infinite;
+}
+body.rb-style-anime .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+body.rb-style-anime .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 6px rgba(255, 183, 197, 0.45));
+  text-shadow: 0 0 8px rgba(255, 183, 197, 0.35);
+}
+body.rb-style-anime .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  transform: scaleX(1.12);
+}
+
+/* Illustration — drawn in from left on load, sketch ornament sways on hover. */
+@keyframes rb-h-illus-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+body.rb-style-illustration .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  animation: rb-h-illus-draw 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+body.rb-style-illustration .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "";
+  display: block;
+  width: 2.6em;
+  height: 5px;
+  margin-top: 0.12em;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 60% 40% / 0 0 100% 100%;
+  opacity: 0.5;
+  transform: rotate(-1.2deg);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  pointer-events: none;
+}
+body.rb-style-illustration .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  transform: rotate(1deg) translateX(2px);
+  opacity: 0.82;
+}
+
+/* Memphis — colour blocks shift, geometric bullet bounces on hover. */
+@keyframes rb-h-memphis-bounce {
+  0%, 100% { transform: translateY(0) rotate(12deg) scale(1); }
+  40% { transform: translateY(-4px) rotate(18deg) scale(1.12); }
+  70% { transform: translateY(1px) rotate(6deg) scale(0.96); }
+}
+body.rb-style-memphis .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  background-image: linear-gradient(90deg, transparent 55%, rgba(255, 205, 70, 0.16) 55% 78%, rgba(100, 180, 255, 0.14) 78% 100%);
+  background-size: 220% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  transition: background-position 0.55s ease, transform 0.3s ease;
+}
+body.rb-style-memphis .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  background-position: 100% 0;
+  transform: rotate(-0.4deg);
+}
+body.rb-style-memphis .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  animation: rb-h-memphis-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+/* Watercolor — hover washes colour paler and spreads the wet edge. */
+body.rb-style-watercolor .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  z-index: 0;
+  transition: filter 0.7s ease, opacity 0.7s ease;
+}
+body.rb-style-watercolor .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  content: "";
+  position: absolute;
+  left: -0.18em;
+  top: 0.12em;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.06;
+  filter: blur(4px);
+  transform: scale(0.8);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+body.rb-style-watercolor .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  transform-origin: left center;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+body.rb-style-watercolor .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: saturate(0.72) brightness(1.08);
+  opacity: 0.93;
+}
+body.rb-style-watercolor .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  transform: scale(1.5) translate(2px, 2px);
+  opacity: 0.14;
+}
+body.rb-style-watercolor .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  transform: scaleX(1.12);
+  opacity: 0.72;
+}
+
+/* Sketch — stepped pencil draw-in, wavy underline jitters on hover. */
+@keyframes rb-h-sketch-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes rb-h-sketch-jitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(0.6px, -0.4px); }
+  50% { transform: translate(-0.5px, 0.5px); }
+  75% { transform: translate(0.3px, 0.2px); }
+}
+body.rb-style-sketch .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.2px;
+  text-underline-offset: 0.18em;
+  animation: rb-h-sketch-draw 1.1s steps(10, end) both;
+}
+body.rb-style-sketch .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  animation: rb-h-sketch-jitter 0.4s steps(2, end) infinite;
+}
+
+/* Clay — hover presses the soft title down, then rebounds. */
+@keyframes rb-h-clay-press {
+  0% { transform: scale(1, 1) translateY(0); }
+  35% { transform: scale(1.015, 0.93) translateY(2px); }
+  65% { transform: scale(0.99, 1.015) translateY(-1px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
+body.rb-style-clay .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transform-origin: left bottom;
+  transition: filter 0.3s ease;
+}
+body.rb-style-clay .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  animation: rb-h-clay-press 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+/* Collage — lifts like a cut-out, tape tab wiggles. */
+body.rb-style-collage .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  transition: transform 0.28s ease, filter 0.28s ease;
+}
+body.rb-style-collage .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  content: "";
+  position: absolute;
+  top: -0.32em;
+  left: 1.1em;
+  width: 2.8em;
+  height: 0.62em;
+  background: rgba(214, 196, 150, 0.5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transform: rotate(-2.5deg);
+  transition: transform 0.3s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+body.rb-style-collage .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  transform: translateY(-2px) rotate(-0.25deg);
+  filter: drop-shadow(0 5px 3px rgba(80, 64, 48, 0.22));
+}
+body.rb-style-collage .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  transform: rotate(-4.5deg) translateX(1px);
+}
+
+/* Retro — printer-like misregistration jitter on hover. */
+@keyframes rb-h-retro-jitter {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1px, 0.5px); }
+  50% { transform: translate(1px, -0.5px); }
+  75% { transform: translate(-0.5px, 0); }
+  100% { transform: translate(0, 0); }
+}
+body.rb-style-retro .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: filter 0.2s steps(1, end), text-shadow 0.2s steps(1, end);
+}
+body.rb-style-retro .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  animation: rb-h-retro-jitter 0.26s steps(2, end) 1;
+  text-shadow: 1px 0 rgba(255, 170, 60, 0.45), -1px 0 rgba(60, 220, 150, 0.35);
+  filter: contrast(1.06);
+}
+
+/* Victorian — ornamental rule grows from both outer ends toward the centre. */
+@keyframes rb-h-victorian-grow {
+  from { background-size: 0% 1px, 0% 1px; }
+  to { background-size: 50% 1px, 50% 1px; }
+}
+body.rb-style-victorian .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  transition: filter 0.45s ease, text-shadow 0.45s ease;
+}
+body.rb-style-victorian .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin-top: 0.14em;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom, right bottom;
+  background-size: 0% 1px, 0% 1px;
+  opacity: 0.45;
+  animation: rb-h-victorian-grow 1.3s ease-out both;
+  pointer-events: none;
+}
+body.rb-style-victorian .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.35));
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+}
+
+/* Steampunk — brass sheen crosses on hover, gear turns slowly. */
+@keyframes rb-h-steam-gear {
+  to { transform: rotate(360deg); }
+}
+body.rb-style-steampunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 48%, transparent 62%);
+  background-size: 220% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  transition: background-position 0.9s ease, filter 0.4s ease;
+}
+body.rb-style-steampunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "⚙";
+  display: inline-block;
+  margin-left: 0.32em;
+  font-size: 0.62em;
+  opacity: 0.55;
+  transform-origin: center;
+  pointer-events: none;
+}
+body.rb-style-steampunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  background-position: -30% 0;
+  filter: brightness(1.06);
+}
+body.rb-style-steampunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  animation: rb-h-steam-gear 2.6s linear infinite;
+}
+
+/* Atompunk — metal gleams up and the atom glyph turns when hovered. */
+body.rb-style-atompunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: filter 0.75s ease, text-shadow 0.75s ease;
+}
+body.rb-style-atompunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 1.1s ease;
+}
+body.rb-style-atompunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: brightness(1.13) drop-shadow(0 0 6px rgba(255, 164, 80, 0.32));
+  text-shadow: 0 0 10px rgba(255, 164, 80, 0.32);
+}
+body.rb-style-atompunk .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  transform: rotate(180deg);
+}
+
+/* Y2K — floats up, holographic hue drifts, bubbles rise on hover. */
+@keyframes rb-h-y2k-iridescent {
+  0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(16deg) brightness(1.05); }
+}
+@keyframes rb-h-y2k-bubble {
+  0% { opacity: 0; transform: translateY(4px) scale(0.7); }
+  30% { opacity: 0.45; }
+  100% { opacity: 0; transform: translateY(-1.2em) scale(1.05); }
+}
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  content: "";
+  position: absolute;
+  right: 0.4em;
+  top: 0.1em;
+  width: 0.3em;
+  height: 0.3em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  right: 0.9em;
+  width: 0.42em;
+  height: 0.42em;
+}
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  transform: translateY(-2px);
+  animation: rb-h-y2k-iridescent 2.4s linear infinite;
+}
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  animation: rb-h-y2k-bubble 1.6s ease-out infinite;
+}
+body.rb-style-y2k .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  animation: rb-h-y2k-bubble 1.9s ease-out 0.4s infinite;
+}
+
+/* Gothic — reveals from the centre outward; hover lights a candle glow below. */
+@keyframes rb-h-gothic-reveal {
+  from { clip-path: inset(0 50% 0 50%); opacity: 0.35; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes rb-h-gothic-candle {
+  0%, 100% { opacity: 0.18; transform: translateX(-50%) scale(0.92); }
+  40% { opacity: 0.42; transform: translateX(-50%) scale(1.04); }
+  70% { opacity: 0.28; transform: translateX(-50%) scale(0.98); }
+}
+body.rb-style-gothic .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  z-index: 0;
+  animation: rb-h-gothic-reveal 1s ease-out both;
+}
+body.rb-style-gothic .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.18em;
+  width: 2.8em;
+  height: 0.7em;
+  background: radial-gradient(ellipse at center, rgba(255, 180, 80, 0.28), transparent 70%);
+  filter: blur(2px);
+  opacity: 0.18;
+  transform: translateX(-50%);
+  transition: opacity 0.5s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+body.rb-style-gothic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  text-shadow: 0 0 8px rgba(255, 180, 80, 0.25);
+}
+body.rb-style-gothic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  animation: rb-h-gothic-candle 2.2s ease-in-out infinite;
+}
+
+/* Pop — comic bubble bounces and halftone dots drift on hover. */
+@keyframes rb-h-pop-bounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.04) rotate(-0.5deg); }
+  70% { transform: scale(0.98) rotate(0.3deg); }
+}
+body.rb-style-pop .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  background-image: radial-gradient(rgba(128, 128, 128, 0.16) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+  background-position: 0 0;
+  transition: background-position 0.55s ease;
+}
+body.rb-style-pop .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  background-position: 14px 14px;
+  animation: rb-h-pop-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+/* Bauhaus — basic shapes rotate/shift beside the title on hover. */
+body.rb-style-bauhaus .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: letter-spacing 0.35s ease;
+}
+body.rb-style-bauhaus .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  transform-origin: center;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+body.rb-style-bauhaus .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  letter-spacing: 0.035em;
+  -webkit-text-stroke: 0.15px currentColor;
+}
+body.rb-style-bauhaus .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  transform: translate(3px, -1px) rotate(45deg);
+}
+
+/* Brutalist — harsh sideways jolt and instant weight, no easing. */
+@keyframes rb-h-brutal-shift {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+body.rb-style-brutalist .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: none;
+}
+body.rb-style-brutalist .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  animation: rb-h-brutal-shift 0.18s steps(2, end) 1;
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
+/* Acid — slow liquid warp and prismatic underline shimmer on hover. */
+@keyframes rb-h-acid-warp {
+  0%, 100% { transform: skewX(0deg) scale(1); filter: hue-rotate(0deg); }
+  35% { transform: skewX(0.8deg) scale(1.004, 0.998); filter: hue-rotate(8deg); }
+  70% { transform: skewX(-0.6deg) scale(0.998, 1.004); filter: hue-rotate(-6deg); }
+}
+body.rb-style-acid .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transform-origin: left center;
+  transition: filter 0.4s ease;
+}
+body.rb-style-acid .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  transform-origin: left center;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+body.rb-style-acid .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  animation: rb-h-acid-warp 3s ease-in-out infinite;
+}
+body.rb-style-acid .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  transform: scaleX(1.06);
+  filter: brightness(1.18) saturate(1.12);
+}
+
+/* Pixel — stepped pixel reveal on load, arcade-hop on hover. */
+@keyframes rb-h-pixel-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes rb-h-pixel-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+body.rb-style-pixel .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  animation: rb-h-pixel-reveal 0.85s steps(8, end) both;
+}
+body.rb-style-pixel .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  animation: rb-h-pixel-hop 0.32s steps(2, end) 2;
+}
+
+/* Op Art — background stripes drift on hover with a restrained optical buzz. */
+@keyframes rb-h-opart-buzz {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.6px); }
+}
+body.rb-style-opart .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: background-position 0.45s ease, filter 0.3s ease;
+}
+body.rb-style-opart .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  background-position: 12px 0 !important;
+  filter: contrast(1.05);
+  animation: rb-h-opart-buzz 0.5s steps(2, end) infinite;
+}
+
+/* Neumorphic — hover presses the embossed title in, shadow reverses. */
+body.rb-style-neumorphic .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.28s ease, filter 0.28s ease;
+}
+body.rb-style-neumorphic .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  transform: translateY(1px) scale(0.992);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.26), -1px -1px 2px rgba(255, 255, 255, 0.32);
+  filter: brightness(0.97);
+}
+
+/* Bohemian — tassel-like glyph sways slowly on hover. */
+@keyframes rb-h-boh-sway {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(1px); }
+}
+body.rb-style-bohemian .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: filter 0.35s ease;
+}
+body.rb-style-bohemian .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+body.rb-style-bohemian .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: drop-shadow(0 0 4px rgba(128, 128, 128, 0.22));
+}
+body.rb-style-bohemian .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before {
+  animation: rb-h-boh-sway 2.6s ease-in-out infinite;
+}
+
+/* Neo-Chinese (not in the list) — calm ink rule extends and a cinnabar seal-glow follows. */
+body.rb-style-neochinese .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  transition: filter 0.45s ease, text-shadow 0.45s ease;
+}
+body.rb-style-neochinese .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+  transition: width 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.45s ease;
+}
+body.rb-style-neochinese .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover {
+  filter: contrast(1.03);
+  text-shadow: 0 0 6px rgba(var(--ink-cinnabar-rgb), 0.18);
+}
+body.rb-style-neochinese .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::after {
+  width: 5.4em !important;
+  box-shadow: 0 0 6px rgba(var(--ink-cinnabar-rgb), 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[class*="rb-style-"] .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+  body[class*="rb-style-"] .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+  body[class*="rb-style-"] .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::after {
+    animation: none !important;
+    transition: none !important;
+    clip-path: none !important;
   }
 }
 
