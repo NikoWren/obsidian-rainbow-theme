@@ -6,7 +6,7 @@
 
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
 
-Version **2.1.1** is a polish release for the 30-style theme — adding style-specific heading motion, refined selection states across styles, and per-style level-6 headings, plus fixes for Acid/Pixel heading shadows, Atompunk titlebar hover contrast, dark-mode background tone labels, and selector syntax cleanup.
+Version **2.1.2** expands per-style coverage across the whole workspace — styled note properties and date fields, per-style text selection without ghosting, refined tables, fuller native HTML and Mermaid coverage, and Graph view colors and controls — along with contrast fixes for Op Art callouts and Pop code labels and cleanup of redundant CSS overrides.
 
 > If Rainbow makes your notes a little nicer, consider giving it a ⭐ Star — it helps support future updates.
 
@@ -14,13 +14,13 @@ Version **2.1.1** is a polish release for the 30-style theme — adding style-sp
 
 ### Cover — Pop (Light) × Acid (Dark)
 
-![Rainbow theme cover — Pop light and Acid dark diagonal split](screenshot.png)
+![Rainbow theme cover — Acid dark above Pop light](screenshot.png)
 
-The cover pairs the Pop light screenshot with the Acid dark screenshot in a diagonal split.
+The cover stacks the Acid dark screenshot above the Pop light screenshot.
 
 ### Theme gallery
 
-All screenshots were captured in Obsidian 1.16.2 from the English demo notes in the Test vault, using the **Standard** content style. Each of the 30 styles appears once — 15 light and 15 dark — with a background tone chosen to suit the style.
+All screenshots were captured in Obsidian 1.16.2 from the English demo notes in the Test vault. Each of the 30 styles appears once — 15 light and 15 dark — with a background tone chosen to suit the style.
 
 | Light mode | Dark mode |
 | --- | --- |
@@ -45,25 +45,14 @@ All screenshots were captured in Obsidian 1.16.2 from the English demo notes in 
 - **Consistent 8-color rainbow cycle** across list bullets, ordered numbers, task checkboxes, headings, links, tags, footnote references, code line numbers, and UI accents
 - **30 theme styles** — from clean Classic to Cyber, Neo-Chinese, Gothic, Pixel, Academic, Op Art, Clay, and beyond
 - **10 background tones** — shared between light and dark mode, from Yellow and White to Cyan, Purple, Red, and Gray
-- **Four content styles** — Plain strips block decoration, Minimal keeps crisp colored outlines, Standard adds card surfaces (used in all screenshots), and Refined adds hover motion
+- **Per-style properties and dates** — note property headings and date segments pick up each style's palette and typography, adapting to light/dark mode and background tones
 - **Carefully tuned callouts** — per-type accent gradients, nested callouts, collapsible callouts, and shadows that stay clean at rounded edges
-- **Finished task styling** — rounded checkboxes cycle through the rainbow palette, and completed items keep readable body text with a strike-through that matches the checkbox and stays continuous through bold, italic, inline code, links, tags, and inline math
-- **Rich Markdown support** — code blocks, inline code, tables, quotes, highlights, comments, footnotes, HTML embeds, and custom colored highlights
-- **Themed Mermaid diagrams** — palette-aware styling for flowcharts, sequence, class, ER, gantt, timeline, mindmap, Sankey, XY charts, and more
+- **Finished task styling** — rounded checkboxes cycle through the rainbow palette, and completed items keep readable body text with a strike-through that matches the checkbox
+- **Consistent tables and selections** — per-style table grids, compact spacing, and selection colors without ghosted or blurry text
+- **Rich Markdown support** — code blocks, inline code, tables, quotes, highlights, comments, footnotes, native HTML elements, and custom colored highlights
+- **Themed Mermaid diagrams** — palette-aware styling for flowcharts, sequence, class, ER, gantt, timeline, mindmap, requirement, C4, Sankey, XY charts, and more
+- **Styled Graph view** — per-style node and link colors, control panels, and subtle container effects
 - **Print-friendly** — dedicated print / PDF styles always output on white with clean highlights and formatting
-
-## Content Styles
-
-Rainbow ships with four block treatments, switchable in Style Settings:
-
-| Style | Look |
-| --- | --- |
-| **Plain** | Strips block colours, borders, frames, and shadows for a bare text-first layout |
-| **Minimal** (default) | Transparent surfaces, crisp accent outlines, no shadows — light and unobtrusive |
-| **Standard** | Soft card surfaces with accent outlines and layered depth for callouts, quotes, code blocks, tables, and embeds — the look used in every screenshot here |
-| **Refined** | Standard cards plus subtle hover motion and depth changes for callouts, quotes, code blocks, tables, and embeds |
-
-All four styles share the same rainbow palette, typography, and accent rules, so switching between them keeps your notes consistent.
 
 ## Theme Styles
 
@@ -106,7 +95,6 @@ Choose a style in **Settings → Style Settings → Rainbow → Theme style**:
 
 If the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin is installed, the theme exposes these options under **Settings → Style Settings → Rainbow**:
 
-- **Content style / 内容样式** — Plain, Minimal (default), Standard, Refined
 - **Background tone / 背景色调** — Yellow (default), White (renders as a neutral black surface in dark mode), Green, Blue, Purple, Pink, Orange, Cyan, Red, Gray; applies to both light and dark mode, while printing always stays white
 - **Theme style / 主题风格** — Classic (default), Anime, Illustration, Cyber, Neo-Chinese, Retro, Memphis, Watercolor, Y2K, Gothic, Steampunk, Pop, Bauhaus, Glitch, Brutalist, Victorian, Acid, Pixel, Academic, Neumorphic, Collage, Bohemian, Op Art, Atompunk, Clay, Sketch, Focus, Paper, Zen, Dim
 
