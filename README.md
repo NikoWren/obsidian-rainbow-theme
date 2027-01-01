@@ -6,7 +6,7 @@
 
 A colorful, high-contrast Obsidian theme built around a consistent 8-color rainbow palette. It styles the whole workspace — headings, links, tags, callouts, code blocks, tables, checkboxes, highlights, footnotes, properties, comments, embeds, and more — while keeping long-form reading comfortable.
 
-Version **2.1.2** expands per-style coverage across the whole workspace — styled note properties and date fields, per-style text selection without ghosting, refined tables, fuller native HTML and Mermaid coverage, and Graph view colors and controls — along with contrast fixes for Op Art callouts and Pop code labels and cleanup of redundant CSS overrides.
+Version **2.2.1** adds dedicated Canvas and Bases styling for the Academic, Neumorphic, Collage, Bohemian, Op Art, Atompunk, Clay, Sketch, Focus, Paper, Zen, and Dim styles, and fixes heading details across styles — reading-view fold indicators, Academic auto-numbering removal, Cyber heading centering, Collage heading wrapping and shadows, Bohemian title shadows, and Live Preview heading highlight colors and bands for Atompunk, Focus, Paper, Zen, and Dim.
 
 > If Rainbow makes your notes a little nicer, consider giving it a ⭐ Star — it helps support future updates.
 
@@ -14,9 +14,9 @@ Version **2.1.2** expands per-style coverage across the whole workspace — styl
 
 ### Cover — Pop (Light) × Acid (Dark)
 
-![Rainbow theme cover — Acid dark above Pop light](screenshot.png)
+![Rainbow theme cover — Acid dark and Pop light split diagonally](screenshot.png)
 
-The cover stacks the Acid dark screenshot above the Pop light screenshot.
+The cover splits the Acid dark screenshot and the Pop light screenshot diagonally.
 
 ### Theme gallery
 
